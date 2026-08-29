@@ -1,179 +1,233 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Xavier-Frédéric SE TIAO | Scrum Master & Servant Leader</title>
+<title>Xavier-Frédéric SE TIAO | Professional Scrum Master & Servant Leader</title>
 <meta name="description" content="Scrum Master et Servant Leader — 8+ ans d'expérience en transformation agile dans les secteurs Cyber, Spatial et Public. SLA 98%, MTTR -40%.">
 <meta property="og:title" content="Xavier-Frédéric SE TIAO | Scrum Master & Servant Leader">
 <meta property="og:description" content="Chef de Projet Agile & Scrum Master — Secteurs critiques : Cyber / Spatial / Public. CNES, TotalEnergies, Sopra Steria, Airbus.">
 <meta property="og:type" content="website">
 <style>
-/* =========================================
-   VARIABLES — Thème sombre (défaut)
-   ========================================= */
+/* ================================================
+   DESIGN SYSTEM — inspiré Scrum.org
+   Clair par défaut, institutionnel, autorité
+   ================================================ */
 :root{
-  --navy:#0f1b2d; --navy2:#16263f; --accent:#2dd4bf; --accent-dark:#0d9488;
-  --text:#e6edf5; --muted:#9db0c7; --card:#1b2c47; --white:#fff;
-  --border:rgba(255,255,255,.07); --border-card:rgba(255,255,255,.06);
-  --radius:14px; --shadow:0 10px 30px rgba(0,0,0,.35);
-  --header-bg:rgba(15,27,45,.92);
-  --hero-glow:rgba(45,212,191,.12);
-  --tag-bg:rgba(45,212,191,.1); --tag-border:rgba(45,212,191,.3);
-  --badge-bg:rgba(45,212,191,.12); --badge-border:rgba(45,212,191,.4);
+  --blue:#053d57;          /* bleu profond type scrum.org */
+  --blue2:#07506f;
+  --accent:#009ccc;        /* bleu vif CTA */
+  --accent-hover:#007ba3;
+  --green:#3aaa35;         /* accent secondaire "certif" */
+  --bg:#ffffff; --bg-alt:#f4f8fa; --bg-band:#053d57;
+  --text:#20323f; --muted:#5b6f7d; --heading:#053d57;
+  --card:#ffffff; --border:#dde6ec;
+  --band-text:#ffffff;
+  --radius:8px; --shadow:0 4px 18px rgba(5,61,87,.08);
+  --shadow-hover:0 10px 28px rgba(5,61,87,.15);
+  --header-bg:#ffffff;
+}
+[data-theme="dark"]{
+  --blue:#0b2b3d; --blue2:#0e3a52;
+  --accent:#2dbde8; --accent-hover:#5acdf0;
+  --green:#5cc457;
+  --bg:#0e1a23; --bg-alt:#13222e; --bg-band:#0b2b3d;
+  --text:#dbe6ee; --muted:#93a8b6; --heading:#ffffff;
+  --card:#16283596; --card:#162835; --border:#22384a;
+  --band-text:#ffffff;
+  --shadow:0 4px 18px rgba(0,0,0,.35); --shadow-hover:0 10px 28px rgba(0,0,0,.5);
+  --header-bg:#0e1a23;
 }
 
-/* ☀️ Thème clair */
-[data-theme="light"]{
-  --navy:#f4f7fb; --navy2:#e9eef6; --accent:#0d9488; --accent-dark:#0f766e;
-  --text:#1e293b; --muted:#526480; --card:#ffffff; --white:#0f1b2d;
-  --border:rgba(15,27,45,.1); --border-card:rgba(15,27,45,.08);
-  --shadow:0 10px 30px rgba(15,27,45,.1);
-  --header-bg:rgba(244,247,251,.92);
-  --hero-glow:rgba(13,148,136,.1);
-  --tag-bg:rgba(13,148,136,.08); --tag-border:rgba(13,148,136,.3);
-  --badge-bg:rgba(13,148,136,.1); --badge-border:rgba(13,148,136,.35);
-}
-
-/* =========================================
-   BASE
-   ========================================= */
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--navy);color:var(--text);line-height:1.65;transition:background .4s ease,color .4s ease}
-img{max-width:100%}
+body{font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;transition:background .4s,color .4s}
 a{color:var(--accent);text-decoration:none}
-.container{width:min(1100px,92%);margin-inline:auto}
-h1,h2,h3{line-height:1.2}
-h2{font-size:clamp(1.6rem,3.5vw,2.3rem);margin-bottom:.5rem;color:var(--white)}
+.container{width:min(1160px,92%);margin-inline:auto}
+h1,h2,h3,h4{color:var(--heading);line-height:1.25}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);margin-bottom:.6rem}
 .section{padding:clamp(3rem,7vw,5.5rem) 0}
-.kicker{color:var(--accent);text-transform:uppercase;letter-spacing:.15em;font-size:.8rem;font-weight:700}
-.sub{color:var(--muted);max-width:640px;margin-bottom:2.5rem}
+.section-alt{background:var(--bg-alt);transition:background .4s}
+.center{text-align:center}
+.sub{color:var(--muted);max-width:680px;margin:0 auto 2.5rem}
+.section .sub{margin-bottom:2.5rem}
 
-/* =========================================
+/* ================================================
+   TOP BAR (annonce, comme scrum.org)
+   ================================================ */
+.topbar{background:var(--blue);color:#fff;font-size:.85rem;padding:.5rem 0;text-align:center;transition:background .4s}
+.topbar a{color:#8fd9f2;font-weight:600}
+
+/* ================================================
    NAVIGATION
-   ========================================= */
-header{position:sticky;top:0;z-index:100;background:var(--header-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);transition:background .4s ease}
-nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0}
-.logo{font-weight:800;color:var(--white);font-size:1.05rem}
-.logo span{color:var(--accent)}
-.nav-links{display:flex;gap:1.8rem;list-style:none;align-items:center}
-.nav-links a{color:var(--text);font-size:.95rem;transition:color .2s}
+   ================================================ */
+header{position:sticky;top:0;z-index:100;background:var(--header-bg);border-bottom:1px solid var(--border);transition:background .4s}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;gap:1rem}
+.logo{display:flex;flex-direction:column;line-height:1.15}
+.logo strong{color:var(--heading);font-size:1.15rem;font-weight:800}
+.logo span{color:var(--accent);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.nav-links{display:flex;gap:1.6rem;list-style:none;align-items:center}
+.nav-links a{color:var(--text);font-size:.95rem;font-weight:600;transition:color .2s}
 .nav-links a:hover,.nav-links a:focus{color:var(--accent)}
-.nav-actions{display:flex;align-items:center;gap:.8rem}
-.burger{display:none;background:none;border:0;color:var(--white);font-size:1.6rem;cursor:pointer}
-.theme-toggle{background:var(--card);border:1px solid var(--border);color:var(--text);width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:grid;place-items:center;transition:transform .3s,background .4s;flex-shrink:0}
-.theme-toggle:hover{transform:rotate(20deg) scale(1.1)}
+.nav-cta{background:var(--accent);color:#fff !important;padding:.55rem 1.3rem;border-radius:99px;font-weight:700}
+.nav-cta:hover{background:var(--accent-hover);color:#fff !important}
+.nav-actions{display:flex;align-items:center;gap:.7rem}
+.burger{display:none;background:none;border:0;color:var(--heading);font-size:1.6rem;cursor:pointer}
+.theme-toggle{background:var(--bg-alt);border:1px solid var(--border);color:var(--text);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1rem;display:grid;place-items:center;transition:transform .3s,background .4s;flex-shrink:0}
+.theme-toggle:hover{transform:rotate(20deg) scale(1.08)}
 .theme-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* =========================================
-   HERO
-   ========================================= */
-.hero{padding:clamp(3.5rem,9vw,7rem) 0;background:radial-gradient(ellipse at 70% 20%,var(--hero-glow),transparent 55%);transition:background .4s ease}
-.badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--badge-bg);border:1px solid var(--badge-border);color:var(--accent);padding:.35rem .9rem;border-radius:99px;font-size:.85rem;font-weight:600;margin-bottom:1.2rem}
-.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.4}}
-.hero h1{font-size:clamp(2rem,5.5vw,3.4rem);color:var(--white)}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero .role{font-size:clamp(1.05rem,2.5vw,1.35rem);color:var(--muted);margin:.6rem 0 1.2rem;font-weight:600}
-.hero p.pitch{max-width:620px;color:var(--muted);margin-bottom:2rem}
+/* ================================================
+   HERO — bandeau bleu profond type scrum.org
+   ================================================ */
+.hero{background:linear-gradient(135deg,var(--blue) 0%,var(--blue2) 100%);color:#fff;padding:clamp(3.5rem,8vw,6.5rem) 0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(0,156,204,.25),transparent 70%)}
+.hero-inner{position:relative;z-index:1;max-width:720px}
+.hero .eyebrow{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:.35rem 1rem;border-radius:99px;font-size:.85rem;font-weight:600;margin-bottom:1.2rem}
+.hero h1{color:#fff;font-size:clamp(2rem,5vw,3.2rem);margin-bottom:.8rem}
+.hero h1 em{font-style:normal;color:#7fd8f5}
+.hero p{color:#c9dde8;max-width:600px;font-size:1.05rem;margin-bottom:2rem}
+.btn{display:inline-block;padding:.85rem 1.8rem;border-radius:6px;font-weight:700;font-size:.95rem;transition:transform .2s,background .2s,box-shadow .2s;cursor:pointer;border:0}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,156,204,.35)}
+.btn-ghost{border:2px solid rgba(255,255,255,.5);color:#fff;background:transparent}
+.btn-ghost:hover{border-color:#fff;transform:translateY(-2px)}
 .cta-row{display:flex;gap:1rem;flex-wrap:wrap}
-.btn{display:inline-block;padding:.85rem 1.7rem;border-radius:99px;font-weight:700;transition:transform .2s,box-shadow .2s;font-size:.95rem}
-.btn-primary{background:var(--accent);color:var(--navy)}
-[data-theme="light"] .btn-primary{color:#fff}
-.btn-outline{border:2px solid var(--border);color:var(--white)}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(45,212,191,.25)}
 
-/* =========================================
-   MÉTRIQUES
-   ========================================= */
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-top:3rem}
-.metric{background:var(--card);border:1px solid var(--border-card);border-radius:var(--radius);padding:1.3rem;text-align:center;transition:background .4s,border-color .4s}
-.metric strong{display:block;font-size:1.9rem;color:var(--accent)}
-.metric span{font-size:.85rem;color:var(--muted)}
+/* ================================================
+   BANDEAU STATS (comme les chiffres scrum.org)
+   ================================================ */
+.stats-band{background:var(--bg);border-bottom:1px solid var(--border);transition:background .4s}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));text-align:center}
+.stat{padding:1.8rem 1rem;border-right:1px solid var(--border)}
+.stat:last-child{border-right:0}
+.stat strong{display:block;font-size:2rem;color:var(--accent);font-weight:800}
+.stat span{font-size:.85rem;color:var(--muted);font-weight:600}
 
-/* =========================================
+/* ================================================
    CLIENTS
-   ========================================= */
-.clients{background:var(--navy2);padding:1.8rem 0;border-block:1px solid var(--border);transition:background .4s}
-.clients p{text-align:center;color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:1rem}
-.client-row{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem 3rem;font-weight:700;color:var(--muted);font-size:1.05rem;opacity:.9}
+   ================================================ */
+.clients{padding:2.2rem 0}
+.clients p{text-align:center;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;margin-bottom:1.2rem;font-weight:700}
+.client-row{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem 3.5rem;font-weight:800;color:var(--heading);font-size:1.1rem;opacity:.75}
 
-/* =========================================
-   TIMELINE
-   ========================================= */
-.timeline{position:relative;margin-top:1rem}
-.timeline::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:linear-gradient(var(--accent),transparent)}
-.t-item{position:relative;padding:0 0 2.2rem 2.5rem}
-.t-item::before{content:"";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:var(--navy);border:3px solid var(--accent);transition:background .4s}
-.t-item .date{color:var(--accent);font-weight:700;font-size:.85rem}
-.t-item h3{color:var(--white);margin:.2rem 0}
-.t-item .client{color:var(--muted);font-size:.9rem;font-weight:600;margin-bottom:.4rem}
-.t-item p{color:var(--muted);font-size:.95rem}
-.t-item strong{color:var(--accent)}
-.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
-.tag{background:var(--tag-bg);color:var(--accent);border:1px solid var(--tag-border);padding:.2rem .7rem;border-radius:99px;font-size:.75rem;font-weight:600}
+/* ================================================
+   CARTES SERVICES (style "certification cards")
+   ================================================ */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,background .4s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.card .badge-icon{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;margin-bottom:1rem;background:linear-gradient(135deg,var(--accent),var(--blue2));color:#fff;flex-shrink:0}
+.card h3{font-size:1.1rem;margin-bottom:.4rem}
+.card p{color:var(--muted);font-size:.92rem;flex-grow:1}
+.card .card-link{margin-top:1rem;font-weight:700;font-size:.9rem}
+.card .card-link::after{content:" →";transition:margin .2s}
+.card:hover .card-link::after{margin-left:4px}
 
-/* =========================================
-   CARTES
-   ========================================= */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
-.card{background:var(--card);border:1px solid var(--border-card);border-radius:var(--radius);padding:1.5rem;transition:transform .2s,border-color .2s,background .4s}
-.card:hover{transform:translateY(-4px);border-color:var(--tag-border)}
-.card h3{color:var(--white);font-size:1.05rem;margin-bottom:.3rem}
-.card p{color:var(--muted);font-size:.9rem}
-.card .icon{font-size:1.6rem;margin-bottom:.6rem;display:block}
+/* ================================================
+   PARCOURS — cartes horizontales type scrum.org
+   ================================================ */
+.exp-card{background:var(--card);border:1px solid var(--border);border-left:5px solid var(--accent);border-radius:var(--radius);padding:1.6rem 1.8rem;margin-bottom:1.1rem;box-shadow:var(--shadow);display:grid;grid-template-columns:130px 1fr;gap:1.5rem;transition:transform .2s,box-shadow .2s,background .4s}
+.exp-card:hover{transform:translateX(4px);box-shadow:var(--shadow-hover)}
+.exp-date{color:var(--accent);font-weight:800;font-size:.95rem}
+.exp-card h3{font-size:1.1rem}
+.exp-card .client{color:var(--muted);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;margin:.15rem 0 .5rem}
+.exp-card p{color:var(--muted);font-size:.93rem}
+.exp-card strong{color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.tag{background:var(--bg-alt);color:var(--heading);border:1px solid var(--border);padding:.2rem .75rem;border-radius:99px;font-size:.75rem;font-weight:700}
 
-/* =========================================
+/* ================================================
+   BANDE CITATION (dark band type scrum.org)
+   ================================================ */
+.quote-band{background:var(--bg-band);color:var(--band-text);padding:clamp(3rem,6vw,4.5rem) 0;text-align:center;transition:background .4s}
+.quote-band blockquote{font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:600;max-width:820px;margin:0 auto .8rem;line-height:1.5}
+.quote-band blockquote em{color:#7fd8f5;font-style:normal}
+.quote-band cite{color:#9dc3d6;font-size:.9rem;font-style:normal}
+
+/* ================================================
+   CERTIFICATIONS — badges circulaires
+   ================================================ */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.3rem}
+.cert{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem 1.2rem;text-align:center;box-shadow:var(--shadow);transition:transform .2s,background .4s}
+.cert:hover{transform:translateY(-4px)}
+.cert .medal{width:70px;height:70px;margin:0 auto 1rem;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;background:linear-gradient(135deg,var(--green),#2a8a26);color:#fff;box-shadow:0 4px 12px rgba(58,170,53,.35)}
+.cert:nth-child(even) .medal{background:linear-gradient(135deg,var(--accent),var(--blue2));box-shadow:0 4px 12px rgba(0,156,204,.35)}
+.cert h3{font-size:.98rem;margin-bottom:.2rem}
+.cert p{color:var(--muted);font-size:.82rem}
+
+/* ================================================
    CONTACT
-   ========================================= */
+   ================================================ */
 .contact-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(1.5rem,4vw,3rem);display:grid;grid-template-columns:1fr 1.2fr;gap:2.5rem;box-shadow:var(--shadow);transition:background .4s}
-.contact-info h3{color:var(--white);margin-bottom:.8rem}
-.contact-info a{display:block;margin:.5rem 0;font-weight:600}
+.contact-info h3{margin-bottom:.8rem}
+.contact-info a{display:block;margin:.5rem 0;font-weight:700}
+.contact-info .note{color:var(--muted);margin-top:1rem;font-size:.9rem}
 form{display:grid;gap:.9rem}
-label{font-size:.85rem;color:var(--muted);font-weight:600}
-input,textarea{width:100%;background:var(--navy);border:1px solid var(--border);border-radius:8px;padding:.75rem .9rem;color:var(--text);font:inherit;margin-top:.25rem;transition:background .4s}
+label{font-size:.85rem;color:var(--muted);font-weight:700}
+input,textarea{width:100%;background:var(--bg-alt);border:1px solid var(--border);border-radius:6px;padding:.75rem .9rem;color:var(--text);font:inherit;margin-top:.25rem;transition:background .4s}
 input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
-form .btn{border:0;cursor:pointer;justify-self:start}
+form .btn{justify-self:start}
 
-footer{padding:2rem 0;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border)}
+/* ================================================
+   FOOTER riche (colonnes, type scrum.org)
+   ================================================ */
+footer{background:var(--blue);color:#c9dde8;padding:3.5rem 0 1.5rem;transition:background .4s}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
+.foot-grid h4{color:#fff;font-size:.95rem;margin-bottom:.9rem;text-transform:uppercase;letter-spacing:.08em}
+.foot-grid ul{list-style:none}
+.foot-grid li{margin-bottom:.5rem}
+.foot-grid a{color:#c9dde8;font-size:.9rem}
+.foot-grid a:hover{color:#7fd8f5}
+.foot-brand strong{color:#fff;font-size:1.2rem;display:block;margin-bottom:.5rem}
+.foot-brand p{font-size:.9rem;max-width:300px}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:1.3rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;font-size:.82rem;color:#9dc3d6}
 
-/* =========================================
-   ANIMATIONS
-   ========================================= */
+/* ================================================
+   ANIMATIONS & RESPONSIVE
+   ================================================ */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
 .reveal.visible{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
-  .badge::before{animation:none}
   html{scroll-behavior:auto}
 }
-
-/* =========================================
-   RESPONSIVE
-   ========================================= */
+@media(max-width:900px){
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
 @media(max-width:768px){
   .burger{display:block}
-  .nav-links{position:fixed;inset:64px 0 auto 0;background:var(--navy2);flex-direction:column;padding:1.5rem;gap:1.2rem;transform:translateY(-140%);transition:transform .3s;border-bottom:1px solid var(--border);align-items:flex-start}
+  .nav-links{position:fixed;inset:110px 0 auto 0;background:var(--bg);flex-direction:column;padding:1.5rem;gap:1.2rem;transform:translateY(-160%);transition:transform .3s;border-bottom:1px solid var(--border);align-items:flex-start;z-index:99}
   .nav-links.open{transform:none}
+  .exp-card{grid-template-columns:1fr;gap:.4rem}
   .contact-box{grid-template-columns:1fr}
+  .stat{border-right:0;border-bottom:1px solid var(--border)}
+  .stat:last-child{border-bottom:0}
 }
 </style>
 </head>
 <body>
 
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  ✅ Disponible pour CDI &amp; Missions — Toulouse &amp; remote • <a href="#contact">Planifions un échange →</a>
+</div>
+
 <!-- ============ HEADER ============ -->
 <header>
   <nav class="container" aria-label="Navigation principale">
-    <a class="logo" href="#accueil">XF <span>SE TIAO</span></a>
+    <a class="logo" href="#accueil">
+      <strong>Xavier-Frédéric SE TIAO</strong>
+      <span>Professional Scrum Master</span>
+    </a>
     <ul class="nav-links" id="menu">
+      <li><a href="#services">Expertises</a></li>
       <li><a href="#parcours">Parcours</a></li>
-      <li><a href="#approche">Approche</a></li>
       <li><a href="#certifs">Certifications</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="nav-cta">Me contacter</a></li>
     </ul>
     <div class="nav-actions">
-      <button class="theme-toggle" id="themeToggle" aria-label="Basculer le thème clair/sombre" title="Thème auto selon votre heure locale — cliquez pour forcer">🌙</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Basculer le thème clair/sombre" title="Thème auto selon votre heure locale — cliquez pour forcer">☀️</button>
       <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
     </div>
   </nav>
@@ -182,23 +236,29 @@ footer{padding:2rem 0;text-align:center;color:var(--muted);font-size:.85rem;bord
 <main>
 <!-- ============ HERO ============ -->
 <section class="hero" id="accueil">
-  <div class="container">
-    <span class="badge">Disponible — CDI &amp; Missions</span>
-    <h1>Xavier-Frédéric SE TIAO<br><em>Scrum Master &amp; Servant Leader</em></h1>
-    <p class="role">Chef de Projet Agile • Secteurs critiques : Cyber / Spatial / Public</p>
-    <p class="pitch">Avec plus de 8 ans d'expérience en gestion de services IT, j'accompagne les équipes à libérer leur potentiel, lever les obstacles et livrer durablement de la valeur. Mon approche : l'humain d'abord, avec humilité et écoute active — pour des résultats mesurables.</p>
+  <div class="container hero-inner">
+    <span class="eyebrow">Scrum Master • Servant Leader • Secteurs critiques</span>
+    <h1>Aider les équipes à résoudre des <em>problèmes complexes</em>, durablement.</h1>
+    <p>Plus de 8 ans d'expérience en gestion de services IT dans les secteurs Cyber, Spatial et Public. J'accompagne les équipes à libérer leur potentiel, lever les obstacles et livrer de la valeur mesurable — avec humilité et écoute active.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#contact">Me contacter</a>
-      <a class="btn btn-outline" href="#parcours">Découvrir mon parcours</a>
-    </div>
-    <div class="metrics">
-      <div class="metric"><strong>98%</strong><span>SLA atteint (CRO)</span></div>
-      <div class="metric"><strong>-40%</strong><span>MTTR (Service Manager)</span></div>
-      <div class="metric"><strong>+10%</strong><span>Vélocité équipes Scrum</span></div>
-      <div class="metric"><strong>8+ ans</strong><span>d'expérience IT &amp; Agile</span></div>
+      <a class="btn btn-primary" href="#parcours">Découvrir mon parcours</a>
+      <a class="btn btn-ghost" href="#contact">Planifier un échange</a>
     </div>
   </div>
 </section>
+
+<!-- ============ STATS ============ -->
+<div class="stats-band">
+  <div class="container">
+    <div class="stats">
+      <div class="stat"><strong>98%</strong><span>SLA atteint (CRO)</span></div>
+      <div class="stat"><strong>-40%</strong><span>MTTR en Service Management</span></div>
+      <div class="stat"><strong>+10%</strong><span>Vélocité des équipes Scrum</span></div>
+      <div class="stat"><strong>8+ ans</strong><span>d'expérience IT &amp; Agile</span></div>
+      <div class="stat"><strong>16</strong><span>collaborateurs managés</span></div>
+    </div>
+  </div>
+</div>
 
 <!-- ============ CLIENTS ============ -->
 <section class="clients" aria-label="Références clients">
@@ -211,79 +271,118 @@ footer{padding:2rem 0;text-align:center;color:var(--muted);font-size:.85rem;bord
   </div>
 </section>
 
+<!-- ============ EXPERTISES (style certification cards) ============ -->
+<section class="section section-alt" id="services">
+  <div class="container">
+    <div class="center">
+      <h2>Mes domaines d'expertise</h2>
+      <p class="sub">Trois piliers au service de la performance des équipes et de la transformation des organisations.</p>
+    </div>
+    <div class="grid">
+      <div class="card reveal">
+        <span class="badge-icon" aria-hidden="true">🧭</span>
+        <h3>Facilitation Scrum &amp; Agilité à l'échelle</h3>
+        <p>Facilitation d'équipes Scrum et Kanban, coordination multi-squads (jusqu'à 3 squads), accélération de la maturité agile et amélioration continue. Vélocité +10% chez TotalEnergies.</p>
+        <a class="card-link" href="#parcours">Voir les missions</a>
+      </div>
+      <div class="card reveal">
+        <span class="badge-icon" aria-hidden="true">🛡️</span>
+        <h3>Cyber-résilience &amp; Secteurs critiques</h3>
+        <p>Pilotage de projets cyber (Bastion, BCP/DRP, squads Prevent/Protect/MDR), audits de sécurité et opérations critiques dans le spatial, l'énergie et le secteur public.</p>
+        <a class="card-link" href="#parcours">Voir les missions</a>
+      </div>
+      <div class="card reveal">
+        <span class="badge-icon" aria-hidden="true">🤝</span>
+        <h3>Servant Leadership &amp; Coaching</h3>
+        <p>Management agile d'équipes jusqu'à 16 collaborateurs, coaching individuel, transfert de savoirs, mentoring académique (Jury BTS SIO) et accompagnement RGAA.</p>
+        <a class="card-link" href="#contact">En discuter</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ PARCOURS ============ -->
 <section class="section" id="parcours">
   <div class="container">
-    <p class="kicker">Parcours</p>
-    <h2>Expériences clés</h2>
-    <p class="sub">Une sélection de missions stratégiques axées sur la transformation digitale et l'agilité à l'échelle, fondées sur la facilitation et l'intelligence collective.</p>
-    <div class="timeline">
-      <article class="t-item reveal">
-        <span class="date">2026 – Présent</span>
+    <div class="center">
+      <h2>Expériences clés</h2>
+      <p class="sub">Une sélection de missions stratégiques axées sur la transformation digitale et l'agilité à l'échelle.</p>
+    </div>
+
+    <article class="exp-card reveal">
+      <div class="exp-date">2026 – Présent</div>
+      <div>
         <h3>Consultant Agile — OPEN</h3>
         <p class="client">Transformation</p>
         <p>Accompagnement agile &amp; RGAA, transfert de savoirs structuré, accélération de la maturité Scrum et pilotage de l'amélioration continue.</p>
         <div class="tags"><span class="tag">Coaching Agile</span><span class="tag">RGAA</span><span class="tag">Amélioration continue</span></div>
-      </article>
-      <article class="t-item reveal">
-        <span class="date">2025</span>
+      </div>
+    </article>
+
+    <article class="exp-card reveal">
+      <div class="exp-date">2025</div>
+      <div>
         <h3>Chef de Projet / Product Owner — AMODDEX</h3>
         <p class="client">Client : CNES</p>
         <p>Transformation digitale et migration Microsoft 365 (PPST validé). Pilotage de la roadmap produit et coordination de 3 squads techniques.</p>
         <div class="tags"><span class="tag">M365</span><span class="tag">Roadmap produit</span><span class="tag">3 squads</span></div>
-      </article>
-      <article class="t-item reveal">
-        <span class="date">2024</span>
+      </div>
+    </article>
+
+    <article class="exp-card reveal">
+      <div class="exp-date">2024</div>
+      <div>
         <h3>Scrum Master — AMODDEX</h3>
         <p class="client">Client : TotalEnergies</p>
         <p>Optimisation des processus PRINT &amp; Cyber-résilience. Facilitation Scrum pour 2 équipes : <strong>vélocité +10%, MTTR -10%</strong>.</p>
         <div class="tags"><span class="tag">Scrum</span><span class="tag">Cyber-résilience</span><span class="tag">Facilitation</span></div>
-      </article>
-      <article class="t-item reveal">
-        <span class="date">2024</span>
+      </div>
+    </article>
+
+    <article class="exp-card reveal">
+      <div class="exp-date">2024</div>
+      <div>
         <h3>Chef de Projet Cyber — Sopra Steria</h3>
         <p class="client">Client : SGP</p>
         <p>Sécurisation des opérations critiques. Coordination de 3 squads (Prevent / Protect / MDR) en Kanban. Mise en place Bastion, BCP &amp; DRP.</p>
         <div class="tags"><span class="tag">Kanban</span><span class="tag">Bastion</span><span class="tag">BCP/DRP</span></div>
-      </article>
-      <article class="t-item reveal">
-        <span class="date">2021 – 2024</span>
+      </div>
+    </article>
+
+    <article class="exp-card reveal">
+      <div class="exp-date">2021 – 2024</div>
+      <div>
         <h3>Service Manager — SPIE ICS</h3>
         <p class="client">Client : Conseil Régional Occitanie</p>
         <p>Modernisation IT. Management agile de 16 collaborateurs : <strong>SLA 98%, MTTR -40%</strong>, pilotage d'audit cyber.</p>
         <div class="tags"><span class="tag">Management 16 pers.</span><span class="tag">ITIL</span><span class="tag">Audit cyber</span></div>
-      </article>
-    </div>
+      </div>
+    </article>
   </div>
 </section>
 
-<!-- ============ APPROCHE ============ -->
-<section class="section" id="approche" style="background:var(--navy2)">
+<!-- ============ CITATION (bande sombre type scrum.org) ============ -->
+<section class="quote-band">
   <div class="container">
-    <p class="kicker">Ma philosophie</p>
-    <h2>Servant Leadership &amp; Transfert de savoirs</h2>
-    <p class="sub">Le produit d'un Scrum Master, c'est son équipe. Chaque action que j'entreprends est au service de sa montée en performance.</p>
-    <div class="grid">
-      <div class="card reveal"><span class="icon">🤝</span><h3>Servant Leader</h3><p>Lever les obstacles, protéger l'équipe des distractions et créer les conditions de l'auto-organisation.</p></div>
-      <div class="card reveal"><span class="icon">🎯</span><h3>Coaching &amp; Facilitation</h3><p>Coaching individuel, questions puissantes, rétrospectives ciblées et intelligence collective.</p></div>
-      <div class="card reveal"><span class="icon">📚</span><h3>Mentor &amp; Formateur</h3><p>Jury BTS SIO, mentoring académique (Institut Limayrac), accompagnement RGAA &amp; agilité. 10 ans d'enseignement du Hip-Hop : la pédagogie dans l'ADN.</p></div>
-    </div>
+    <blockquote>« Le produit d'un Scrum Master, c'est <em>son équipe</em>. Chaque action que j'entreprends est au service de sa montée en performance. »</blockquote>
+    <cite>— Ma philosophie de Servant Leader, inspirée du Professional Scrum</cite>
   </div>
 </section>
 
 <!-- ============ CERTIFICATIONS ============ -->
-<section class="section" id="certifs">
+<section class="section section-alt" id="certifs">
   <div class="container">
-    <p class="kicker">Validation</p>
-    <h2>Certifications &amp; Hard Skills</h2>
-    <p class="sub">Une expertise méthodologique et technique validée, au service de la performance d'équipe.</p>
-    <div class="grid">
-      <div class="card reveal"><span class="icon">🏅</span><h3>Scrum Master (icSM)</h3><p>International Scrum League</p></div>
-      <div class="card reveal"><span class="icon">🏅</span><h3>Scrum Alliance Certified</h3><p>Scrum Alliance</p></div>
-      <div class="card reveal"><span class="icon">📊</span><h3>Gestion Agile &amp; Kanban</h3><p>Certification Unow</p></div>
-      <div class="card reveal"><span class="icon">🤖</span><h3>IA Générative — Essentiels</h3><p>Microsoft / LinkedIn</p></div>
-      <div class="card reveal"><span class="icon">🔒</span><h3>Cybersécurité : Fondations &amp; Menaces</h3><p>Microsoft / LinkedIn</p></div>
-      <div class="card reveal"><span class="icon">🛠️</span><h3>Outils</h3><p>JIRA • ServiceNow • M365 • Azure • SentinelOne</p></div>
+    <div class="center">
+      <h2>Certifications &amp; Hard Skills</h2>
+      <p class="sub">Une expertise méthodologique et technique validée par des certifications reconnues.</p>
+    </div>
+    <div class="cert-grid">
+      <div class="cert reveal"><div class="medal" aria-hidden="true">🏅</div><h3>Scrum Master (icSM)</h3><p>International Scrum League</p></div>
+      <div class="cert reveal"><div class="medal" aria-hidden="true">🏅</div><h3>Scrum Alliance Certified</h3><p>Scrum Alliance</p></div>
+      <div class="cert reveal"><div class="medal" aria-hidden="true">📊</div><h3>Gestion Agile &amp; Kanban</h3><p>Certification Unow</p></div>
+      <div class="cert reveal"><div class="medal" aria-hidden="true">🤖</div><h3>IA Générative — Essentiels</h3><p>Microsoft / LinkedIn</p></div>
+      <div class="cert reveal"><div class="medal" aria-hidden="true">🔒</div><h3>Cybersécurité : Fondations &amp; Menaces</h3><p>Microsoft / LinkedIn</p></div>
+      <div class="cert reveal"><div class="medal" aria-hidden="true">🛠️</div><h3>Outils maîtrisés</h3><p>JIRA • ServiceNow • M365 • Azure • SentinelOne</p></div>
     </div>
   </div>
 </section>
@@ -291,15 +390,16 @@ footer{padding:2rem 0;text-align:center;color:var(--muted);font-size:.85rem;bord
 <!-- ============ CONTACT ============ -->
 <section class="section" id="contact">
   <div class="container">
-    <p class="kicker">Échangeons</p>
-    <h2>Vos enjeux, mon expertise</h2>
-    <p class="sub">À la recherche d'un profil alliant rigueur opérationnelle et leadership bienveillant ? Planifions un premier échange.</p>
+    <div class="center">
+      <h2>Échangeons sur vos enjeux</h2>
+      <p class="sub">À la recherche d'un profil alliant rigueur opérationnelle et leadership bienveillant ? Planifions un premier échange structuré.</p>
+    </div>
     <div class="contact-box">
       <div class="contact-info">
         <h3>Contact direct</h3>
         <a href="mailto:setiao@ik.me">📧 setiao@ik.me</a>
         <a href="https://www.linkedin.com/" target="_blank" rel="noopener">💼 LinkedIn</a>
-        <p style="color:var(--muted);margin-top:1rem;font-size:.9rem">Réponse sous 24h. Disponible pour CDI et missions en France (Toulouse &amp; remote).</p>
+        <p class="note">Réponse sous 24h. Disponible pour CDI et missions en France (Toulouse &amp; remote).</p>
       </div>
       <form action="mailto:setiao@ik.me" method="post" enctype="text/plain">
         <div><label for="nom">Nom complet</label><input id="nom" name="nom" required autocomplete="name"></div>
@@ -313,14 +413,50 @@ footer{padding:2rem 0;text-align:center;color:var(--muted);font-size:.85rem;bord
 </section>
 </main>
 
+<!-- ============ FOOTER riche ============ -->
 <footer>
-  <p>© 2026 Xavier-Frédéric SE TIAO — Scrum Master &amp; Servant Leader</p>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Xavier-Frédéric SE TIAO</strong>
+        <p>Scrum Master &amp; Servant Leader. J'aide les équipes à résoudre des problèmes complexes dans les secteurs Cyber, Spatial et Public.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#services">Expertises</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="#certifs">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Expertises</h4>
+        <ul>
+          <li><a href="#services">Facilitation Scrum</a></li>
+          <li><a href="#services">Cyber-résilience</a></li>
+          <li><a href="#services">Servant Leadership</a></li>
+          <li><a href="#services">Migration M365</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:setiao@ik.me">setiao@ik.me</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="#contact">Toulouse &amp; remote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Xavier-Frédéric SE TIAO — Tous droits réservés</span>
+      <span>Site conçu selon les standards RGAA • Thème auto jour/nuit 🌗</span>
+    </div>
+  </div>
 </footer>
 
 <script>
-/* =========================================
-   MENU MOBILE
-   ========================================= */
+/* ===== MENU MOBILE ===== */
 function toggleMenu(btn){
   const menu = document.getElementById('menu');
   const open = menu.classList.toggle('open');
@@ -329,33 +465,26 @@ function toggleMenu(btn){
 document.querySelectorAll('#menu a').forEach(a =>
   a.addEventListener('click', () => {
     document.getElementById('menu').classList.remove('open');
-    document.querySelector('.burger').setAttribute('aria-expanded', 'false');
+    document.querySelector('.burger').setAttribute('aria-expanded','false');
   })
 );
 
-/* =========================================
-   ANIMATIONS AU SCROLL
-   ========================================= */
+/* ===== ANIMATIONS AU SCROLL ===== */
 const io = new IntersectionObserver(entries =>
   entries.forEach(e => {
     if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
-  }), { threshold: .12 });
+  }), { threshold:.12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-/* =========================================
-   THÈME AUTO — basé sur l'heure locale du
-   pays du visiteur (fuseau horaire), en
-   temps réel. Priorité : choix manuel.
-   ========================================= */
+/* ===== THÈME AUTO — heure locale du pays du visiteur, temps réel ===== */
 (function(){
   const html = document.documentElement;
   const btn  = document.getElementById('themeToggle');
-  const KEY  = 'theme-pref'; // 'light' | 'dark' | null (= auto)
+  const KEY  = 'theme-pref';
 
-  // 🌍 L'horloge du navigateur suit le fuseau du pays du visiteur
   function isDaytimeInVisitorCountry(){
-    const hour = new Date().getHours(); // heure locale du visiteur
-    return hour >= 7 && hour < 19;      // jour : 7h → 19h
+    const hour = new Date().getHours(); // suit le fuseau du pays du visiteur
+    return hour >= 7 && hour < 19;
   }
 
   function apply(theme, isAuto){
@@ -368,25 +497,18 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   function resolve(){
     const saved = localStorage.getItem(KEY);
-    if (saved){ apply(saved, false); return; }              // choix manuel mémorisé
-    apply(isDaytimeInVisitorCountry() ? 'light' : 'dark', true); // mode auto
+    if (saved){ apply(saved, false); return; }
+    apply(isDaytimeInVisitorCountry() ? 'light' : 'dark', true);
   }
 
-  // 🎛️ Clic = forcer le thème inverse / Double-clic = retour auto
   btn.addEventListener('click', () => {
     const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     localStorage.setItem(KEY, next);
     apply(next, false);
   });
-  btn.addEventListener('dblclick', () => {
-    localStorage.removeItem(KEY);
-    resolve();
-  });
+  btn.addEventListener('dblclick', () => { localStorage.removeItem(KEY); resolve(); });
 
-  // 🔄 TEMPS RÉEL : re-vérification chaque minute
   setInterval(() => { if (!localStorage.getItem(KEY)) resolve(); }, 60000);
-
-  // ⚡ Re-vérification quand l'onglet redevient actif
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && !localStorage.getItem(KEY)) resolve();
   });
