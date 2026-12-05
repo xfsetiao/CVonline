@@ -6,7 +6,7 @@
   <title>Xavier-Frédéric SE TIAO | Servant Leader · Scrum Master · Change Manager</title>
   <meta name="description" content="CV en ligne de Xavier-Frédéric SE TIAO — Servant Leader, Scrum Master & Change Manager, Manager d'équipes pluridisciplinaires et Explorateur GenAI. 8+ ans d'expérience dans les secteurs Aéronautique, Spatial, Cybersécurité et Public.">
   <meta property="og:title" content="Xavier-Frédéric SE TIAO | Scrum Master · Change Manager · Manager">
-  <meta property="og:description" content="Servant Leader | Scrum Master & Change Manager | Manager d'équipes pluridisciplinaires | Explorateur GenAI — Scalian, ATR, Liebherr, CNES, TotalEnergies, Sopra Steria, SPIE ICS.">
+  <meta property="og:description" content="Servant Leader | Scrum Master & Change Manager | Management d'équipes pluridisciplinaires | Explorateur GenAI — Scalian, ATR, Liebherr, CNES, TotalEnergies, Sopra Steria, SPIE ICS.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://xfsetiao.github.io/CVonline/">
   <link rel="canonical" href="https://xfsetiao.github.io/CVonline/">
@@ -18,67 +18,65 @@
 
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS — MODE SOMBRE VERRE DÉPOLI (DÉFAUT) & MODE CLAIR ARCHITECTURAL
+       1. DESIGN TOKENS — GLASSMORPHISM SOMBRE (NUIT) & CLAIR ARCHITECTURAL (JOUR)
        ========================================================================== */
     :root {
       --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-      /* Palette identitaire */
+      /* Palette architecturale & confiance */
+      --navy: #0f2547;
       --li-blue: #0a66c2;
       --li-blue-light: #38bdf8;
-      --li-blue-glow: rgba(10, 102, 194, 0.35);
       --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --coral: #e11d48;
-      --coral-soft: rgba(225, 29, 72, 0.14);
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --vermilion: #e11d48;
+      --vermilion-soft: rgba(225, 29, 72, 0.16);
 
-      /* Mode Sombre Verre Dépoli (par défaut) */
-      --bg-base: #060b16;
-      --glass-bg: rgba(15, 23, 42, 0.78);
-      --glass-bg-hover: rgba(24, 35, 56, 0.86);
-      --glass-sub: rgba(15, 23, 42, 0.58);
-      --glass-nav: rgba(10, 16, 29, 0.80);
-      --glass-input: rgba(30, 41, 59, 0.65);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-border-hover: rgba(56, 189, 248, 0.42);
-      --glass-divider: rgba(255, 255, 255, 0.09);
+      /* Mode Sombre (Nuit) — Glassmorphism translucide */
+      --glass-bg: rgba(15, 23, 42, 0.72);
+      --glass-bg-hover: rgba(22, 34, 58, 0.80);
+      --glass-sub: rgba(15, 23, 42, 0.52);
+      --glass-nav: rgba(10, 16, 30, 0.78);
+      --glass-input: rgba(30, 41, 59, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --glass-border-hover: rgba(56, 189, 248, 0.45);
+      --glass-divider: rgba(255, 255, 255, 0.10);
 
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
       --link-color: #60a5fa;
 
-      --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      --shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(56, 189, 248, 0.22);
+      --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.24);
       --radius-card: 14px;
       --radius-pill: 9999px;
       --nav-height: 58px;
     }
 
-    /* Mode Clair Architectural */
     [data-theme="light"] {
-      --bg-base: #e6f0fa;
-      --glass-bg: rgba(255, 255, 255, 0.82);
-      --glass-bg-hover: rgba(255, 255, 255, 0.94);
-      --glass-sub: rgba(241, 245, 249, 0.78);
-      --glass-nav: rgba(255, 255, 255, 0.86);
-      --glass-input: rgba(226, 232, 240, 0.68);
-      --glass-border: rgba(15, 37, 71, 0.13);
-      --glass-border-hover: rgba(10, 102, 194, 0.38);
-      --glass-divider: rgba(15, 37, 71, 0.09);
+      /* Mode Clair (Jour) — Glassmorphism lumineux haute lisibilité */
+      --glass-bg: rgba(255, 255, 255, 0.76);
+      --glass-bg-hover: rgba(255, 255, 255, 0.88);
+      --glass-sub: rgba(248, 250, 252, 0.72);
+      --glass-nav: rgba(255, 255, 255, 0.82);
+      --glass-input: rgba(241, 245, 249, 0.78);
+      --glass-border: rgba(15, 37, 71, 0.14);
+      --glass-border-hover: rgba(10, 102, 194, 0.40);
+      --glass-divider: rgba(15, 37, 71, 0.10);
 
       --text-primary: #0f172a;
       --text-secondary: #334155;
-      --text-muted: #64748b;
+      --text-muted: #475569;
       --link-color: #0a66c2;
 
-      --shadow-card: 0 8px 28px rgba(15, 37, 71, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      --shadow-hover: 0 14px 34px rgba(15, 37, 71, 0.13), 0 0 0 1px rgba(10, 102, 194, 0.22);
+      --shadow-card: 0 8px 28px rgba(15, 37, 71, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+      --shadow-hover: 0 14px 36px rgba(15, 37, 71, 0.15), 0 0 0 1px rgba(10, 102, 194, 0.22);
     }
 
     /* ==========================================================================
-       2. RESET, ACCESSIBILITÉ & FOND MÉTÉO ADAPTATIF TOULOUSE (JOUR & NUIT)
+       2. RESET, ACCESSIBILITÉ & CALQUES MÉTÉO (z-index 0 / 1 / 2)
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -93,17 +91,17 @@
 
     body {
       font-family: var(--font-body);
-      background-color: var(--bg-base);
+      background: transparent;
       color: var(--text-primary);
       font-size: 14px;
       line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background-color 0.35s ease, color 0.35s ease;
+      transition: color 0.35s ease;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, h4, .kpi-value {
+    h1, h2, h3, h4, .kpi-num {
       font-family: var(--font-display);
     }
 
@@ -113,19 +111,9 @@
       transition: color 0.2s ease;
     }
 
-    a:hover {
-      text-decoration: underline;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--li-blue-light);
-      outline-offset: 2px;
-    }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--li-blue-light); outline-offset: 2px; }
 
     .sr-only {
       position: absolute;
@@ -139,175 +127,68 @@
       border: 0;
     }
 
-    /* Couche d'arrière-plan météo adaptative plein écran */
-    .weather-bg {
+    /* Calque 0 : Ciel atmosphérique adaptatif */
+    #weather-sky {
       position: fixed;
       inset: 0;
       z-index: 0;
-      overflow: hidden;
       pointer-events: none;
-      transition: background 1.1s ease;
+      transition: background 0.8s ease;
     }
 
-    #weatherCanvas {
-      display: block;
+    /* Calque 1 : Canvas d'animations météo (devicePixelRatio) */
+    #weather-canvas {
+      position: fixed;
+      inset: 0;
       width: 100%;
       height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      display: block;
     }
 
     /* Dégradés de ciel — MODE CLAIR (JOUR À TOULOUSE) */
-    [data-theme="light"] .weather-bg[data-weather="clear"] {
-      background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 32%, #dbeafe 72%, #f8fafc 100%);
+    [data-theme="light"] #weather-sky[data-weather="clear"] {
+      background: linear-gradient(180deg, #0284c7 0%, #38bdf8 34%, #bae6fd 72%, #f0f9ff 100%);
     }
-    [data-theme="light"] .weather-bg[data-weather="cloudy"] {
-      background: linear-gradient(180deg, #94a3b8 0%, #cbd5e1 42%, #e2e8f0 78%, #f1f5f9 100%);
+    [data-theme="light"] #weather-sky[data-weather="cloudy"] {
+      background: linear-gradient(180deg, #64748b 0%, #94a3b8 38%, #cbd5e1 74%, #e2e8f0 100%);
     }
-    [data-theme="light"] .weather-bg[data-weather="fog"] {
-      background: linear-gradient(180deg, #cbd5e1 0%, #e2e8f0 45%, #f1f5f9 100%);
+    [data-theme="light"] #weather-sky[data-weather="fog"] {
+      background: linear-gradient(180deg, #cbd5e1 0%, #e2e8f0 48%, #f8fafc 100%);
     }
-    [data-theme="light"] .weather-bg[data-weather="rain"] {
-      background: linear-gradient(180deg, #475569 0%, #64748b 38%, #94a3b8 75%, #cbd5e1 100%);
+    [data-theme="light"] #weather-sky[data-weather="rain"] {
+      background: linear-gradient(180deg, #334155 0%, #475569 38%, #64748b 76%, #94a3b8 100%);
     }
-    [data-theme="light"] .weather-bg[data-weather="snow"] {
-      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 48%, #f8fafc 100%);
+    [data-theme="light"] #weather-sky[data-weather="snow"] {
+      background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 42%, #e0f2fe 78%, #f8fafc 100%);
     }
-    [data-theme="light"] .weather-bg[data-weather="storm"] {
-      background: linear-gradient(180deg, #334155 0%, #475569 45%, #64748b 85%, #94a3b8 100%);
+    [data-theme="light"] #weather-sky[data-weather="storm"] {
+      background: linear-gradient(180deg, #1e293b 0%, #334155 45%, #475569 85%, #64748b 100%);
     }
 
     /* Dégradés de ciel — MODE SOMBRE (NUIT À TOULOUSE) */
-    [data-theme="dark"] .weather-bg[data-weather="clear"] {
-      background: linear-gradient(180deg, #020617 0%, #0a1430 48%, #102046 100%);
+    [data-theme="dark"] #weather-sky[data-weather="clear"] {
+      background: linear-gradient(180deg, #020617 0%, #0a1433 46%, #132554 100%);
     }
-    [data-theme="dark"] .weather-bg[data-weather="cloudy"] {
-      background: linear-gradient(180deg, #070d1d 0%, #111c33 50%, #1b2a44 100%);
+    [data-theme="dark"] #weather-sky[data-weather="cloudy"] {
+      background: linear-gradient(180deg, #060b18 0%, #0f1b33 50%, #1c2c4a 100%);
     }
-    [data-theme="dark"] .weather-bg[data-weather="fog"] {
-      background: linear-gradient(180deg, #0f172a 0%, #1e293b 55%, #273549 100%);
+    [data-theme="dark"] #weather-sky[data-weather="fog"] {
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 52%, #334155 100%);
     }
-    [data-theme="dark"] .weather-bg[data-weather="rain"] {
-      background: linear-gradient(180deg, #040914 0%, #0d182b 48%, #16263d 100%);
+    [data-theme="dark"] #weather-sky[data-weather="rain"] {
+      background: linear-gradient(180deg, #030712 0%, #0c172b 48%, #172a45 100%);
     }
-    [data-theme="dark"] .weather-bg[data-weather="snow"] {
-      background: linear-gradient(180deg, #071124 0%, #11223d 55%, #1d3557 100%);
+    [data-theme="dark"] #weather-sky[data-weather="snow"] {
+      background: linear-gradient(180deg, #071326 0%, #112645 55%, #1e3a5f 100%);
     }
-    [data-theme="dark"] .weather-bg[data-weather="storm"] {
-      background: linear-gradient(180deg, #03060f 0%, #0e1324 50%, #1a2035 100%);
-    }
-
-    /* Badge météo compact dans la navbar */
-    .weather-nav-pill {
-      height: 35px;
-      padding: 0 11px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--glass-border);
-      background: var(--glass-sub);
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.25s ease;
-    }
-
-    .weather-nav-pill:hover {
-      border-color: var(--li-blue-light);
-      background: rgba(56, 189, 248, 0.14);
-      text-decoration: none;
-      transform: translateY(-1px);
-    }
-
-    /* Carte Météo Toulouse dans la colonne latérale */
-    .weather-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .weather-main-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--glass-sub);
-      border: 1px solid var(--glass-border);
-      margin-bottom: 10px;
-    }
-
-    .weather-temp {
-      font-family: var(--font-display);
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.1;
-    }
-
-    .weather-desc {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .weather-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .w-metric {
-      padding: 6px 8px;
-      border-radius: 8px;
-      background: var(--glass-sub);
-      border: 1px solid var(--glass-border);
-      text-align: center;
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
-
-    .w-metric strong {
-      display: block;
-      font-size: 12.5px;
-      color: var(--text-primary);
-      margin-top: 1px;
-    }
-
-    .weather-preview-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .w-pill {
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--glass-border);
-      background: var(--glass-sub);
-      color: var(--text-secondary);
-      font-size: 11.2px;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .w-pill:hover {
-      border-color: var(--li-blue-light);
-      color: var(--text-primary);
-    }
-
-    .w-pill.active {
-      background: linear-gradient(135deg, #0a66c2 0%, #0ea5e9 100%);
-      border-color: transparent;
-      color: #ffffff;
+    [data-theme="dark"] #weather-sky[data-weather="storm"] {
+      background: linear-gradient(180deg, #02040a 0%, #0b1020 50%, #181f33 100%);
     }
 
     /* ==========================================================================
-       3. ANIMATIONS D'ICÔNES DYNAMIQUES (FLOTTEMENT, ROTATION, COULEURS)
+       3. MICRO-INTERACTIONS & ANIMATIONS
        ========================================================================== */
     @keyframes floatMicro {
       0%, 100% { transform: translateY(0px); }
@@ -326,7 +207,7 @@
     }
 
     .dyn-icon {
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.28s ease, filter 0.28s ease;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.28s ease;
     }
 
     .float-slow {
@@ -334,7 +215,7 @@
     }
 
     /* ==========================================================================
-       4. BARRE DE NAVIGATION STICKY STYLE LINKEDIN (VERRE DÉPOLI)
+       4. BARRE DE NAVIGATION STICKY STYLE LINKEDIN (z-index: 1000)
        ========================================================================== */
     .navbar {
       position: sticky;
@@ -364,11 +245,10 @@
       align-items: center;
       gap: 10px;
       flex: 1;
-      max-width: 360px;
+      max-width: 350px;
       min-width: 0;
     }
 
-    /* Logo monogramme XF façon badge LinkedIn */
     .xf-badge {
       width: 38px;
       height: 38px;
@@ -377,7 +257,7 @@
       color: #ffffff;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       letter-spacing: -0.03em;
       display: inline-flex;
       align-items: center;
@@ -419,17 +299,14 @@
       background: var(--glass-input);
       color: var(--text-primary);
       font-size: 13px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .search-input::placeholder {
-      color: var(--text-secondary);
-    }
-
+    .search-input::placeholder { color: var(--text-secondary); }
     .search-input:focus {
       outline: none;
       border-color: var(--li-blue-light);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
     }
 
     .search-clear {
@@ -449,14 +326,7 @@
       font-size: 16px;
     }
 
-    .search-clear.visible {
-      display: inline-flex;
-    }
-
-    .search-clear:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--text-primary);
-    }
+    .search-clear.visible { display: inline-flex; }
 
     .nav-center {
       display: flex;
@@ -478,7 +348,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-width: 76px;
+      min-width: 78px;
       padding: 0 10px;
       color: var(--text-secondary);
       font-size: 11.5px;
@@ -487,41 +357,16 @@
       transition: color 0.25s ease;
     }
 
-    .nav-tab svg {
-      width: 19px;
-      height: 19px;
-      margin-bottom: 2px;
-    }
-
-    .nav-tab:hover {
-      color: var(--text-primary);
-      text-decoration: none;
-    }
-
-    .nav-tab:hover .dyn-icon {
-      transform: translateY(-3px) scale(1.12);
-      color: var(--li-blue-light);
-    }
-
+    .nav-tab svg { width: 19px; height: 19px; margin-bottom: 2px; }
+    .nav-tab:hover { color: var(--text-primary); text-decoration: none; }
+    .nav-tab:hover .dyn-icon { transform: translateY(-3px) scale(1.12); color: var(--li-blue-light); }
     .nav-tab[data-color="emerald"]:hover .dyn-icon,
-    .nav-tab[data-color="emerald"].active .dyn-icon {
-      color: var(--emerald);
-    }
+    .nav-tab[data-color="emerald"].active .dyn-icon { color: var(--emerald); }
+    .nav-tab[data-color="vermilion"]:hover .dyn-icon,
+    .nav-tab[data-color="vermilion"].active .dyn-icon { color: var(--vermilion); }
 
-    .nav-tab[data-color="coral"]:hover .dyn-icon,
-    .nav-tab[data-color="coral"].active .dyn-icon {
-      color: var(--coral);
-    }
-
-    .nav-tab.active {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .nav-tab.active .dyn-icon {
-      color: var(--li-blue-light);
-    }
-
+    .nav-tab.active { color: var(--text-primary); font-weight: 600; }
+    .nav-tab.active .dyn-icon { color: var(--li-blue-light); }
     .nav-tab.active::after {
       content: "";
       position: absolute;
@@ -539,6 +384,30 @@
       gap: 7px;
     }
 
+    .weather-nav-pill {
+      height: 35px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-sub);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .weather-nav-pill:hover {
+      border-color: var(--li-blue-light);
+      background: rgba(56, 189, 248, 0.16);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
     .tool-btn {
       height: 35px;
       padding: 0 12px;
@@ -552,23 +421,16 @@
       font-size: 12px;
       font-weight: 600;
       transition: all 0.25s ease;
+      white-space: nowrap;
     }
 
-    .tool-btn svg {
-      width: 15px;
-      height: 15px;
-    }
-
+    .tool-btn svg { width: 15px; height: 15px; }
     .tool-btn:hover {
       border-color: var(--li-blue-light);
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.16);
       transform: translateY(-1px);
     }
-
-    .tool-btn:hover .dyn-icon {
-      transform: rotate(18deg) scale(1.1);
-      color: var(--li-blue-light);
-    }
+    .tool-btn:hover .dyn-icon { transform: rotate(16deg) scale(1.1); color: var(--li-blue-light); }
 
     .mobile-menu-btn {
       display: none;
@@ -596,17 +458,13 @@
       padding: 12px 16px 16px;
     }
 
-    .mobile-drawer.open {
-      display: block;
-    }
-
+    .mobile-drawer.open { display: block; }
     .mobile-drawer-grid {
       list-style: none;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
     }
-
     .mobile-drawer-grid a {
       display: flex;
       align-items: center;
@@ -621,16 +479,16 @@
     }
 
     /* ==========================================================================
-       5. GRILLE 2 COLONNES LINKEDIN (~70% / ~30%) & CARTES VERRE DÉPOLI
+       5. GRILLE 2 COLONNES (z-index: 2) & CARTES GLASSMORPHISM
        ========================================================================== */
     .layout-container {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       max-width: 1180px;
-      margin: 22px auto 34px;
+      margin: 22px auto 26px;
       padding: 0 16px;
       display: grid;
-      grid-template-columns: minmax(0, 70%) minmax(0, 30%);
+      grid-template-columns: minmax(0, 69%) minmax(0, 31%);
       gap: 20px;
       align-items: start;
     }
@@ -648,7 +506,6 @@
       top: 76px;
     }
 
-    /* Effet Glassmorphism unifié sur toutes les cartes */
     .glass-card {
       background: var(--glass-bg);
       backdrop-filter: blur(16px) saturate(140%);
@@ -665,13 +522,8 @@
       box-shadow: var(--shadow-hover);
     }
 
-    .card-body {
-      padding: 22px 24px;
-    }
-
-    .sidebar-body {
-      padding: 18px 18px;
-    }
+    .card-body { padding: 22px 24px; }
+    .sidebar-body { padding: 18px; }
 
     .card-header {
       display: flex;
@@ -700,16 +552,8 @@
       box-shadow: 0 0 10px var(--li-blue-light);
       flex-shrink: 0;
     }
-
-    .title-accent.emerald {
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
-    }
-
-    .title-accent.coral {
-      background: var(--coral);
-      box-shadow: 0 0 10px var(--coral);
-    }
+    .title-accent.emerald { background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .title-accent.vermilion { background: var(--vermilion); box-shadow: 0 0 10px var(--vermilion); }
 
     .sidebar-title {
       font-size: 15px;
@@ -718,10 +562,9 @@
       margin-bottom: 12px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
-    /* Barre de statut recherche */
     .search-status {
       display: none;
       align-items: center;
@@ -729,19 +572,15 @@
       gap: 12px;
       padding: 12px 16px;
       border-radius: var(--radius-card);
-      background: rgba(14, 165, 233, 0.14);
+      background: rgba(14, 165, 233, 0.16);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      border: 1px solid rgba(56, 189, 248, 0.42);
       font-size: 13.5px;
     }
-
-    .search-status.visible {
-      display: flex;
-    }
-
+    .search-status.visible { display: flex; }
     .search-status button {
       border: none;
-      background: rgba(56, 189, 248, 0.2);
+      background: rgba(56, 189, 248, 0.22);
       color: var(--text-primary);
       font-weight: 600;
       font-size: 12.5px;
@@ -750,7 +589,7 @@
     }
 
     /* ==========================================================================
-       6. CARTE PROFIL (HERO) — BANNIÈRE SVG + AVATAR + EMPLOYEURS
+       6. CARTE PROFIL (HERO) — BANNIÈRE SVG + AVATAR + ACTIONS
        ========================================================================== */
     .profile-banner {
       position: relative;
@@ -763,7 +602,6 @@
       padding: 16px 24px 16px 195px;
     }
 
-    /* Effet de brillance animé subtil sur la bannière */
     .profile-banner::after {
       content: "";
       position: absolute;
@@ -794,8 +632,8 @@
     }
 
     .banner-monogram {
-      width: 110px;
-      height: 110px;
+      width: 108px;
+      height: 108px;
       flex-shrink: 0;
       filter: drop-shadow(0 6px 18px rgba(5, 13, 31, 0.65));
     }
@@ -812,7 +650,6 @@
     .banner-subtitle {
       color: #cbd5e1;
       font-size: 15.5px;
-      font-weight: 400;
       margin-top: 3px;
     }
 
@@ -825,43 +662,30 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      margin-top: -92px;
+      margin-top: -90px;
       margin-bottom: 14px;
       position: relative;
       z-index: 4;
     }
 
     .avatar-frame {
-      width: 150px;
-      height: 150px;
+      width: 148px;
+      height: 148px;
       border-radius: 50%;
-      border: 4px solid rgba(17, 25, 40, 0.92);
+      border: 4px solid rgba(15, 23, 42, 0.92);
       background: #0a1f44;
-      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42), 0 0 0 2px rgba(56, 189, 248, 0.38);
       overflow: hidden;
       flex-shrink: 0;
     }
 
-    [data-theme="light"] .avatar-frame {
-      border-color: #ffffff;
-    }
-
-    .avatar-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .avatar-fallback-svg {
-      width: 100%;
-      height: 100%;
-      display: none;
-    }
+    [data-theme="light"] .avatar-frame { border-color: #ffffff; }
+    .avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-fallback-svg { width: 100%; height: 100%; display: none; }
 
     .identity-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 215px;
+      grid-template-columns: minmax(0, 1fr) 210px;
       gap: 18px;
       align-items: start;
     }
@@ -890,11 +714,20 @@
 
     .profile-headline {
       font-size: 15px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-primary);
       margin-top: 6px;
       line-height: 1.45;
     }
+
+    .profile-sub-highlight {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--emerald);
+      margin-top: 4px;
+    }
+
+    [data-theme="light"] .profile-sub-highlight { color: #047857; }
 
     .profile-meta {
       margin-top: 7px;
@@ -903,18 +736,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 5px;
-    }
-
-    .profile-relations {
-      margin-top: 4px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--li-blue-light);
-    }
-
-    [data-theme="light"] .profile-relations {
-      color: var(--li-blue);
+      gap: 6px;
     }
 
     .inline-link-btn {
@@ -925,12 +747,8 @@
       font-size: 13.5px;
       font-weight: 600;
     }
+    .inline-link-btn:hover { text-decoration: underline; }
 
-    .inline-link-btn:hover {
-      text-decoration: underline;
-    }
-
-    /* Badges employeur & mission actuelle à droite */
     .affiliations {
       display: flex;
       flex-direction: column;
@@ -951,21 +769,13 @@
       text-decoration: none;
       transition: transform 0.22s ease, border-color 0.22s ease;
     }
-
     .affiliation-card:hover {
       transform: translateX(3px);
       border-color: var(--li-blue-light);
       text-decoration: none;
     }
+    .affiliation-sub { display: block; font-size: 11px; font-weight: 500; color: var(--text-secondary); }
 
-    .affiliation-sub {
-      display: block;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    /* Boutons d'action pilules */
     .profile-actions {
       display: flex;
       flex-wrap: wrap;
@@ -986,128 +796,72 @@
       text-decoration: none;
       transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
     }
-
-    .btn-pill svg {
-      width: 16px;
-      height: 16px;
-    }
-
-    .btn-pill:hover {
-      transform: translateY(-2px);
-      text-decoration: none;
-    }
-
-    .btn-pill:hover .dyn-icon {
-      transform: translateX(2px) rotate(-6deg);
-    }
+    .btn-pill svg { width: 16px; height: 16px; }
+    .btn-pill:hover { transform: translateY(-2px); text-decoration: none; }
+    .btn-pill:hover .dyn-icon { transform: translateX(2px) rotate(-6deg); }
 
     .btn-primary {
       background: linear-gradient(135deg, #0a66c2 0%, #0ea5e9 100%);
       color: #ffffff;
       border: 1px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 6px 20px rgba(10, 102, 194, 0.38);
+      box-shadow: 0 6px 20px rgba(10, 102, 194, 0.36);
     }
-
-    .btn-primary:hover {
-      box-shadow: 0 8px 26px rgba(56, 189, 248, 0.48);
-    }
-
     .btn-glass-blue {
       background: rgba(10, 102, 194, 0.14);
       color: var(--link-color);
-      border: 1px solid rgba(56, 189, 248, 0.4);
+      border: 1px solid rgba(56, 189, 248, 0.42);
     }
-
-    .btn-glass-blue:hover {
-      background: rgba(10, 102, 194, 0.24);
-    }
-
     .btn-glass-neutral {
       background: var(--glass-sub);
       color: var(--text-primary);
       border: 1px solid var(--glass-border);
     }
-
-    .btn-glass-neutral:hover {
-      border-color: var(--li-blue-light);
-    }
+    .btn-glass-neutral:hover { border-color: var(--li-blue-light); }
 
     /* ==========================================================================
-       7. CARTE STATISTIQUES & IMPACT (4 KPI ANIMÉS)
+       7. BARRE D'INDICATEURS CLÉS (5 KPIs ANIMÉS)
        ========================================================================== */
-    .stats-grid {
+    .kpi-strip {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
     }
 
-    .stat-tile {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 14px 15px;
+    .kpi-box {
+      padding: 14px 10px;
       border-radius: 12px;
       background: var(--glass-sub);
       border: 1px solid var(--glass-border);
+      text-align: center;
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .stat-tile:hover {
+    .kpi-box:hover {
       transform: translateY(-3px);
       border-color: var(--li-blue-light);
     }
 
-    .stat-icon-wrap {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--li-blue-light);
-    }
-
-    .stat-tile.emerald .stat-icon-wrap {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-    }
-
-    .stat-tile.coral .stat-icon-wrap {
-      background: var(--coral-soft);
-      color: var(--coral);
-    }
-
-    .stat-tile:hover .dyn-icon {
-      transform: scale(1.18) rotate(-8deg);
-      color: var(--emerald);
-    }
-
-    .stat-tile.emerald:hover .dyn-icon {
-      color: var(--li-blue-light);
-    }
-
-    .stat-tile.coral:hover .dyn-icon {
-      color: #fb7185;
-    }
-
-    .kpi-value {
-      font-size: 18px;
+    .kpi-num {
+      font-size: 20px;
       font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.2;
+      color: var(--li-blue-light);
+      line-height: 1.15;
     }
+    [data-theme="light"] .kpi-num { color: var(--li-blue); }
+    .kpi-box.emerald .kpi-num { color: var(--emerald); }
+    [data-theme="light"] .kpi-box.emerald .kpi-num { color: #059669; }
+    .kpi-box.vermilion .kpi-num { color: var(--vermilion); }
 
-    .kpi-desc {
-      font-size: 12.5px;
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--text-secondary);
-      margin-top: 3px;
-      line-height: 1.4;
+      margin-top: 4px;
+      line-height: 1.3;
     }
 
     /* ==========================================================================
-       8. CARTE À PROPOS & 3 MINI-CARTES PILIERS
+       8. À PROPOS & EXPÉRIENCES (TIMELINE LINKEDIN + LOGOS SVG)
        ========================================================================== */
     .about-text {
       display: flex;
@@ -1118,80 +872,7 @@
       line-height: 1.65;
     }
 
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .pillar-card {
-      padding: 15px;
-      border-radius: 12px;
-      background: var(--glass-sub);
-      border: 1px solid var(--glass-border);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .pillar-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--emerald);
-    }
-
-    .pillar-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: rgba(10, 102, 194, 0.16);
-      color: var(--li-blue-light);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-    }
-
-    .pillar-card:nth-child(2) .pillar-icon {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-    }
-
-    .pillar-card:nth-child(3) .pillar-icon {
-      background: var(--coral-soft);
-      color: var(--coral);
-    }
-
-    .pillar-card:hover .dyn-icon {
-      transform: scale(1.15) rotate(8deg);
-      color: var(--emerald);
-    }
-
-    .pillar-card:nth-child(2):hover .dyn-icon {
-      color: var(--li-blue-light);
-    }
-
-    .pillar-card h3 {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 5px;
-      line-height: 1.3;
-    }
-
-    .pillar-card p {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      line-height: 1.48;
-    }
-
-    /* ==========================================================================
-       9. EXPÉRIENCES — TIMELINE LINKEDIN + LOGOS SVG + FOCUS MANAGEMENT
-       ========================================================================== */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; }
     .filter-chip {
       padding: 6px 13px;
       border-radius: var(--radius-pill);
@@ -1202,12 +883,7 @@
       font-weight: 600;
       transition: all 0.22s ease;
     }
-
-    .filter-chip:hover {
-      border-color: var(--li-blue-light);
-      color: var(--text-primary);
-    }
-
+    .filter-chip:hover { border-color: var(--li-blue-light); color: var(--text-primary); }
     .filter-chip.active {
       background: linear-gradient(135deg, #059669 0%, #10b981 100%);
       border-color: transparent;
@@ -1215,33 +891,20 @@
       box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
     }
 
-    .exp-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .exp-group {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--glass-divider);
-    }
-
+    .exp-list { display: flex; flex-direction: column; }
+    .exp-group { padding: 18px 0; border-bottom: 1px solid var(--glass-divider); }
     .exp-group:first-child { padding-top: 4px; }
     .exp-group:last-child { border-bottom: none; padding-bottom: 0; }
 
-    .exp-head {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-    }
+    .exp-head { display: flex; align-items: flex-start; gap: 14px; }
 
-    /* Conteneur logo SVG d'entreprise */
     .logo-box {
       width: 48px;
       height: 48px;
       border-radius: 10px;
       background: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(15, 37, 71, 0.14);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1249,46 +912,23 @@
       overflow: hidden;
       transition: transform 0.25s ease;
     }
-
-    .logo-box.sm {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-    }
-
+    .logo-box.sm { width: 34px; height: 34px; border-radius: 8px; }
     .exp-group:hover > .exp-head > .logo-box,
-    .affiliation-card:hover .logo-box {
-      transform: scale(1.06);
-    }
+    .affiliation-card:hover .logo-box { transform: scale(1.06); }
 
-    .company-info {
-      flex: 1;
-      min-width: 0;
-    }
+    .company-info { flex: 1; min-width: 0; }
+    .company-title { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+    .company-meta { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
 
-    .company-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .company-meta {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    /* Fil vertical chronologique LinkedIn */
     .timeline {
       margin-top: 14px;
       margin-left: 23px;
-      padding-left: 34px;
+      padding-left: 32px;
       position: relative;
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
-
     .timeline::before {
       content: "";
       position: absolute;
@@ -1299,50 +939,30 @@
       background: linear-gradient(180deg, var(--emerald), var(--li-blue-light), var(--glass-divider));
     }
 
-    .subrole {
-      position: relative;
-      border-radius: 10px;
-      transition: background-color 0.25s ease;
-    }
-
+    .subrole { position: relative; border-radius: 10px; transition: background-color 0.25s ease; }
     .subrole::before {
       content: "";
       position: absolute;
-      left: -39px;
+      left: -37px;
       top: 6px;
       width: 10px;
       height: 10px;
       border-radius: 50%;
       background: var(--li-blue-light);
-      border: 2px solid var(--bg-base);
+      border: 2px solid var(--navy);
     }
-
-    .subrole.is-current::before {
-      background: var(--emerald);
-      animation: pulseRing 2.4s infinite;
-    }
+    .subrole.is-current::before { background: var(--emerald); animation: pulseRing 2.4s infinite; }
 
     .exp-entry.skill-highlight {
       background: rgba(56, 189, 248, 0.14);
       padding: 12px;
       margin: -12px;
       border-radius: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.38);
     }
 
-    .role-header-line {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .role-title {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.35;
-    }
+    .role-header-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .role-title { font-size: 15.5px; font-weight: 700; color: var(--text-primary); line-height: 1.35; }
 
     .client-pill {
       display: inline-flex;
@@ -1366,61 +986,35 @@
       padding: 2px 8px;
       border-radius: var(--radius-pill);
     }
+    [data-theme="light"] .badge-now { color: #047857; }
 
-    .role-date {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
+    .role-date { font-size: 12.5px; color: var(--text-secondary); margin-top: 3px; }
+    .role-desc { margin-top: 8px; font-size: 13.8px; color: var(--text-primary); line-height: 1.58; }
+    .role-desc strong { color: var(--li-blue-light); font-weight: 600; }
+    [data-theme="light"] .role-desc strong { color: var(--li-blue); }
 
-    .role-desc {
-      margin-top: 8px;
-      font-size: 13.8px;
-      color: var(--text-primary);
-      line-height: 1.58;
-    }
-
-    .role-desc strong {
-      color: var(--li-blue-light);
-      font-weight: 600;
-    }
-
-    [data-theme="light"] .role-desc strong {
-      color: var(--li-blue);
-    }
-
-    /* Encart dédié Management d'équipes pluridisciplinaires */
     .mgmt-box {
       margin-top: 10px;
       padding: 10px 13px;
       border-radius: 9px;
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.11), rgba(56, 189, 248, 0.06));
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.06));
+      border: 1px solid rgba(16, 185, 129, 0.28);
       border-left: 3px solid var(--emerald);
       font-size: 13px;
       color: var(--text-primary);
     }
-
     .mgmt-box-title {
       font-family: var(--font-display);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--emerald);
       margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
+    [data-theme="light"] .mgmt-box-title { color: #047857; }
 
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .exp-tag {
       padding: 3px 10px;
       border-radius: var(--radius-pill);
@@ -1440,56 +1034,12 @@
       color: var(--text-secondary);
       margin-top: 10px;
     }
-
     .empty-box.visible { display: block; }
 
     /* ==========================================================================
-       10. LICENCES & CERTIFICATIONS (LOGOS SVG ORGANISMES)
+       9. COMPÉTENCES & CERTIFICATIONS
        ========================================================================== */
-    .cert-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .cert-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 11px;
-      background: var(--glass-sub);
-      border: 1px solid var(--glass-border);
-      transition: transform 0.22s ease, border-color 0.22s ease;
-    }
-
-    .cert-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--emerald);
-    }
-
-    .cert-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.3;
-    }
-
-    .cert-org {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    /* ==========================================================================
-       11. COMPÉTENCES & OUTILS (BADGES INTERACTIFS)
-       ========================================================================== */
-    .skills-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
     .skill-btn {
       padding: 7px 14px;
       border-radius: var(--radius-pill);
@@ -1500,153 +1050,158 @@
       font-weight: 600;
       transition: all 0.22s ease;
     }
-
     .skill-btn:hover {
       border-color: var(--li-blue-light);
       background: rgba(56, 189, 248, 0.16);
       transform: translateY(-2px);
     }
-
     .skill-btn.active {
       background: linear-gradient(135deg, #0a66c2 0%, #0ea5e9 100%);
       border-color: transparent;
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(10, 102, 194, 0.38);
+      box-shadow: 0 4px 14px rgba(10, 102, 194, 0.36);
     }
 
+    .cert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .cert-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--glass-sub);
+      border: 1px solid var(--glass-border);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .cert-card:hover { transform: translateY(-2px); border-color: var(--emerald); }
+    .cert-name { font-size: 14px; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
+    .cert-org { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
+
     /* ==========================================================================
-       12. CARTE BAS DE PAGE "CROISSANCE AGILE" (ARBRE ARCHITECTURAL ANIMÉ)
+       10. COLONNE LATÉRALE DROITE — MÉTÉO TOULOUSE LIVE & CARTES INFO
        ========================================================================== */
-    .growth-card {
-      position: relative;
-      min-height: 235px;
+    .weather-card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 26px 28px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
-    .growth-content {
-      position: relative;
-      z-index: 2;
-      max-width: 440px;
+    .weather-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    .growth-eyebrow {
+    .icon-mini-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-sub);
+      color: var(--text-primary);
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--emerald);
-      margin-bottom: 8px;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.2s ease;
     }
+    .icon-mini-btn:hover { border-color: var(--li-blue-light); color: var(--li-blue-light); transform: rotate(90deg); }
 
-    .pulse-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--emerald);
-      animation: pulseRing 2.2s infinite;
-      flex-shrink: 0;
-    }
-
-    .growth-title {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.3;
-    }
-
-    .growth-desc {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      margin-top: 8px;
-    }
-
-    .growth-actions {
+    .weather-main-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 15px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--glass-sub);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 10px;
     }
 
-    .tree-canvas {
-      position: absolute;
-      right: 10px;
-      bottom: -4px;
-      width: 360px;
-      height: 225px;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.92;
+    .weather-temp {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+    .weather-desc { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
+
+    .weather-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
     }
 
-    .tree-root, .tree-trunk, .tree-branch, .tree-twig {
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    .source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 11px;
+    }
+    [data-theme="light"] .source-badge { color: #047857; }
+    .source-badge.is-fallback {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #f59e0b;
+    }
+    [data-theme="light"] .source-badge.is-fallback { color: #b45309; }
+    .source-badge.is-preview {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: var(--li-blue-light);
+    }
+    [data-theme="light"] .source-badge.is-preview { color: var(--li-blue); }
+
+    .weather-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .w-metric {
+      padding: 6px 6px;
+      border-radius: 8px;
+      background: var(--glass-sub);
+      border: 1px solid var(--glass-border);
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .w-metric strong { display: block; font-size: 12.2px; color: var(--text-primary); margin-top: 1px; }
+
+    .weather-preview-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .w-pill {
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-sub);
+      color: var(--text-secondary);
+      font-size: 11.2px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .w-pill:hover { border-color: var(--li-blue-light); color: var(--text-primary); }
+    .w-pill.active {
+      background: linear-gradient(135deg, #0a66c2 0%, #0ea5e9 100%);
+      border-color: transparent;
+      color: #ffffff;
     }
 
-    .tree-root {
-      stroke-dasharray: 220;
-      stroke-dashoffset: 220;
-      transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
-    }
-
-    .tree-trunk {
-      stroke-dasharray: 340;
-      stroke-dashoffset: 340;
-      transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
-    }
-
-    .tree-branch {
-      stroke-dasharray: 240;
-      stroke-dashoffset: 240;
-      transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.85s;
-    }
-
-    .tree-twig {
-      stroke-dasharray: 140;
-      stroke-dashoffset: 140;
-      transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.3s;
-    }
-
-    .tree-leaf {
-      transform: scale(0);
-      transform-box: fill-box;
-      transform-origin: center;
-      opacity: 0;
-      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
-    }
-
-    .tree-leaf.s1 { transition-delay: 1.5s; }
-    .tree-leaf.s2 { transition-delay: 1.8s; }
-    .tree-leaf.s3 { transition-delay: 2.1s; }
-    .tree-leaf.s4 { transition-delay: 2.35s; }
-
-    .tree-canvas.grown .tree-root,
-    .tree-canvas.grown .tree-trunk,
-    .tree-canvas.grown .tree-branch,
-    .tree-canvas.grown .tree-twig {
-      stroke-dashoffset: 0;
-    }
-
-    .tree-canvas.grown .tree-leaf {
-      transform: scale(1);
-      opacity: 1;
-    }
-
-    /* ==========================================================================
-       13. COLONNE LATÉRALE DROITE (<aside>, ~30%)
-       ========================================================================== */
-    .side-row {
-      padding: 10px 0;
-      border-bottom: 1px solid var(--glass-divider);
-    }
-
+    .side-row { padding: 10px 0; border-bottom: 1px solid var(--glass-divider); }
     .side-row:first-of-type { padding-top: 2px; }
     .side-row:last-of-type { border-bottom: none; padding-bottom: 0; }
 
@@ -1665,13 +1220,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
     }
-
-    .copy-line a {
-      font-weight: 600;
-      word-break: break-all;
-    }
+    .copy-line a { font-weight: 600; word-break: break-all; }
 
     .mini-copy-btn {
       padding: 4px 10px;
@@ -1684,11 +1235,7 @@
       flex-shrink: 0;
       transition: all 0.2s ease;
     }
-
-    .mini-copy-btn:hover {
-      border-color: var(--emerald);
-      color: var(--emerald);
-    }
+    .mini-copy-btn:hover { border-color: var(--emerald); color: var(--emerald); }
 
     .avail-badge {
       display: inline-flex;
@@ -1703,31 +1250,18 @@
       font-weight: 700;
       margin-bottom: 10px;
     }
+    [data-theme="light"] .avail-badge { color: #047857; }
 
-    .sector-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      animation: pulseRing 2.2s infinite;
+      flex-shrink: 0;
     }
 
-    .sector-tag {
-      padding: 4px 9px;
-      border-radius: 7px;
-      background: var(--glass-sub);
-      border: 1px solid var(--glass-border);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    /* Grille organisations accompagnées */
-    .orgs-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
+    .orgs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .org-chip {
       display: flex;
       flex-direction: column;
@@ -1739,33 +1273,21 @@
       background: var(--glass-sub);
       border: 1px solid var(--glass-border);
       text-align: center;
-      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+      transition: transform 0.24s ease, border-color 0.24s ease;
     }
-
-    .org-chip:hover {
-      transform: translateY(-3px);
-      border-color: var(--li-blue-light);
-      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.22);
-    }
-
-    .org-chip span {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.2;
-    }
+    .org-chip:hover { transform: translateY(-3px); border-color: var(--li-blue-light); }
+    .org-chip span { font-size: 11px; font-weight: 600; color: var(--text-primary); line-height: 1.2; }
 
     .quote-box {
       padding: 14px;
       border-radius: 10px;
       background: var(--glass-sub);
-      border-left: 3px solid var(--coral);
+      border-left: 3px solid var(--vermilion);
       font-size: 13.2px;
       color: var(--text-primary);
       line-height: 1.55;
       font-style: italic;
     }
-
     .quote-box cite {
       display: block;
       margin-top: 8px;
@@ -1775,25 +1297,105 @@
       color: var(--text-secondary);
     }
 
-    /* Footer */
-    .site-footer {
+    /* ==========================================================================
+       11. FOOTER AVEC ARBRE ARCHITECTURAL ANIMÉ (z-index: 2)
+       ========================================================================== */
+    .site-footer-wrap {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       max-width: 1180px;
       margin: 0 auto 30px;
-      padding: 14px 16px 0;
+      padding: 0 16px;
+    }
+
+    .growth-footer-card {
+      position: relative;
+      min-height: 220px;
+      padding: 26px 28px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .growth-content {
+      position: relative;
+      z-index: 2;
+      max-width: 500px;
+    }
+
+    .growth-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald);
+      margin-bottom: 8px;
+    }
+    [data-theme="light"] .growth-eyebrow { color: #047857; }
+
+    .growth-title { font-size: 19px; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
+    .growth-desc { font-size: 13.5px; color: var(--text-secondary); margin-top: 6px; }
+    .growth-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+
+    .footer-bottom-bar {
+      position: relative;
+      z-index: 2;
       border-top: 1px solid var(--glass-divider);
+      padding-top: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-secondary);
     }
 
+    .tree-canvas {
+      position: absolute;
+      right: 12px;
+      bottom: 0;
+      width: 360px;
+      height: 220px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.92;
+    }
+
+    .tree-root, .tree-trunk, .tree-branch, .tree-twig {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .tree-root { stroke-dasharray: 220; stroke-dashoffset: 220; transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.05s; }
+    .tree-trunk { stroke-dasharray: 340; stroke-dashoffset: 340; transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s; }
+    .tree-branch { stroke-dasharray: 240; stroke-dashoffset: 240; transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.85s; }
+    .tree-twig { stroke-dasharray: 140; stroke-dashoffset: 140; transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.3s; }
+
+    .tree-leaf {
+      transform: scale(0);
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+    }
+    .tree-leaf.s1 { transition-delay: 1.5s; }
+    .tree-leaf.s2 { transition-delay: 1.8s; }
+    .tree-leaf.s3 { transition-delay: 2.1s; }
+    .tree-leaf.s4 { transition-delay: 2.35s; }
+
+    .tree-canvas.grown .tree-root,
+    .tree-canvas.grown .tree-trunk,
+    .tree-canvas.grown .tree-branch,
+    .tree-canvas.grown .tree-twig { stroke-dashoffset: 0; }
+    .tree-canvas.grown .tree-leaf { transform: scale(1); opacity: 1; }
+
     /* ==========================================================================
-       14. MODALE VERRE DÉPOLI & TOAST
+       12. MODALE COORDONNÉES & TOAST
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1807,10 +1409,7 @@
       justify-content: center;
       padding: 16px;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-dialog {
       width: 100%;
@@ -1832,12 +1431,7 @@
       align-items: center;
       justify-content: space-between;
     }
-
-    .modal-header h2 {
-      font-size: 17.5px;
-      font-weight: 700;
-    }
-
+    .modal-header h2 { font-size: 17.5px; font-weight: 700; }
     .modal-close {
       width: 34px;
       height: 34px;
@@ -1851,19 +1445,8 @@
       justify-content: center;
     }
 
-    .modal-body {
-      padding: 20px 22px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .coords-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
+    .modal-body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .coords-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .coord-card {
       padding: 11px 12px;
       border-radius: 10px;
@@ -1871,7 +1454,6 @@
       border: 1px solid var(--glass-border);
       font-size: 12.8px;
     }
-
     .coord-card strong {
       display: block;
       font-size: 11px;
@@ -1880,26 +1462,9 @@
       margin-bottom: 4px;
     }
 
-    .modal-form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 4px;
-      color: var(--text-secondary);
-    }
-
+    .modal-form { display: flex; flex-direction: column; gap: 10px; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--text-secondary); }
     .field input, .field textarea {
       width: 100%;
       padding: 9px 11px;
@@ -1910,11 +1475,7 @@
       font-family: inherit;
       font-size: 13.5px;
     }
-
-    .field input:focus, .field textarea:focus {
-      outline: none;
-      border-color: var(--li-blue-light);
-    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--li-blue-light); }
 
     .toast {
       position: fixed;
@@ -1934,71 +1495,38 @@
       pointer-events: none;
       transition: transform 0.25s ease, opacity 0.25s ease;
     }
-
-    .toast.visible {
-      transform: translateY(0);
-      opacity: 1;
-    }
+    .toast.visible { transform: translateY(0); opacity: 1; }
 
     /* ==========================================================================
-       15. RESPONSIVE & PREFERS-REDUCED-MOTION
+       13. RESPONSIVE & PREFERS-REDUCED-MOTION
        ========================================================================== */
     @media (max-width: 980px) {
-      .layout-container {
-        grid-template-columns: 1fr;
-      }
-      .sidebar-column {
-        position: static;
-      }
-      .identity-grid {
-        grid-template-columns: 1fr;
-      }
-      .affiliations {
-        flex-direction: row;
-        flex-wrap: wrap;
-      }
-      .pillars-grid {
-        grid-template-columns: 1fr;
-      }
-      .growth-card {
-        flex-direction: column;
-        align-items: flex-start;
-        padding-bottom: 195px;
-      }
-      .tree-canvas {
-        width: 310px;
-        height: 195px;
-      }
+      .layout-container { grid-template-columns: 1fr; }
+      .sidebar-column { position: static; }
+      .identity-grid { grid-template-columns: 1fr; }
+      .affiliations { flex-direction: row; flex-wrap: wrap; }
+      .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .growth-footer-card { padding-bottom: 195px; }
+      .tree-canvas { width: 310px; height: 190px; }
     }
 
     @media (max-width: 768px) {
-      .nav-center, .tool-label, .weather-nav-text {
-        display: none;
-      }
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
+      .nav-center, .tool-label, .weather-nav-text { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
       .profile-banner {
         height: 175px;
         padding: 14px 16px 26px 16px;
         align-items: flex-start;
         justify-content: flex-end;
       }
-      .banner-monogram {
-        width: 68px;
-        height: 68px;
-      }
+      .banner-monogram { width: 68px; height: 68px; }
       .banner-title { font-size: 15px; }
       .banner-subtitle { font-size: 12.5px; }
       .avatar-row { margin-top: -72px; }
       .avatar-frame { width: 118px; height: 118px; }
-      .stats-grid, .cert-grid, .coords-grid, .form-grid-2 {
-        grid-template-columns: 1fr;
-      }
-      .timeline {
-        margin-left: 16px;
-        padding-left: 24px;
-      }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cert-grid, .coords-grid, .form-grid-2 { grid-template-columns: 1fr; }
+      .timeline { margin-left: 16px; padding-left: 24px; }
       .subrole::before { left: -29px; }
     }
 
@@ -2014,19 +1542,14 @@
     }
 
     /* ==========================================================================
-       16. FEUILLE D'IMPRESSION / EXPORT PDF PROPRE
+       14. FEUILLE D'IMPRESSION / EXPORT PDF PROPRE
        ========================================================================== */
     @media print {
       @page { margin: 10mm; }
-      body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        font-size: 9.5pt;
-      }
-      .weather-bg, .weather-nav-pill, .weather-card, .navbar, .mobile-drawer, .search-status, .profile-actions,
-      .filter-bar, .mini-copy-btn, .growth-card, .site-footer, .modal-backdrop, .toast {
-        display: none !important;
-      }
+      body { background: #ffffff !important; color: #0f172a !important; font-size: 9.5pt; }
+      #weather-sky, #weather-canvas, .weather-nav-pill, .weather-card, .navbar, .mobile-drawer,
+      .search-status, .profile-actions, .filter-bar, .mini-copy-btn, .site-footer-wrap,
+      .modal-backdrop, .toast { display: none !important; }
       .layout-container::before {
         content: "CV en ligne : https://xfsetiao.github.io/CVonline/  |  LinkedIn : https://www.linkedin.com/in/x-f-sto/";
         grid-column: 1 / -1;
@@ -2059,15 +1582,14 @@
       .avatar-frame { width: 92px !important; height: 92px !important; }
       .avatar-row { margin-top: -50px !important; }
       .card-body, .sidebar-body, .profile-body { padding: 12px 14px !important; }
-      .text-secondary, .role-date, .kpi-desc, .pillar-card p, .cert-org { color: #475569 !important; }
     }
   </style>
 </head>
 <body>
-  <!-- Arrière-plan météo adaptatif Toulouse (Jour / Nuit + Canvas animé) -->
-  <div class="weather-bg" id="weatherBg" data-weather="clear" aria-hidden="true">
-    <canvas id="weatherCanvas"></canvas>
-  </div>
+  <!-- Calque 0 : Ciel atmosphérique adaptatif Toulouse -->
+  <div id="weather-sky" data-weather="clear" aria-hidden="true"></div>
+  <!-- Calque 1 : Canvas d'animations météo haute précision -->
+  <canvas id="weather-canvas" aria-hidden="true"></canvas>
 
   <!-- ========================================================================
        BARRE DE NAVIGATION STICKY STYLE LINKEDIN
@@ -2075,7 +1597,7 @@
   <header class="navbar">
     <div class="navbar-inner">
       <div class="nav-left">
-        <a href="#accueil" class="xf-badge" aria-label="Accueil — Xavier-Frédéric SE TIAO">XF</a>
+        <a href="#profil" class="xf-badge" aria-label="Profil — Xavier-Frédéric SE TIAO">X-F</a>
 
         <div class="search-box" role="search">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -2083,13 +1605,7 @@
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
           <label for="globalSearch" class="sr-only">Rechercher une mission, compétence ou certification</label>
-          <input
-            type="search"
-            id="globalSearch"
-            class="search-input"
-            placeholder="Rechercher une mission, compétence, certification..."
-            autocomplete="off"
-          >
+          <input type="search" id="globalSearch" class="search-input" placeholder="Rechercher mission, compétence, certif..." autocomplete="off">
           <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Effacer la recherche">×</button>
         </div>
       </div>
@@ -2097,39 +1613,21 @@
       <nav class="nav-center" aria-label="Navigation principale">
         <ul class="nav-links">
           <li>
-            <a href="#accueil" class="nav-tab active" data-section="accueil">
-              <svg class="dyn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                <path d="M3 10.5L12 3l9 7.5"></path>
-                <path d="M5 9.5V20h14V9.5"></path>
-              </svg>
-              <span>Accueil</span>
-            </a>
-          </li>
-          <li>
-            <a href="#apropos" class="nav-tab" data-section="apropos" data-color="emerald">
+            <a href="#profil" class="nav-tab active" data-section="profil">
               <svg class="dyn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                 <circle cx="12" cy="8" r="4"></circle>
                 <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"></path>
               </svg>
-              <span>À propos</span>
+              <span>Profil</span>
             </a>
           </li>
           <li>
-            <a href="#experiences" class="nav-tab" data-section="experiences" data-color="coral">
+            <a href="#experiences" class="nav-tab" data-section="experiences" data-color="vermilion">
               <svg class="dyn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                 <rect x="3" y="7" width="18" height="13" rx="2"></rect>
                 <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
               </svg>
               <span>Expériences</span>
-            </a>
-          </li>
-          <li>
-            <a href="#certifications" class="nav-tab" data-section="certifications" data-color="emerald">
-              <svg class="dyn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                <circle cx="12" cy="9" r="5"></circle>
-                <path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5"></path>
-              </svg>
-              <span>Certifications</span>
             </a>
           </li>
           <li>
@@ -2142,30 +1640,24 @@
             </a>
           </li>
           <li>
-            <a href="#croissance" class="nav-tab open-modal-trigger" data-section="croissance" data-color="coral">
+            <a href="#certifications" class="nav-tab" data-section="certifications" data-color="emerald">
               <svg class="dyn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                <path d="M3 7l9 6 9-6"></path>
+                <circle cx="12" cy="9" r="5"></circle>
+                <path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5"></path>
               </svg>
-              <span>Contact</span>
+              <span>Certifications</span>
             </a>
           </li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="#meteo-toulouse" id="navWeatherPill" class="weather-nav-pill" title="Météo en direct à Toulouse (fond adaptatif)">
-          <span id="navWeatherIcon" aria-hidden="true">☀️</span>
-          <span class="weather-nav-text" id="navWeatherText">Toulouse --°C</span>
+        <a href="#meteo-toulouse" id="navWeatherPill" class="weather-nav-pill" title="Météo en direct à Toulouse">
+          <span id="navWeatherIcon" aria-hidden="true">🌤️</span>
+          <span class="weather-nav-text" id="navWeatherText">--°C · Toulouse</span>
         </a>
 
-        <button
-          type="button"
-          id="themeToggleBtn"
-          class="tool-btn"
-          aria-label="Basculer le thème sombre ou clair"
-          title="Cliquez pour basculer Jour (Clair) / Nuit (Sombre) — Double-cliquez pour synchroniser avec Toulouse"
-        >
+        <button type="button" id="themeToggleBtn" class="tool-btn" aria-label="Basculer le thème Clair ou Sombre" title="Basculer Clair (Jour) / Sombre (Nuit)">
           <svg id="themeIcon" class="dyn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
@@ -2193,33 +1685,30 @@
     </div>
   </header>
 
-  <!-- Tiroir mobile -->
   <div id="mobileDrawer" class="mobile-drawer">
     <ul class="mobile-drawer-grid">
-      <li><a href="#accueil" class="mobile-link">Accueil</a></li>
-      <li><a href="#apropos" class="mobile-link">À propos</a></li>
+      <li><a href="#profil" class="mobile-link">Profil</a></li>
       <li><a href="#experiences" class="mobile-link">Expériences</a></li>
-      <li><a href="#certifications" class="mobile-link">Certifications</a></li>
       <li><a href="#competences" class="mobile-link">Compétences</a></li>
-      <li><a href="#croissance" class="mobile-link open-modal-trigger">Contact</a></li>
+      <li><a href="#certifications" class="mobile-link">Certifications</a></li>
+      <li><a href="#meteo-toulouse" class="mobile-link">Météo Toulouse</a></li>
+      <li><a href="#contact" class="mobile-link open-modal-trigger">Contact</a></li>
     </ul>
   </div>
 
   <!-- ========================================================================
-       GRILLE 2 COLONNES LINKEDIN (~70% / ~30%)
+       GRILLE PRINCIPALE 2 COLONNES (~69% / ~31%)
        ======================================================================== -->
   <div class="layout-container">
-    <!-- ==================== COLONNE PRINCIPALE (~70%) ==================== -->
     <main class="main-column">
-
-      <!-- Compteur dynamique de résultats de recherche -->
+      <!-- Compteur dynamique de recherche -->
       <div id="searchStatusBar" class="search-status" role="status" aria-live="polite">
         <span id="searchStatusText"></span>
         <button type="button" id="resetAllBtn">Réinitialiser</button>
       </div>
 
-      <!-- A. CARTE PROFIL (HERO) -->
-      <section id="accueil" class="glass-card" aria-labelledby="profile-name">
+      <!-- 1. CARTE PROFIL (HERO) -->
+      <section id="profil" class="glass-card" aria-labelledby="profile-name">
         <div class="profile-banner">
           <svg class="banner-waves-svg" viewBox="0 0 1128 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
@@ -2271,14 +1760,8 @@
         <div class="profile-body">
           <div class="avatar-row">
             <div class="avatar-frame">
-              <img
-                src="avatar.jpg"
-                alt="Xavier-Frédéric SE TIAO"
-                class="avatar-img"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
-              >
-              <!-- Repli SVG studio bleu élégant -->
-              <svg class="avatar-fallback-svg" viewBox="0 0 160 160" role="img" aria-label="Portrait vectoriel Xavier-Frédéric SE TIAO">
+              <img src="avatar.jpg" alt="Xavier-Frédéric SE TIAO" class="avatar-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+              <svg class="avatar-fallback-svg" viewBox="0 0 160 160" role="img" aria-label="Portrait studio Xavier-Frédéric SE TIAO">
                 <defs>
                   <radialGradient id="studioAvatar" cx="48%" cy="36%" r="68%">
                     <stop offset="0%" stop-color="#1e4b8f" />
@@ -2308,24 +1791,21 @@
                 </svg>
               </div>
 
-              <p class="profile-headline">
-                Servant Leader | Scrum Master &amp; Change Manager | Manager d'équipes pluridisciplinaires | Explorateur GenAI
-              </p>
+              <p class="profile-headline">Servant Leader 🤝 | Scrum Master | Change Manager | Explorateur GenAI 🧢</p>
+              <p class="profile-sub-highlight">Management d'équipes pluridisciplinaires • Aéronautique, Spatial, Cyber &amp; Public</p>
 
               <p class="profile-meta">
-                <span>Toulouse et périphérie ·</span>
+                <span>Toulouse et périphérie</span>
+                <span>•</span>
                 <button type="button" class="inline-link-btn open-modal-trigger">Coordonnées</button>
-              </p>
-              <p class="profile-relations">
-                Plus de 500 relations · 8+ ans d'expérience IT, Agile &amp; Management
+                <span>•</span>
+                <span><strong>Scalian · ATR</strong></span>
               </p>
             </div>
 
-            <!-- Badges Employeur & Mission actuelle -->
             <div class="affiliations">
               <a href="#exp-scalian" class="affiliation-card">
                 <div class="logo-box sm" aria-hidden="true">
-                  <!-- Logo Scalian : carrés imbriqués multicolores -->
                   <svg viewBox="0 0 40 40" width="26" height="26">
                     <rect x="6" y="6" width="18" height="18" rx="2" fill="none" stroke="#0ea5e9" stroke-width="2.4"/>
                     <rect x="11" y="11" width="18" height="18" rx="2" fill="none" stroke="#6366f1" stroke-width="2.4"/>
@@ -2340,7 +1820,6 @@
 
               <a href="#exp-atr" class="affiliation-card">
                 <div class="logo-box sm" aria-hidden="true">
-                  <!-- Logo ATR : aile bleu/rouge aéronautique -->
                   <svg viewBox="0 0 40 40" width="28" height="28">
                     <path d="M5 26 L18 11 L24 11 L13 26 Z" fill="#0f2547"/>
                     <path d="M16 26 L26 11 L35 11 L23 26 Z" fill="#d92632"/>
@@ -2349,7 +1828,7 @@
                 </div>
                 <div>
                   <span>ATR</span>
-                  <span class="affiliation-sub">Mission en cours</span>
+                  <span class="affiliation-sub">Programme CSS</span>
                 </div>
               </a>
             </div>
@@ -2376,7 +1855,7 @@
                 <circle cx="12" cy="12" r="9"></circle>
                 <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
               </svg>
-              <span>Site CV</span>
+              <span>CV en ligne</span>
             </a>
 
             <button type="button" id="profilePdfBtn" class="btn-pill btn-glass-neutral">
@@ -2385,156 +1864,78 @@
                 <rect x="4" y="9" width="16" height="8" rx="2"></rect>
                 <path d="M6 15h12v6H6z"></path>
               </svg>
-              <span>Exporter PDF</span>
+              <span>Imprimer / PDF</span>
             </button>
           </div>
         </div>
       </section>
 
-      <!-- B. CARTE STATISTIQUES & IMPACT -->
-      <section class="glass-card" aria-labelledby="stats-heading">
+      <!-- 2. BARRE D'INDICATEURS CLÉS (5 KPIs) -->
+      <section class="glass-card" aria-label="Indicateurs clés de performance">
         <div class="card-body">
-          <div class="card-header">
-            <h2 id="stats-heading" class="card-title">
-              <span class="title-accent emerald" aria-hidden="true"></span>
-              <span>Statistiques &amp; Impact</span>
-            </h2>
-          </div>
-
-          <div class="stats-grid">
-            <div class="stat-tile emerald">
-              <div class="stat-icon-wrap">
-                <svg class="dyn-icon float-slow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-              </div>
-              <div>
-                <div class="kpi-value"><span class="counter" data-target="16">0</span> collaborateurs</div>
-                <p class="kpi-desc">Management direct d'équipe pluridisciplinaire (SPIE ICS / CRO)</p>
-              </div>
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <div class="kpi-num"><span class="counter" data-target="8">0</span>+ ans</div>
+              <div class="kpi-label">Expérience IT &amp; Agile</div>
             </div>
-
-            <div class="stat-tile coral">
-              <div class="stat-icon-wrap">
-                <svg class="dyn-icon float-slow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                  <path d="M9 12l2 2 4-4"></path>
-                </svg>
-              </div>
-              <div>
-                <div class="kpi-value"><span class="counter" data-target="98">0</span>% SLA · -<span class="counter" data-target="40">0</span>% MTTR</div>
-                <p class="kpi-desc">Performance opérationnelle en Service Management</p>
-              </div>
+            <div class="kpi-box emerald">
+              <div class="kpi-num"><span class="counter" data-target="16">0</span></div>
+              <div class="kpi-label">Collaborateurs managés</div>
             </div>
-
-            <div class="stat-tile">
-              <div class="stat-icon-wrap">
-                <svg class="dyn-icon float-slow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-                  <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-                  <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-                  <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-                </svg>
-              </div>
-              <div>
-                <div class="kpi-value"><span class="counter" data-target="4">0</span> équipes · <span class="counter" data-target="9">0</span> experts</div>
-                <p class="kpi-desc">Coordination agile multi-équipes (Liebherr SCALE &amp; MES)</p>
-              </div>
+            <div class="kpi-box emerald">
+              <div class="kpi-num"><span class="counter" data-target="98">0</span>%</div>
+              <div class="kpi-label">SLA atteint</div>
             </div>
-
-            <div class="stat-tile emerald">
-              <div class="stat-icon-wrap">
-                <svg class="dyn-icon float-slow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-                  <polyline points="17 6 23 6 23 12"></polyline>
-                </svg>
-              </div>
-              <div>
-                <div class="kpi-value">+<span class="counter" data-target="10">0</span>% Vélocité</div>
-                <p class="kpi-desc">Transformation Scrum &amp; amélioration continue (TotalEnergies)</p>
-              </div>
+            <div class="kpi-box vermilion">
+              <div class="kpi-num">-<span class="counter" data-target="40">0</span>%</div>
+              <div class="kpi-label">MTTR réduit</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num">+<span class="counter" data-target="10">0</span>%</div>
+              <div class="kpi-label">Vélocité Scrum</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- C. CARTE À PROPOS & MANAGEMENT D'ÉQUIPES PLURIDISCIPLINAIRES -->
-      <section id="apropos" class="glass-card" aria-labelledby="about-heading">
+      <!-- 3. À PROPOS -->
+      <section class="glass-card" aria-labelledby="about-heading">
         <div class="card-body">
           <div class="card-header">
             <h2 id="about-heading" class="card-title">
               <span class="title-accent" aria-hidden="true"></span>
-              <span>À propos &amp; Management d'équipes pluridisciplinaires</span>
+              <span>À propos</span>
             </h2>
           </div>
-
           <div class="about-text">
             <p>
-              Fort de plus de 8 ans d'expérience en environnements exigeants (<strong>Aéronautique, Spatial, Cybersécurité et Secteur Public</strong>), j'allie une posture de <strong>Manager d'équipes pluridisciplinaires</strong> à celle de <strong>Servant Leader (Scrum Master &amp; Change Manager)</strong>.
+              Depuis plus de 8 ans, j'accompagne des organisations exigeantes dans les secteurs <strong>Aéronautique, Spatial, Cybersécurité et Public</strong>. Ma conviction est simple : la performance durable d'un projet repose d'abord sur la clarté du cadre et l'autonomie des femmes et des hommes qui le portent.
             </p>
             <p>
-              Mon quotidien consiste à fédérer des profils complémentaires — ingénieurs, experts techniques, cybersécurité, qualité et métiers — pour fluidifier la livraison, clarifier la gouvernance et ancrer durablement les transformations. J'explore également la <strong>GenAI</strong> pour automatiser les tâches à faible valeur et recentrer les équipes sur l'essentiel.
+              À la croisée du <strong>Servant Leadership</strong>, du <strong>management pragmatique d'équipes pluridisciplinaires</strong> (jusqu'à 16 collaborateurs et des programmes multi-squads), de la <strong>facilitation Scrum/Kanban</strong> et du <strong>Change Management</strong>, j'aide les équipes tech, cyber et métiers à travailler ensemble avec fluidité, sérénité et résultats mesurables.
             </p>
-          </div>
-
-          <div class="pillars-grid">
-            <div class="pillar-card">
-              <div class="pillar-icon">
-                <svg class="dyn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-              </div>
-              <h3>Management d'équipes pluridisciplinaires</h3>
-              <p>Pilotage jusqu'à 16 collaborateurs (tech, cyber, métier), recrutement, montée en compétences, cohésion et alignement gouvernance.</p>
-            </div>
-
-            <div class="pillar-card">
-              <div class="pillar-icon">
-                <svg class="dyn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <path d="M12 7v5l3 3"></path>
-                </svg>
-              </div>
-              <h3>Scrum Master &amp; Agilité à l'échelle</h3>
-              <p>Facilitation Scrum/Kanban, coordination multi-squads jusqu'à 4 équipes transverses, levée d'obstacles et amélioration continue.</p>
-            </div>
-
-            <div class="pillar-card">
-              <div class="pillar-icon">
-                <svg class="dyn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 2.5l7.5 3v6c0 4.9-3.2 8.7-7.5 10-4.3-1.3-7.5-5.1-7.5-10v-6l7.5-3z"></path>
-                </svg>
-              </div>
-              <h3>Change Management &amp; Secteurs critiques</h3>
-              <p>Conduite du changement, gouvernance navigabilité, cyber-résilience (BCP/DRP, Bastion) et migration M365.</p>
-            </div>
           </div>
         </div>
       </section>
 
-      <!-- D. CARTE EXPÉRIENCES (TIMELINE LINKEDIN + LOGOS SVG) -->
+      <!-- 4. EXPÉRIENCES -->
       <section id="experiences" class="glass-card" aria-labelledby="exp-heading">
         <div class="card-body">
           <div class="card-header">
             <h2 id="exp-heading" class="card-title">
-              <span class="title-accent coral" aria-hidden="true"></span>
+              <span class="title-accent vermilion" aria-hidden="true"></span>
               <span>Expériences</span>
             </h2>
-
             <div class="filter-bar" role="group" aria-label="Filtrer les expériences">
-              <button type="button" class="filter-chip active" data-filter="all">Toutes (7)</button>
-              <button type="button" class="filter-chip" data-filter="management">Management d'équipes</button>
-              <button type="button" class="filter-chip" data-filter="agile-change">Agile &amp; Change</button>
-              <button type="button" class="filter-chip" data-filter="cyber-critique">Cyber &amp; Critique</button>
+              <button type="button" class="filter-chip active" data-filter="all">Toutes</button>
+              <button type="button" class="filter-chip" data-filter="mgmt-change">Management &amp; Change</button>
+              <button type="button" class="filter-chip" data-filter="scrum-agile">Scrum &amp; Agile</button>
+              <button type="button" class="filter-chip" data-filter="cyber-ops">Cyber &amp; Ops</button>
             </div>
           </div>
 
           <div class="exp-list" id="experienceList">
-            <!-- 1. GROUPE SCALIAN (2 missions regroupées) -->
+            <!-- SCALIAN -->
             <article class="exp-group" id="exp-scalian">
               <div class="exp-head">
                 <div class="logo-box" aria-hidden="true">
@@ -2545,21 +1946,16 @@
                   </svg>
                 </div>
                 <div class="company-info">
-                  <h3 class="company-title">Groupe Scalian</h3>
-                  <p class="company-meta">CDI · Toulouse, France · Mai 2026 – Présent</p>
+                  <h3 class="company-title">Scalian</h3>
+                  <p class="company-meta">CDI · Mai 2026 – Aujourd'hui · Toulouse</p>
                 </div>
               </div>
 
               <div class="timeline">
-                <!-- Mission 1 : ATR -->
-                <div
-                  id="exp-atr"
-                  class="subrole is-current exp-entry"
-                  data-categories="management agile-change cyber-critique"
-                  data-search="scalian atr programme css change manager conduite du changement gouvernance navigabilite airworthiness raci equipes pluridisciplinaires ingenierie support flotte qualite visio bpmn ia generative"
-                >
+                <!-- ATR -->
+                <div id="exp-atr" class="subrole is-current exp-entry" data-categories="mgmt-change" data-search="scalian atr programme css change manager conduite du changement gouvernance navigabilite raci processus equipes pluridisciplinaires ingenierie support flotte programme">
                   <div class="role-header-line">
-                    <h4 class="role-title">Change Manager — Programme CSS</h4>
+                    <h4 class="role-title">Change Manager — Mission ATR (Programme CSS)</h4>
                     <span class="client-pill">
                       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
                         <path d="M3 18 L11 6 L15 6 L8 18 Z" fill="#0f2547"/>
@@ -2569,49 +1965,44 @@
                     </span>
                     <span class="badge-now">En cours</span>
                   </div>
-                  <p class="role-date">Oct. 2026 – Présent · Toulouse</p>
+                  <p class="role-date">Oct. 2026 – Aujourd'hui</p>
                   <p class="role-desc">
-                    Conduite du changement et formalisation de la gouvernance navigabilité (Airworthiness) au sein du programme CSS.
+                    Conduite du changement sur la gouvernance de navigabilité (Programme CSS), formalisation de processus opérationnels et déploiement de matrices RACI.
                   </p>
                   <div class="mgmt-box">
-                    <div class="mgmt-box-title">Management d'équipes pluridisciplinaires</div>
-                    Animation et synchronisation d'équipes transverses (ingénierie, support flotte, qualité, programme) autour des nouveaux processus, matrices RACI et adoption terrain.
+                    <div class="mgmt-box-title">Management d'équipe pluridisciplinaire</div>
+                    Animation et alignement d'équipes pluridisciplinaires (ingénierie, support flotte, programme) pour sécuriser l'adoption terrain des nouveaux processus.
                   </div>
                   <div class="tag-row">
-                    <span class="exp-tag">Conduite du changement</span>
-                    <span class="exp-tag">Gouvernance &amp; RACI</span>
+                    <span class="exp-tag">Change Management</span>
+                    <span class="exp-tag">Gouvernance &amp; Processus (RACI)</span>
                     <span class="exp-tag">Aéronautique</span>
-                    <span class="exp-tag">Visio / BPMN</span>
                   </div>
                 </div>
 
-                <!-- Mission 2 : Liebherr-Aerospace Toulouse -->
-                <div
-                  class="subrole exp-entry"
-                  data-categories="management agile-change cyber-critique"
-                  data-search="scalian liebherr aerospace toulouse coach agile scrum master mes 9 experts techniques scale 4 equipes transverses scrum kanban servant leadership jira management equipes pluridisciplinaires"
-                >
+                <!-- LIEBHERR -->
+                <div class="subrole exp-entry" data-categories="mgmt-change scrum-agile" data-search="scalian liebherr aerospace toulouse coach agile scrum master mes 9 experts techniques scale 4 equipes transverses scrum kanban amelioration continue jira servant leadership management equipes pluridisciplinaires">
                   <div class="role-header-line">
-                    <h4 class="role-title">Coach Agile | Scrum Master</h4>
+                    <h4 class="role-title">Coach Agile | Scrum Master — Mission Liebherr Aerospace Toulouse</h4>
                     <span class="client-pill">
                       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
                         <rect width="24" height="24" rx="4" fill="#111827"/>
                         <rect x="3" y="16" width="18" height="4" fill="#facc15"/>
                         <text x="5" y="13" fill="#ffffff" font-size="8" font-weight="800" font-family="sans-serif">LH</text>
                       </svg>
-                      Liebherr-Aerospace Toulouse
+                      Liebherr
                     </span>
                   </div>
-                  <p class="role-date">Mai 2026 – Oct. 2026 · 6 mois</p>
+                  <p class="role-date">Mai 2026 – Oct. 2026</p>
                   <p class="role-desc">
-                    Déploiement et montée en maturité agile sur les projets industriels critiques <strong>MES</strong> et <strong>SCALE</strong>. Facilitation Scrum/Kanban, alignement métier/technique/gouvernance et suppression active des blocages.
+                    Déploiement et montée en maturité agile sur deux programmes industriels critiques : facilitation Scrum/Kanban, amélioration continue et levée active des blocages.
                   </p>
                   <div class="mgmt-box">
-                    <div class="mgmt-box-title">Management &amp; Coordination multi-équipes</div>
-                    Pilotage agile d'une équipe pluridisciplinaire de <strong>9 experts techniques (MES)</strong> et coordination agile de <strong>4 équipes transverses (SCALE)</strong> vers plus d'autonomie.
+                    <div class="mgmt-box-title">Management d'équipe pluridisciplinaire</div>
+                    <strong>Projet MES</strong> : pilotage agile d'une équipe pluridisciplinaire de <strong>9 experts techniques</strong> · <strong>Projet SCALE</strong> : coordination agile de <strong>4 équipes transverses</strong>.
                   </div>
                   <div class="tag-row">
-                    <span class="exp-tag">Scrum / Kanban</span>
+                    <span class="exp-tag">Facilitation Scrum &amp; Kanban</span>
                     <span class="exp-tag">Projet MES (9 experts)</span>
                     <span class="exp-tag">Projet SCALE (4 équipes)</span>
                     <span class="exp-tag">JIRA</span>
@@ -2620,13 +2011,9 @@
               </div>
             </article>
 
-            <!-- 2. OPEN -->
+            <!-- OPEN -->
             <article class="exp-group">
-              <div
-                class="exp-head exp-entry"
-                data-categories="management agile-change"
-                data-search="open consultant agile rgaa equipes mixtes tech design metier transfert savoirs amelioration continue servant leadership scrum kanban"
-              >
+              <div class="exp-head exp-entry" data-categories="scrum-agile" data-search="open consultant agile rgaa transfert savoirs maturite scrum servant leadership">
                 <div class="logo-box" aria-hidden="true">
                   <svg viewBox="0 0 40 40" width="32" height="32">
                     <circle cx="20" cy="20" r="13" fill="none" stroke="#0a66c2" stroke-width="4"/>
@@ -2637,18 +2024,18 @@
                   <h3 class="role-title">Consultant Agile — OPEN</h3>
                   <p class="role-date">2026</p>
                   <p class="role-desc">
-                    Accompagnement agile et RGAA auprès d'<strong>équipes mixtes tech, design et métier</strong>, transfert de savoirs structuré et pilotage de l'amélioration continue.
+                    Accompagnement agile &amp; RGAA, transfert de savoirs structuré et accélération de la maturité Scrum auprès des équipes produit et techniques.
                   </p>
                   <div class="tag-row">
-                    <span class="exp-tag">Coaching Agile</span>
-                    <span class="exp-tag">Équipes mixtes</span>
+                    <span class="exp-tag">Facilitation Scrum &amp; Kanban</span>
                     <span class="exp-tag">RGAA</span>
+                    <span class="exp-tag">Servant Leadership</span>
                   </div>
                 </div>
               </div>
             </article>
 
-            <!-- 3. GROUPE AMODDEX (2 missions regroupées) -->
+            <!-- AMODDEX -->
             <article class="exp-group">
               <div class="exp-head">
                 <div class="logo-box" aria-hidden="true">
@@ -2658,20 +2045,16 @@
                   </svg>
                 </div>
                 <div class="company-info">
-                  <h3 class="company-title">Groupe AMODDEX</h3>
-                  <p class="company-meta">Toulouse, France · 2024 – 2025</p>
+                  <h3 class="company-title">AMODDEX</h3>
+                  <p class="company-meta">2024 – 2025 · Toulouse</p>
                 </div>
               </div>
 
               <div class="timeline">
-                <!-- Mission 1 : CNES -->
-                <div
-                  class="subrole exp-entry"
-                  data-categories="management agile-change cyber-critique"
-                  data-search="amoddex cnes chef de projet product owner transformation digitale migration microsoft 365 m365 azure ppst roadmap produit management transversal 3 squads techniques pluridisciplinaires spatial"
-                >
+                <!-- CNES -->
+                <div class="subrole exp-entry" data-categories="mgmt-change scrum-agile" data-search="amoddex cnes chef de projet product owner transformation digitale migration microsoft 365 azure ppst roadmap produit 3 squads techniques pluridisciplinaires spatial">
                   <div class="role-header-line">
-                    <h4 class="role-title">Chef de Projet / Product Owner</h4>
+                    <h4 class="role-title">Chef de Projet / Product Owner — Client CNES</h4>
                     <span class="client-pill">
                       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
                         <circle cx="12" cy="12" r="9" fill="#0a2e6d"/>
@@ -2682,7 +2065,7 @@
                   </div>
                   <p class="role-date">2025</p>
                   <p class="role-desc">
-                    Transformation digitale et migration <strong>Microsoft 365 (PPST validé)</strong>. Pilotage de la roadmap produit et <strong>management transversal de 3 squads techniques pluridisciplinaires</strong>.
+                    Transformation digitale et migration <strong>Microsoft 365 (PPST validé)</strong>, pilotage de la roadmap produit et coordination de <strong>3 squads techniques pluridisciplinaires</strong>.
                   </p>
                   <div class="tag-row">
                     <span class="exp-tag">Microsoft 365</span>
@@ -2692,14 +2075,10 @@
                   </div>
                 </div>
 
-                <!-- Mission 2 : TotalEnergies -->
-                <div
-                  class="subrole exp-entry"
-                  data-categories="management agile-change cyber-critique"
-                  data-search="amoddex totalenergies scrum master print cyber-resilience facilitation coordination 2 equipes pluridisciplinaires velocite +10% mttr -10% jira servicenow servant leadership"
-                >
+                <!-- TOTALENERGIES -->
+                <div class="subrole exp-entry" data-categories="scrum-agile cyber-ops" data-search="amoddex totalenergies scrum master print cyber-resilience facilitation 2 equipes pluridisciplinaires velocite +10% mttr -10% jira servicenow">
                   <div class="role-header-line">
-                    <h4 class="role-title">Scrum Master</h4>
+                    <h4 class="role-title">Scrum Master — Client TotalEnergies</h4>
                     <span class="client-pill">
                       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
                         <path d="M5 14 C5 7, 19 7, 19 14 C19 19, 10 20, 8 15" fill="none" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/>
@@ -2710,10 +2089,10 @@
                   </div>
                   <p class="role-date">2024</p>
                   <p class="role-desc">
-                    Optimisation PRINT &amp; Cyber-résilience. Facilitation Scrum et coordination de <strong>2 équipes pluridisciplinaires</strong> : <strong>vélocité +10%</strong>, <strong>MTTR -10%</strong>.
+                    Processus PRINT &amp; Cyber-résilience, facilitation Scrum pour 2 équipes pluridisciplinaires : <strong>vélocité +10%</strong>, <strong>MTTR -10%</strong>.
                   </p>
                   <div class="tag-row">
-                    <span class="exp-tag">Scrum / Kanban</span>
+                    <span class="exp-tag">Facilitation Scrum &amp; Kanban</span>
                     <span class="exp-tag">Cyber-résilience</span>
                     <span class="exp-tag">Vélocité +10%</span>
                   </div>
@@ -2721,13 +2100,9 @@
               </div>
             </article>
 
-            <!-- 4. SOPRA STERIA -->
+            <!-- SOPRA STERIA -->
             <article class="exp-group">
-              <div
-                class="exp-head exp-entry"
-                data-categories="management cyber-critique"
-                data-search="sopra steria sgp chef de projet cyber securisation operations critiques management operationnel coordination kanban 3 squads pluridisciplinaires prevent protect mdr bastion bcp drp sentinelone cyber-resilience"
-              >
+              <div class="exp-head exp-entry" data-categories="cyber-ops scrum-agile" data-search="sopra steria sgp chef de projet cyber securisation operations critiques kanban 3 squads pluridisciplinaires prevent protect mdr bastion bcp drp sentinelone cyber-resilience">
                 <div class="logo-box" aria-hidden="true">
                   <svg viewBox="0 0 40 40" width="32" height="32">
                     <rect width="40" height="40" rx="8" fill="#d92632"/>
@@ -2737,30 +2112,24 @@
                 </div>
                 <div class="company-info">
                   <div class="role-header-line">
-                    <h3 class="role-title">Chef de Projet Cyber — Sopra Steria</h3>
-                    <span class="client-pill">SGP</span>
+                    <h3 class="role-title">Chef de Projet Cyber — Sopra Steria (Client SGP)</h3>
                   </div>
                   <p class="role-date">2024</p>
                   <p class="role-desc">
-                    Sécurisation des opérations critiques. <strong>Management opérationnel et coordination Kanban de 3 squads pluridisciplinaires (Prevent / Protect / MDR)</strong>. Déploiement Bastion, BCP &amp; DRP.
+                    Sécurisation des opérations critiques, coordination en Kanban de <strong>3 squads pluridisciplinaires (Prevent / Protect / MDR)</strong>, mise en place Bastion, BCP &amp; DRP.
                   </p>
                   <div class="tag-row">
-                    <span class="exp-tag">Cyber-résilience</span>
-                    <span class="exp-tag">3 squads Cyber</span>
+                    <span class="exp-tag">Cyber-résilience (Bastion, BCP/DRP)</span>
                     <span class="exp-tag">SentinelOne</span>
-                    <span class="exp-tag">BCP / DRP</span>
+                    <span class="exp-tag">3 squads Cyber</span>
                   </div>
                 </div>
               </div>
             </article>
 
-            <!-- 5. SPIE ICS -->
+            <!-- SPIE ICS -->
             <article class="exp-group">
-              <div
-                class="exp-head exp-entry"
-                data-categories="management cyber-critique agile-change"
-                data-search="spie ics service manager manager equipe pluridisciplinaire conseil regional occitanie 16 collaborateurs systemes reseaux support cybersecurite pilotage service sla 98% mttr -40% audit cyber servicenow gouvernance"
-              >
+              <div class="exp-head exp-entry" data-categories="mgmt-change cyber-ops" data-search="spie ics service manager conseil regional occitanie modernisation it management agile equipe pluridisciplinaire 16 collaborateurs sla 98% mttr -40% audit cyber servicenow">
                 <div class="logo-box" aria-hidden="true">
                   <svg viewBox="0 0 40 40" width="32" height="32">
                     <rect width="40" height="40" rx="8" fill="#1e293b"/>
@@ -2770,25 +2139,18 @@
                 </div>
                 <div class="company-info">
                   <div class="role-header-line">
-                    <h3 class="role-title">Service Manager &amp; Manager d'équipe pluridisciplinaire — SPIE ICS</h3>
-                    <span class="client-pill">
-                      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-                        <rect width="24" height="24" rx="4" fill="#b91c1c"/>
-                        <path d="M12 4v16M4 12h16" stroke="#facc15" stroke-width="2.4"/>
-                      </svg>
-                      Conseil Régional d'Occitanie
-                    </span>
+                    <h3 class="role-title">Service Manager — SPIE ICS (Client Conseil Régional Occitanie)</h3>
                   </div>
                   <p class="role-date">2021 – 2024</p>
                   <p class="role-desc">
-                    Pilotage de la modernisation IT et de la qualité de service : <strong>SLA 98%</strong>, <strong>MTTR -40%</strong> et conduite d'audits cybersécurité.
+                    Modernisation IT, pilotage de la qualité de service et d'audits cybersécurité : <strong>SLA 98%</strong>, <strong>MTTR -40%</strong>.
                   </p>
                   <div class="mgmt-box">
-                    <div class="mgmt-box-title">Encadrement direct de 16 collaborateurs</div>
-                    Management agile d'une équipe pluridisciplinaire (systèmes, réseaux, support, cybersécurité, pilotage de service) : montée en compétences, entretiens, cohésion et alignement client.
+                    <div class="mgmt-box-title">Management d'équipe pluridisciplinaire</div>
+                    Management agile direct d'une équipe pluridisciplinaire de <strong>16 collaborateurs</strong> (systèmes, réseaux, support, cybersécurité, pilotage) : montée en compétences, cohésion et excellence opérationnelle.
                   </div>
                   <div class="tag-row">
-                    <span class="exp-tag">Management 16 pers.</span>
+                    <span class="exp-tag">Management 16 collaborateurs</span>
                     <span class="exp-tag">SLA 98%</span>
                     <span class="exp-tag">MTTR -40%</span>
                     <span class="exp-tag">ServiceNow</span>
@@ -2805,16 +2167,43 @@
         </div>
       </section>
 
-      <!-- E. CARTE LICENCES & CERTIFICATIONS (AVEC LOGOS SVG) -->
+      <!-- 5. COMPÉTENCES CLÉS -->
+      <section id="competences" class="glass-card" aria-labelledby="skills-heading">
+        <div class="card-body">
+          <div class="card-header">
+            <h2 id="skills-heading" class="card-title">
+              <span class="title-accent" aria-hidden="true"></span>
+              <span>Compétences clés</span>
+            </h2>
+            <span style="font-size: 12px; color: var(--text-secondary);">Cliquez pour filtrer &amp; surligner les missions</span>
+          </div>
+          <div class="skills-wrap" id="skillsList">
+            <button type="button" class="skill-btn" data-skill="pluridisciplinaire">Management d'équipes pluridisciplinaires</button>
+            <button type="button" class="skill-btn" data-skill="scrum">Facilitation Scrum &amp; Kanban</button>
+            <button type="button" class="skill-btn" data-skill="change">Change Management</button>
+            <button type="button" class="skill-btn" data-skill="servant leadership">Servant Leadership</button>
+            <button type="button" class="skill-btn" data-skill="cyber-resilience">Cyber-résilience (Bastion, BCP/DRP)</button>
+            <button type="button" class="skill-btn" data-skill="raci">Gouvernance &amp; Processus (RACI)</button>
+            <button type="button" class="skill-btn" data-skill="jira">JIRA</button>
+            <button type="button" class="skill-btn" data-skill="servicenow">ServiceNow</button>
+            <button type="button" class="skill-btn" data-skill="microsoft 365">Microsoft 365</button>
+            <button type="button" class="skill-btn" data-skill="azure">Azure</button>
+            <button type="button" class="skill-btn" data-skill="sentinelone">SentinelOne</button>
+            <button type="button" class="skill-btn" data-skill="rgaa">RGAA</button>
+            <button type="button" class="skill-btn" data-skill="ia generative">IA Générative</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CERTIFICATIONS & ENGAGEMENTS -->
       <section id="certifications" class="glass-card" aria-labelledby="cert-heading">
         <div class="card-body">
           <div class="card-header">
             <h2 id="cert-heading" class="card-title">
               <span class="title-accent emerald" aria-hidden="true"></span>
-              <span>Licences &amp; Certifications</span>
+              <span>Certifications &amp; Engagements</span>
             </h2>
           </div>
-
           <div class="cert-grid" id="certList">
             <article class="cert-card" data-search="scrum master icsm international scrum league agile">
               <div class="logo-box sm" aria-hidden="true">
@@ -2857,7 +2246,6 @@
 
             <article class="cert-card" data-search="ia generative essentiels microsoft linkedin genai">
               <div class="logo-box sm" aria-hidden="true">
-                <!-- Logo Microsoft 4 carrés couleur -->
                 <svg viewBox="0 0 36 36" width="22" height="22">
                   <rect x="4" y="4" width="13" height="13" fill="#f25022"/>
                   <rect x="19" y="4" width="13" height="13" fill="#7fba00"/>
@@ -2886,7 +2274,7 @@
               </div>
             </article>
 
-            <article class="cert-card" data-search="jury academique mentoring bts sio">
+            <article class="cert-card" data-search="jury academique bts sio mentorat evaluation">
               <div class="logo-box sm" aria-hidden="true">
                 <svg viewBox="0 0 36 36" width="24" height="24">
                   <rect width="36" height="36" rx="8" fill="#0f2547"/>
@@ -2895,130 +2283,48 @@
                 </svg>
               </div>
               <div>
-                <h3 class="cert-name">Jury académique &amp; Mentoring</h3>
-                <p class="cert-org">BTS SIO</p>
+                <h3 class="cert-name">Jury Académique BTS SIO</h3>
+                <p class="cert-org">Mentorat &amp; Évaluation</p>
               </div>
             </article>
           </div>
         </div>
       </section>
-
-      <!-- F. CARTE COMPÉTENCES & OUTILS -->
-      <section id="competences" class="glass-card" aria-labelledby="skills-heading">
-        <div class="card-body">
-          <div class="card-header">
-            <h2 id="skills-heading" class="card-title">
-              <span class="title-accent" aria-hidden="true"></span>
-              <span>Compétences &amp; Outils</span>
-            </h2>
-            <span style="font-size: 12px; color: var(--text-secondary);">Cliquez pour surligner les missions associées</span>
-          </div>
-
-          <div class="skills-wrap" id="skillsList">
-            <button type="button" class="skill-btn" data-skill="management">Management d'équipes pluridisciplinaires</button>
-            <button type="button" class="skill-btn" data-skill="scrum">Scrum / Kanban</button>
-            <button type="button" class="skill-btn" data-skill="conduite du changement">Conduite du changement</button>
-            <button type="button" class="skill-btn" data-skill="servant leadership">Servant Leadership</button>
-            <button type="button" class="skill-btn" data-skill="cyber-resilience">Cyber-résilience</button>
-            <button type="button" class="skill-btn" data-skill="gouvernance">Gouvernance &amp; RACI</button>
-            <button type="button" class="skill-btn" data-skill="jira">JIRA</button>
-            <button type="button" class="skill-btn" data-skill="servicenow">ServiceNow</button>
-            <button type="button" class="skill-btn" data-skill="microsoft 365">Microsoft 365</button>
-            <button type="button" class="skill-btn" data-skill="azure">Azure</button>
-            <button type="button" class="skill-btn" data-skill="sentinelone">SentinelOne</button>
-            <button type="button" class="skill-btn" data-skill="visio">Visio / BPMN</button>
-            <button type="button" class="skill-btn" data-skill="ia generative">IA Générative</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- G. CARTE BAS DE PAGE "CROISSANCE AGILE" (ARBRE ARCHITECTURAL ANIMÉ) -->
-      <section id="croissance" class="glass-card growth-card" aria-labelledby="growth-heading">
-        <div class="growth-content">
-          <span class="growth-eyebrow">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Croissance Agile &amp; Servant Leadership</span>
-          </span>
-          <h2 id="growth-heading" class="growth-title">Faire grandir les équipes avec des racines solides</h2>
-          <p class="growth-desc">
-            Un projet en management d'équipes, transformation agile ou conduite du changement ? Échangeons sur vos enjeux.
-          </p>
-          <div class="growth-actions">
-            <button type="button" class="btn-pill btn-primary open-modal-trigger">Planifier un échange</button>
-            <button type="button" id="replayTreeBtn" class="btn-pill btn-glass-neutral">
-              <svg class="dyn-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
-                <path d="M3 3v5h5"></path>
-              </svg>
-              <span>Rejouer la croissance</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Arbre vectoriel SVG architectural -->
-        <div id="treeCanvas" class="tree-canvas" aria-hidden="true">
-          <svg viewBox="0 0 420 250" width="100%" height="100%">
-            <line x1="25" y1="226" x2="395" y2="226" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="5 5" />
-            <path class="tree-root" d="M236 226 C216 232, 194 238, 166 244" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="2.5" />
-            <path class="tree-root" d="M244 226 C268 234, 294 239, 326 244" stroke="#0a66c2" stroke-opacity="0.7" stroke-width="2.4" />
-            <path class="tree-root" d="M240 226 C236 236, 228 242, 214 247" stroke="#10b981" stroke-opacity="0.65" stroke-width="2" />
-
-            <path class="tree-trunk" d="M236 226 C234 184, 238 152, 230 116 C224 90, 208 72, 188 54" stroke="#38bdf8" stroke-width="6" />
-            <path class="tree-trunk" d="M243 226 C246 184, 248 150, 260 114 C270 86, 286 68, 306 54" stroke="#0a66c2" stroke-width="5" />
-
-            <path class="tree-branch" d="M232 162 C198 148, 166 132, 134 108" stroke="#38bdf8" stroke-width="3.5" />
-            <path class="tree-branch" d="M247 154 C282 140, 314 124, 344 100" stroke="#10b981" stroke-width="3.5" />
-            <path class="tree-branch" d="M229 124 C198 106, 168 92, 138 78" stroke="#10b981" stroke-width="3" />
-            <path class="tree-branch" d="M250 120 C248 88, 248 64, 246 34" stroke="#38bdf8" stroke-width="3.2" />
-
-            <path class="tree-twig" d="M174 134 C162 114, 158 98, 162 82" stroke="#38bdf8" stroke-width="2.2" />
-            <path class="tree-twig" d="M300 128 C314 108, 328 92, 342 78" stroke="#38bdf8" stroke-width="2.2" />
-            <path class="tree-twig" d="M247 72 C232 56, 224 44, 218 30" stroke="#10b981" stroke-width="2.2" />
-
-            <circle class="tree-leaf s1" cx="134" cy="108" r="14" fill="#10b981" fill-opacity="0.82" />
-            <circle class="tree-leaf s1" cx="162" cy="82" r="15" fill="#38bdf8" fill-opacity="0.78" />
-            <circle class="tree-leaf s1" cx="344" cy="100" r="14" fill="#10b981" fill-opacity="0.82" />
-            <circle class="tree-leaf s2" cx="188" cy="54" r="18" fill="#10b981" fill-opacity="0.86" />
-            <circle class="tree-leaf s2" cx="246" cy="34" r="20" fill="#38bdf8" fill-opacity="0.84" />
-            <circle class="tree-leaf s2" cx="306" cy="54" r="17" fill="#10b981" fill-opacity="0.86" />
-            <circle class="tree-leaf s3" cx="138" cy="78" r="13" fill="#38bdf8" fill-opacity="0.75" />
-            <circle class="tree-leaf s3" cx="218" cy="30" r="12" fill="#059669" fill-opacity="0.85" />
-            <circle class="tree-leaf s3" cx="342" cy="78" r="12" fill="#38bdf8" fill-opacity="0.76" />
-            <!-- Bourgeons rouges -->
-            <circle class="tree-leaf s4" cx="174" cy="66" r="5" fill="#e11d48" />
-            <circle class="tree-leaf s4" cx="236" cy="24" r="5.5" fill="#e11d48" />
-            <circle class="tree-leaf s4" cx="294" cy="46" r="5" fill="#e11d48" />
-            <circle class="tree-leaf s4" cx="330" cy="62" r="4.5" fill="#e11d48" />
-          </svg>
-        </div>
-      </section>
     </main>
 
-    <!-- ==================== COLONNE LATÉRALE DROITE (~30%) ==================== -->
+    <!-- ==================== COLONNE LATÉRALE DROITE (<aside>) ==================== -->
     <aside class="sidebar-column" aria-label="Informations complémentaires">
-      <!-- 0. Météo Toulouse (Fond adaptatif temps réel) -->
+      <!-- 1. MÉTÉO TOULOUSE (LIVE) -->
       <section id="meteo-toulouse" class="glass-card sidebar-body weather-card" aria-labelledby="weather-card-title">
         <div class="weather-card-head">
           <h2 id="weather-card-title" class="sidebar-title" style="margin-bottom: 0;">Météo Toulouse</h2>
-          <button type="button" id="weatherAutoBtn" class="mini-copy-btn" title="Synchroniser le thème Jour/Nuit avec Toulouse">Auto Jour/Nuit</button>
+          <div class="weather-head-actions">
+            <button type="button" id="weatherRefreshBtn" class="icon-mini-btn" aria-label="Actualiser la météo de Toulouse" title="Actualiser la météo en direct">↻</button>
+            <button type="button" id="weatherAutoBtn" class="mini-copy-btn" title="Synchroniser le thème Jour/Nuit sur Toulouse">Auto Jour/Nuit</button>
+          </div>
         </div>
 
         <div class="weather-main-row">
           <div>
             <div class="weather-temp" id="sideWeatherTemp">--°C</div>
-            <div class="weather-desc" id="sideWeatherDesc">Chargement météo…</div>
+            <div class="weather-desc" id="sideWeatherDesc">Connexion météo…</div>
           </div>
-          <div id="sideWeatherIcon" style="font-size: 28px; line-height: 1;" aria-hidden="true">🌤️</div>
+          <div id="sideWeatherIcon" style="font-size: 30px; line-height: 1;" aria-hidden="true">🌤️</div>
+        </div>
+
+        <div class="weather-status-row">
+          <span id="weatherSourceBadge" class="source-badge" title="Source de données météo">Initialisation…</span>
+          <span id="toulouseClock" title="Heure locale à Toulouse (Europe/Paris)">--:--</span>
         </div>
 
         <div class="weather-metrics">
           <div class="w-metric">Vent<strong id="sideWeatherWind">-- km/h</strong></div>
           <div class="w-metric">Nuages<strong id="sideWeatherCloud">--%</strong></div>
-          <div class="w-metric">Ambiance<strong id="sideWeatherCycle">Jour</strong></div>
+          <div class="w-metric">Rendu<strong id="sideWeatherCycle">Nuit</strong></div>
         </div>
 
         <span class="side-label" style="margin-bottom: 6px;">Aperçu du fond adaptatif</span>
-        <div class="weather-preview-pills" role="group" aria-label="Tester la météo en arrière-plan">
+        <div class="weather-preview-pills" role="group" aria-label="Tester un rendu météo">
           <button type="button" class="w-pill active" data-weather-preview="real">Réel</button>
           <button type="button" class="w-pill" data-weather-preview="clear">Clair</button>
           <button type="button" class="w-pill" data-weather-preview="cloudy">Nuageux</button>
@@ -3029,22 +2335,322 @@
         </div>
       </section>
 
-      <!-- 1. Langue du profil & Profil public -->
+      <!-- 2. LANGUES & DISPONIBILITÉ -->
       <section class="glass-card sidebar-body">
-      /* 3. Thème Sombre (Nuit) / Clair (Jour) / Auto synchronisé avec Toulouse */
+        <h2 class="sidebar-title">Langues &amp; Disponibilité</h2>
+        <div class="avail-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Toulouse &amp; remote</span>
+        </div>
+        <div class="side-row">
+          <span class="side-label">Français</span>
+          <span>Natif / Bilingue</span>
+        </div>
+        <div class="side-row">
+          <span class="side-label">Anglais</span>
+          <span>Professionnel (contextes aéronautique &amp; IT)</span>
+        </div>
+      </section>
+
+      <!-- 3. PROFIL PUBLIC & URLs -->
+      <section class="glass-card sidebar-body">
+        <h2 class="sidebar-title">Profil public &amp; URLs</h2>
+        <div class="side-row">
+          <span class="side-label">LinkedIn</span>
+          <div class="copy-line">
+            <a href="https://www.linkedin.com/in/x-f-sto/" target="_blank" rel="noopener noreferrer">linkedin.com/in/x-f-sto</a>
+            <button type="button" class="mini-copy-btn copy-trigger" data-copy="https://www.linkedin.com/in/x-f-sto/" data-label="Lien LinkedIn">Copier</button>
+          </div>
+        </div>
+        <div class="side-row">
+          <span class="side-label">CV en ligne</span>
+          <div class="copy-line">
+            <a href="https://xfsetiao.github.io/CVonline/" target="_blank" rel="noopener noreferrer">xfsetiao.github.io/CVonline</a>
+            <button type="button" class="mini-copy-btn copy-trigger" data-copy="https://xfsetiao.github.io/CVonline/" data-label="Lien CV en ligne">Copier</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ORGANISATIONS ACCOMPAGNÉES -->
+      <section class="glass-card sidebar-body">
+        <h2 class="sidebar-title">Organisations accompagnées</h2>
+        <div class="orgs-grid">
+          <div class="org-chip">
+            <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><path d="M3 20 L12 6 L16 6 L9 20 Z" fill="#0f2547"/><path d="M11 20 L19 6 L25 6 L16 20 Z" fill="#d92632"/></svg>
+            <span>ATR</span>
+          </div>
+          <div class="org-chip">
+            <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><rect width="28" height="28" rx="5" fill="#111827"/><rect x="4" y="19" width="20" height="4" fill="#facc15"/><text x="6" y="15" fill="#fff" font-size="9" font-weight="800" font-family="sans-serif">LH</text></svg>
+            <span>Liebherr</span>
+          </div>
+          <div class="org-chip">
+            <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2" fill="none" stroke="#0ea5e9" stroke-width="2"/><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="#6366f1" stroke-width="2"/><rect x="12" y="12" width="12" height="12" rx="2" fill="none" stroke="#ec4899" stroke-width="2"/></svg>
+            <span>Scalian</span>
+          </div>
+          <div class="org-chip">
+            <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="#0a2e6d"/><ellipse cx="14" cy="14" rx="11" ry="4" transform="rotate(-25 14 14)" fill="none" stroke="#38bdf8" stroke-width="1.8"/></svg>
+            <span>CNES</span>
+          </div>
+          <div class="org-chip">
+            <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><path d="M6 16 C6 8, 22 8, 22 16 C22 22, 12 23, 9 17" fill="none" stroke="#e11d48" stroke-width="2.6" stroke-linecap="round"/><path d="M9 12 C14 7, 21 10, 18 17" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>TotalEnergies</span>
+          </div>
+          <div class="org-chip">
+            <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><rect width="28" height="28" rx="5" fill="#d92632"/><path d="M6 19 L14 8 L22 19" fill="none" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/></svg>
+            <span>Sopra Steria</span>
+          </div>
+          <div class="org-chip">
+            <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><rect width="28" height="28" rx="5" fill="#00205b"/><text x="3.5" y="18" fill="#fff" font-size="8.5" font-weight="800" font-family="sans-serif">AIR</text></svg>
+            <span>Airbus</span>
+          </div>
+          <div class="org-chip">
+            <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><rect width="28" height="28" rx="5" fill="#1e293b"/><text x="3.5" y="17" fill="#fff" font-size="8" font-weight="800" font-family="sans-serif">SPIE</text><rect x="4" y="20" width="20" height="3" fill="#d92632"/></svg>
+            <span>SPIE ICS</span>
+          </div>
+          <div class="org-chip">
+            <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><rect width="28" height="28" rx="5" fill="#b91c1c"/><path d="M14 5v18M5 14h18" stroke="#facc15" stroke-width="2.6"/></svg>
+            <span>Occitanie</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. PHILOSOPHIE -->
+      <section class="glass-card sidebar-body">
+        <h2 class="sidebar-title">Philosophie</h2>
+        <blockquote class="quote-box">
+          « Le produit d'un Scrum Master, c'est son équipe. Chaque action que j'entreprends est au service de sa montée en performance. »
+          <cite>— Xavier-Frédéric SE TIAO · Servant Leader</cite>
+        </blockquote>
+      </section>
+    </aside>
+  </div>
+
+  <!-- ========================================================================
+       FOOTER AVEC ARBRE ARCHITECTURAL ANIMÉ
+       ======================================================================== -->
+  <footer class="site-footer-wrap" id="croissance">
+    <div class="glass-card growth-footer-card">
+      <div class="growth-content">
+        <span class="growth-eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Croissance Agile &amp; Servant Leadership</span>
+        </span>
+        <h2 class="growth-title">Faire grandir les équipes avec des racines solides</h2>
+        <p class="growth-desc">
+          Un projet en management d'équipes pluridisciplinaires, transformation agile ou conduite du changement ? Échangeons sur vos enjeux.
+        </p>
+        <div class="growth-actions">
+          <button type="button" class="btn-pill btn-primary open-modal-trigger">Planifier un échange</button>
+          <button type="button" id="replayTreeBtn" class="btn-pill btn-glass-neutral">🌱 Rejouer la croissance</button>
+        </div>
+      </div>
+
+      <!-- Arbre architectural vectoriel SVG -->
+      <div id="treeCanvas" class="tree-canvas" aria-hidden="true">
+        <svg viewBox="0 0 420 250" width="100%" height="100%">
+          <line x1="25" y1="226" x2="395" y2="226" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="5 5" />
+          <path class="tree-root" d="M236 226 C216 232, 194 238, 166 244" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="2.5" />
+          <path class="tree-root" d="M244 226 C268 234, 294 239, 326 244" stroke="#0a66c2" stroke-opacity="0.72" stroke-width="2.4" />
+          <path class="tree-root" d="M240 226 C236 236, 228 242, 214 247" stroke="#10b981" stroke-opacity="0.68" stroke-width="2" />
+
+          <path class="tree-trunk" d="M236 226 C234 184, 238 152, 230 116 C224 90, 208 72, 188 54" stroke="#38bdf8" stroke-width="6" />
+          <path class="tree-trunk" d="M243 226 C246 184, 248 150, 260 114 C270 86, 286 68, 306 54" stroke="#0a66c2" stroke-width="5" />
+
+          <path class="tree-branch" d="M232 162 C198 148, 166 132, 134 108" stroke="#38bdf8" stroke-width="3.5" />
+          <path class="tree-branch" d="M247 154 C282 140, 314 124, 344 100" stroke="#10b981" stroke-width="3.5" />
+          <path class="tree-branch" d="M229 124 C198 106, 168 92, 138 78" stroke="#10b981" stroke-width="3" />
+          <path class="tree-branch" d="M250 120 C248 88, 248 64, 246 34" stroke="#38bdf8" stroke-width="3.2" />
+
+          <path class="tree-twig" d="M174 134 C162 114, 158 98, 162 82" stroke="#38bdf8" stroke-width="2.2" />
+          <path class="tree-twig" d="M300 128 C314 108, 328 92, 342 78" stroke="#38bdf8" stroke-width="2.2" />
+          <path class="tree-twig" d="M247 72 C232 56, 224 44, 218 30" stroke="#10b981" stroke-width="2.2" />
+
+          <circle class="tree-leaf s1" cx="134" cy="108" r="14" fill="#10b981" fill-opacity="0.82" />
+          <circle class="tree-leaf s1" cx="162" cy="82" r="15" fill="#38bdf8" fill-opacity="0.78" />
+          <circle class="tree-leaf s1" cx="344" cy="100" r="14" fill="#10b981" fill-opacity="0.82" />
+          <circle class="tree-leaf s2" cx="188" cy="54" r="18" fill="#10b981" fill-opacity="0.86" />
+          <circle class="tree-leaf s2" cx="246" cy="34" r="20" fill="#38bdf8" fill-opacity="0.84" />
+          <circle class="tree-leaf s2" cx="306" cy="54" r="17" fill="#10b981" fill-opacity="0.86" />
+          <circle class="tree-leaf s3" cx="138" cy="78" r="13" fill="#38bdf8" fill-opacity="0.75" />
+          <circle class="tree-leaf s3" cx="218" cy="30" r="12" fill="#059669" fill-opacity="0.85" />
+          <circle class="tree-leaf s3" cx="342" cy="78" r="12" fill="#38bdf8" fill-opacity="0.76" />
+          <circle class="tree-leaf s4" cx="174" cy="66" r="5" fill="#e11d48" />
+          <circle class="tree-leaf s4" cx="236" cy="24" r="5.5" fill="#e11d48" />
+          <circle class="tree-leaf s4" cx="294" cy="46" r="5" fill="#e11d48" />
+          <circle class="tree-leaf s4" cx="330" cy="62" r="4.5" fill="#e11d48" />
+        </svg>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span>© 2026 Xavier-Frédéric SE TIAO — <a href="https://xfsetiao.github.io/CVonline/" target="_blank" rel="noopener noreferrer">xfsetiao.github.io/CVonline</a></span>
+        <span id="themeFootStatus">Météo adaptative Toulouse · Jour/Nuit</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODALE COORDONNÉES ACCESSIBLE
+       ======================================================================== -->
+  <div id="coordsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modalTitle">Coordonnées — Xavier-Frédéric SE TIAO</h2>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Fermer la fenêtre">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="coords-grid">
+          <div class="coord-card">
+            <strong>Email direct</strong>
+            <div class="copy-line">
+              <a href="mailto:setiao@ik.me">setiao@ik.me</a>
+              <button type="button" class="mini-copy-btn copy-trigger" data-copy="setiao@ik.me" data-label="Email">Copier</button>
+            </div>
+          </div>
+          <div class="coord-card">
+            <strong>LinkedIn</strong>
+            <a href="https://www.linkedin.com/in/x-f-sto/" target="_blank" rel="noopener noreferrer">linkedin.com/in/x-f-sto</a>
+          </div>
+          <div class="coord-card">
+            <strong>CV en ligne</strong>
+            <a href="https://xfsetiao.github.io/CVonline/" target="_blank" rel="noopener noreferrer">xfsetiao.github.io/CVonline</a>
+          </div>
+          <div class="coord-card">
+            <strong>Localisation</strong>
+            <span>Toulouse &amp; remote (France)</span>
+          </div>
+        </div>
+
+        <form id="contactModalForm" class="modal-form">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="senderName">Votre nom</label>
+              <input type="text" id="senderName" required placeholder="Prénom Nom">
+            </div>
+            <div class="field">
+              <label for="senderOrg">Organisation</label>
+              <input type="text" id="senderOrg" placeholder="Entreprise / ESN">
+            </div>
+          </div>
+          <div class="field">
+            <label for="mailSubject">Sujet</label>
+            <input type="text" id="mailSubject" required placeholder="Opportunité Scrum Master / Change Manager">
+          </div>
+          <div class="field">
+            <label for="mailMessage">Votre message</label>
+            <textarea id="mailMessage" rows="4" required placeholder="Parlez-moi de votre contexte et de vos enjeux..."></textarea>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="submit" class="btn-pill btn-primary">Ouvrir dans ma messagerie</button>
+            <button type="button" id="copyFormattedBtn" class="btn-pill btn-glass-neutral">Copier le message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT VANILLA — MOTEUR MÉTÉO AUTO-RÉPARATEUR + INTERACTIONS CV
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. UTILITAIRES : TOAST, COPIE PRESSE-PAPIERS & EXPORT PDF
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('visible'), 3000);
+      }
+
+      function copyText(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast(label + ' copié dans le presse-papiers.');
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(label + ' copié.')).catch(() => {});
+        }
+      }
+
+      document.querySelectorAll('.copy-trigger').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy'), btn.getAttribute('data-label') || 'Texte'));
+      });
+
+      ['navPdfBtn', 'profilePdfBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => window.print());
+      });
+
+      /* ----------------------------------------------------------------------
+         2. HORLOGE TOULOUSE (EUROPE/PARIS) & DÉTECTION JOUR/NUIT
+         ---------------------------------------------------------------------- */
+      const toulouseClockEl = document.getElementById('toulouseClock');
+
+      function getParisHour() {
+        try {
+          const parts = new Intl.DateTimeFormat('fr-FR', {
+            timeZone: 'Europe/Paris',
+            hour: '2-digit',
+            hour12: false
+          }).formatToParts(new Date());
+          const h = parts.find(p => p.type === 'hour');
+          return h ? parseInt(h.value, 10) : new Date().getHours();
+        } catch (e) {
+          return new Date().getHours();
+        }
+      }
+
+      function updateToulouseClock() {
+        if (!toulouseClockEl) return;
+        try {
+          toulouseClockEl.textContent = new Intl.DateTimeFormat('fr-FR', {
+            timeZone: 'Europe/Paris',
+            hour: '2-digit',
+            minute: '2-digit'
+          }).format(new Date()) + ' · TLS';
+        } catch (e) {
+          const d = new Date();
+          toulouseClockEl.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' · TLS';
+        }
+      }
+      updateToulouseClock();
+      setInterval(updateToulouseClock, 30000);
+
+      /* ----------------------------------------------------------------------
+         3. GESTION DU THÈME (CLAIR = JOUR / SOMBRE = NUIT / AUTO TOULOUSE)
+         ---------------------------------------------------------------------- */
       const htmlEl = document.documentElement;
       const themeBtn = document.getElementById('themeToggleBtn');
       const themeText = document.getElementById('themeBtnText');
       const themeIcon = document.getElementById('themeIcon');
       const themeFoot = document.getElementById('themeFootStatus');
       const sideWeatherCycle = document.getElementById('sideWeatherCycle');
-      const THEME_KEY = 'xf-glass-theme';
-      let toulouseIsDay = (new Date().getHours() >= 7 && new Date().getHours() < 19);
+      const THEME_KEY = 'xf-cv-theme-v2';
+
+      let toulouseIsDay = (getParisHour() >= 7 && getParisHour() < 19);
 
       function applyTheme(mode, isAuto) {
         const isDark = mode === 'dark';
         htmlEl.setAttribute('data-theme', mode);
-        if (themeText) themeText.textContent = isDark ? 'Jour' : 'Nuit';
+        if (themeText) themeText.textContent = isDark ? 'Clair' : 'Sombre';
         if (sideWeatherCycle) sideWeatherCycle.textContent = isDark ? 'Nuit' : 'Jour';
         if (themeIcon) {
           themeIcon.innerHTML = isDark
@@ -3054,11 +2660,9 @@
         if (themeFoot) {
           themeFoot.textContent = isAuto
             ? 'Thème auto Toulouse (' + (isDark ? 'Nuit' : 'Jour') + ')'
-            : (isDark ? 'Mode Nuit (verre dépoli)' : 'Mode Jour (clair adaptatif)') + ' · Double-clic pour mode auto';
+            : (isDark ? 'Mode Sombre (Nuit)' : 'Mode Clair (Jour)');
         }
-        if (typeof rebuildWeatherParticles === 'function') {
-          rebuildWeatherParticles();
-        }
+        if (typeof rebuildWeatherScene === 'function') rebuildWeatherScene();
       }
 
       function initTheme() {
@@ -3080,20 +2684,17 @@
       function enableAutoTheme() {
         try { localStorage.setItem(THEME_KEY, 'auto'); } catch (e) {}
         applyTheme(toulouseIsDay ? 'light' : 'dark', true);
-        showToast('Thème synchronisé sur le cycle Jour/Nuit de Toulouse.');
+        showToast('Thème synchronisé avec le cycle Jour/Nuit de Toulouse.');
       }
 
-      themeBtn.addEventListener('dblclick', enableAutoTheme);
       const weatherAutoBtn = document.getElementById('weatherAutoBtn');
       if (weatherAutoBtn) weatherAutoBtn.addEventListener('click', enableAutoTheme);
 
-      initTheme();
-
-      /* ======================================================================
-         3B. MOTEUR MÉTÉO TEMPS RÉEL TOULOUSE (OPEN-METEO + CANVAS ANIMÉ)
-         ====================================================================== */
-      const weatherBg = document.getElementById('weatherBg');
-      const weatherCanvas = document.getElementById('weatherCanvas');
+      /* ----------------------------------------------------------------------
+         4. MOTEUR MÉTÉO TEMPS RÉEL TOULOUSE (CASCADE MULTI-API + CANVAS DPR)
+         ---------------------------------------------------------------------- */
+      const weatherSky = document.getElementById('weather-sky');
+      const weatherCanvas = document.getElementById('weather-canvas');
       const wCtx = weatherCanvas ? weatherCanvas.getContext('2d') : null;
       const navWeatherIcon = document.getElementById('navWeatherIcon');
       const navWeatherText = document.getElementById('navWeatherText');
@@ -3102,32 +2703,57 @@
       const sideWeatherIcon = document.getElementById('sideWeatherIcon');
       const sideWeatherWind = document.getElementById('sideWeatherWind');
       const sideWeatherCloud = document.getElementById('sideWeatherCloud');
+      const sourceBadge = document.getElementById('weatherSourceBadge');
       const previewPills = document.querySelectorAll('.w-pill');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      let realWeatherState = {
+      let realWeather = {
         type: 'clear',
         temp: null,
         wind: null,
         cloud: null,
-        desc: 'Ciel dégagé'
+        desc: 'Ciel dégagé',
+        source: 'Initialisation…',
+        sourceClass: '',
+        sourceTitle: ''
       };
+
       let activeWeatherType = 'clear';
       let isPreviewMode = false;
+
+      // Éléments de la scène Canvas
+      let sceneW = window.innerWidth;
+      let sceneH = window.innerHeight;
       let particles = [];
       let stars = [];
       let clouds = [];
+      let splashes = [];
+      let motes = [];
       let shootingStar = null;
       let lightningAlpha = 0;
-      let rafId = null;
+      let sunRayAngle = 0;
 
+      // Mapping complet codes WMO (0-99)
       function mapWmoCode(code) {
-        if (code <= 1) return { type: 'clear', desc: code === 0 ? 'Ciel dégagé' : 'Peu nuageux' };
-        if (code <= 3) return { type: 'cloudy', desc: code === 2 ? 'Partiellement nuageux' : 'Couvert' };
-        if (code >= 45 && code <= 48) return { type: 'fog', desc: 'Brouillard' };
-        if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { type: 'rain', desc: code >= 80 ? 'Averses' : 'Pluie' };
-        if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) return { type: 'snow', desc: 'Neige' };
-        if (code >= 95) return { type: 'storm', desc: 'Orage' };
+        const c = Number(code);
+        if (c <= 1) return { type: 'clear', desc: c === 0 ? 'Ciel dégagé' : 'Peu nuageux' };
+        if (c <= 3) return { type: 'cloudy', desc: c === 2 ? 'Partiellement nuageux' : 'Ciel couvert' };
+        if (c === 45 || c === 48) return { type: 'fog', desc: 'Brouillard' };
+        if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return { type: 'rain', desc: c >= 80 ? 'Averses' : 'Pluie' };
+        if ((c >= 71 && c <= 77) || c === 85 || c === 86) return { type: 'snow', desc: 'Neige' };
+        if (c >= 95 && c <= 99) return { type: 'storm', desc: 'Orage' };
+        return { type: 'cloudy', desc: 'Nuageux' };
+      }
+
+      // Mapping codes WWO (wttr.in)
+      function mapWwoCode(code) {
+        const c = Number(code);
+        if (c === 113) return { type: 'clear', desc: 'Ciel dégagé' };
+        if (c === 116 || c === 119 || c === 122) return { type: 'cloudy', desc: c === 116 ? 'Partiellement nuageux' : 'Couvert' };
+        if (c === 143 || c === 248 || c === 260) return { type: 'fog', desc: 'Brouillard' };
+        if ([200, 386, 389, 392, 395].includes(c)) return { type: 'storm', desc: 'Orage' };
+        if ([179, 182, 185, 227, 230, 317, 320, 323, 326, 329, 332, 335, 338, 350, 362, 365, 368, 371, 374, 377].includes(c)) return { type: 'snow', desc: 'Neige' };
+        if (c >= 176) return { type: 'rain', desc: 'Pluie' };
         return { type: 'clear', desc: 'Ciel dégagé' };
       }
 
@@ -3144,8 +2770,8 @@
       function updateWeatherUI() {
         const isDark = htmlEl.getAttribute('data-theme') === 'dark';
         const emoji = getWeatherEmoji(activeWeatherType, isDark);
-        const tempStr = realWeatherState.temp !== null ? Math.round(realWeatherState.temp) + '°C' : '--°C';
-        const labels = {
+        const tempStr = realWeather.temp !== null ? Math.round(realWeather.temp) + '°C' : '--°C';
+        const previewLabels = {
           clear: isDark ? 'Nuit claire' : 'Ciel dégagé',
           cloudy: 'Ciel nuageux',
           fog: 'Brouillard',
@@ -3153,86 +2779,120 @@
           snow: 'Neige',
           storm: 'Orage'
         };
-        const desc = isPreviewMode ? ('Aperçu : ' + labels[activeWeatherType]) : realWeatherState.desc;
 
         if (navWeatherIcon) navWeatherIcon.textContent = emoji;
-        if (navWeatherText) navWeatherText.textContent = 'Toulouse ' + tempStr;
+        if (navWeatherText) navWeatherText.textContent = tempStr + ' · Toulouse';
         if (sideWeatherTemp) sideWeatherTemp.textContent = tempStr;
-        if (sideWeatherDesc) sideWeatherDesc.textContent = desc;
+        if (sideWeatherDesc) sideWeatherDesc.textContent = isPreviewMode ? ('Aperçu : ' + previewLabels[activeWeatherType]) : realWeather.desc;
         if (sideWeatherIcon) sideWeatherIcon.textContent = emoji;
-        if (sideWeatherWind) sideWeatherWind.textContent = realWeatherState.wind !== null ? Math.round(realWeatherState.wind) + ' km/h' : '-- km/h';
-        if (sideWeatherCloud) sideWeatherCloud.textContent = realWeatherState.cloud !== null ? Math.round(realWeatherState.cloud) + '%' : '--%';
+        if (sideWeatherWind) sideWeatherWind.textContent = realWeather.wind !== null ? Math.round(realWeather.wind) + ' km/h' : '-- km/h';
+        if (sideWeatherCloud) sideWeatherCloud.textContent = realWeather.cloud !== null ? Math.round(realWeather.cloud) + '%' : '--%';
+
+        if (sourceBadge) {
+          if (isPreviewMode) {
+            sourceBadge.textContent = 'Aperçu manuel';
+            sourceBadge.className = 'source-badge is-preview';
+            sourceBadge.title = 'Prévisualisation manuelle active — cliquez sur Réel pour revenir aux données Toulouse';
+          } else {
+            sourceBadge.textContent = realWeather.source;
+            sourceBadge.className = 'source-badge ' + realWeather.sourceClass;
+            sourceBadge.title = realWeather.sourceTitle || realWeather.source;
+          }
+        }
       }
 
       function resizeWeatherCanvas() {
-        if (!weatherCanvas) return;
-        weatherCanvas.width = window.innerWidth;
-        weatherCanvas.height = window.innerHeight;
-        rebuildWeatherParticles();
+        if (!weatherCanvas || !wCtx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        sceneW = window.innerWidth;
+        sceneH = window.innerHeight;
+        weatherCanvas.width = Math.floor(sceneW * dpr);
+        weatherCanvas.height = Math.floor(sceneH * dpr);
+        wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        rebuildWeatherScene();
       }
 
-      function rebuildWeatherParticles() {
+      function rebuildWeatherScene() {
         if (!weatherCanvas) return;
-        const w = weatherCanvas.width;
-        const h = weatherCanvas.height;
         const isDark = htmlEl.getAttribute('data-theme') === 'dark';
-
-        if (weatherBg) weatherBg.setAttribute('data-weather', activeWeatherType);
+        if (weatherSky) weatherSky.setAttribute('data-weather', activeWeatherType);
         updateWeatherUI();
 
         particles = [];
         stars = [];
         clouds = [];
+        splashes = [];
+        motes = [];
         shootingStar = null;
 
+        // 1. Étoiles (Nuit : clair ou nuageux)
         if (isDark && (activeWeatherType === 'clear' || activeWeatherType === 'cloudy')) {
-          const starCount = activeWeatherType === 'clear' ? 110 : 35;
-          for (let i = 0; i < starCount; i++) {
+          const count = activeWeatherType === 'clear' ? 120 : 40;
+          for (let i = 0; i < count; i++) {
             stars.push({
-              x: Math.random() * w,
-              y: Math.random() * (h * 0.72),
+              x: Math.random() * sceneW,
+              y: Math.random() * (sceneH * 0.72),
               r: Math.random() * 1.6 + 0.4,
               a: Math.random() * 0.7 + 0.25,
-              speed: Math.random() * 0.015 + 0.004
+              speed: Math.random() * 0.015 + 0.005
             });
           }
         }
 
+        // 2. Particules de lumière flottantes (Jour clair)
+        if (!isDark && activeWeatherType === 'clear') {
+          for (let i = 0; i < 32; i++) {
+            motes.push({
+              x: Math.random() * sceneW,
+              y: Math.random() * sceneH,
+              r: 1.5 + Math.random() * 2.5,
+              vy: -0.15 - Math.random() * 0.25,
+              vx: (Math.random() - 0.5) * 0.25,
+              a: 0.25 + Math.random() * 0.35
+            });
+          }
+        }
+
+        // 3. Nuages ou bandes de brouillard
         if (activeWeatherType === 'cloudy' || activeWeatherType === 'fog' || activeWeatherType === 'storm') {
-          const count = activeWeatherType === 'fog' ? 7 : 6;
+          const count = activeWeatherType === 'fog' ? 8 : 7;
           for (let i = 0; i < count; i++) {
             clouds.push({
-              x: Math.random() * w,
-              y: activeWeatherType === 'fog' ? (h * 0.25 + Math.random() * h * 0.65) : (40 + Math.random() * (h * 0.38)),
-              rx: activeWeatherType === 'fog' ? (240 + Math.random() * 220) : (120 + Math.random() * 130),
-              ry: activeWeatherType === 'fog' ? (55 + Math.random() * 45) : (38 + Math.random() * 30),
-              vx: (activeWeatherType === 'storm' ? 0.38 : 0.18) + Math.random() * 0.16,
-              alpha: activeWeatherType === 'fog' ? 0.22 : (isDark ? 0.24 : 0.34)
+              x: Math.random() * sceneW,
+              y: activeWeatherType === 'fog' ? (sceneH * 0.2 + Math.random() * sceneH * 0.7) : (45 + Math.random() * sceneH * 0.36),
+              rx: activeWeatherType === 'fog' ? (260 + Math.random() * 240) : (130 + Math.random() * 140),
+              ry: activeWeatherType === 'fog' ? (50 + Math.random() * 45) : (40 + Math.random() * 32),
+              vx: (activeWeatherType === 'storm' ? 0.42 : 0.20) + Math.random() * 0.16,
+              alpha: activeWeatherType === 'fog' ? (isDark ? 0.26 : 0.42) : (isDark ? 0.26 : 0.44)
             });
           }
         }
 
+        // 4. Pluie / Orage
         if (activeWeatherType === 'rain' || activeWeatherType === 'storm') {
-          const drops = activeWeatherType === 'storm' ? 120 : 85;
+          const drops = activeWeatherType === 'storm' ? 140 : 95;
           for (let i = 0; i < drops; i++) {
             particles.push({
-              x: Math.random() * w,
-              y: Math.random() * h,
-              len: 12 + Math.random() * 16,
-              vx: activeWeatherType === 'storm' ? -2.2 : -1.2,
-              vy: 8 + Math.random() * 6,
-              alpha: 0.22 + Math.random() * 0.35
+              x: Math.random() * sceneW,
+              y: Math.random() * sceneH,
+              len: 14 + Math.random() * 16,
+              vx: activeWeatherType === 'storm' ? -2.6 : -1.4,
+              vy: 9 + Math.random() * 6,
+              alpha: 0.28 + Math.random() * 0.35
             });
           }
-        } else if (activeWeatherType === 'snow') {
-          for (let i = 0; i < 80; i++) {
+        }
+
+        // 5. Neige
+        if (activeWeatherType === 'snow') {
+          for (let i = 0; i < 90; i++) {
             particles.push({
-              x: Math.random() * w,
-              y: Math.random() * h,
-              r: 1.5 + Math.random() * 3,
-              vy: 0.6 + Math.random() * 1.1,
+              x: Math.random() * sceneW,
+              y: Math.random() * sceneH,
+              r: 1.4 + Math.random() * 3.2,
+              vy: 0.65 + Math.random() * 1.2,
               drift: Math.random() * Math.PI * 2,
-              alpha: 0.45 + Math.random() * 0.45
+              alpha: 0.50 + Math.random() * 0.45
             });
           }
         }
@@ -3241,42 +2901,78 @@
       }
 
       function drawWeatherFrame(isStatic) {
-        if (!wCtx || !weatherCanvas) return;
-        const w = weatherCanvas.width;
-        const h = weatherCanvas.height;
+        if (!wCtx) return;
         const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+        wCtx.clearRect(0, 0, sceneW, sceneH);
 
-        wCtx.clearRect(0, 0, w, h);
-
-        // Soleil (Jour clair) ou Lune (Nuit claire / nuageuse)
+        // Soleil + rayons rotatifs (Jour clair)
         if (!isDark && activeWeatherType === 'clear') {
-          const sx = w * 0.86, sy = 105;
-          const sunGrad = wCtx.createRadialGradient(sx, sy, 12, sx, sy, 170);
-          sunGrad.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
-          sunGrad.addColorStop(0.28, 'rgba(253, 224, 71, 0.38)');
+          const sx = sceneW * 0.86, sy = 108;
+          if (!isStatic) sunRayAngle += 0.0025;
+
+          wCtx.save();
+          wCtx.translate(sx, sy);
+          wCtx.rotate(sunRayAngle);
+          for (let i = 0; i < 12; i++) {
+            wCtx.rotate(Math.PI / 6);
+            wCtx.fillStyle = 'rgba(254, 240, 138, 0.14)';
+            wCtx.beginPath();
+            wCtx.moveTo(-6, 0);
+            wCtx.lineTo(6, 0);
+            wCtx.lineTo(18, 175);
+            wCtx.lineTo(-18, 175);
+            wCtx.closePath();
+            wCtx.fill();
+          }
+          wCtx.restore();
+
+          const sunGrad = wCtx.createRadialGradient(sx, sy, 14, sx, sy, 150);
+          sunGrad.addColorStop(0, 'rgba(254, 249, 195, 0.96)');
+          sunGrad.addColorStop(0.28, 'rgba(253, 224, 71, 0.45)');
           sunGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
           wCtx.fillStyle = sunGrad;
           wCtx.beginPath();
-          wCtx.arc(sx, sy, 170, 0, Math.PI * 2);
-          wCtx.fill();
-        } else if (isDark && (activeWeatherType === 'clear' || activeWeatherType === 'cloudy')) {
-          const mx = w * 0.85, my = 105;
-          const moonHalo = wCtx.createRadialGradient(mx, my, 10, mx, my, 110);
-          moonHalo.addColorStop(0, 'rgba(226, 232, 240, 0.55)');
-          moonHalo.addColorStop(0.35, 'rgba(56, 189, 248, 0.14)');
-          moonHalo.addColorStop(1, 'rgba(56, 189, 248, 0)');
-          wCtx.fillStyle = moonHalo;
-          wCtx.beginPath();
-          wCtx.arc(mx, my, 110, 0, Math.PI * 2);
+          wCtx.arc(sx, sy, 150, 0, Math.PI * 2);
           wCtx.fill();
 
-          wCtx.fillStyle = 'rgba(241, 245, 249, 0.9)';
+          motes.forEach(m => {
+            if (!isStatic) {
+              m.y += m.vy;
+              m.x += m.vx;
+              if (m.y < -10) { m.y = sceneH + 10; m.x = Math.random() * sceneW; }
+            }
+            wCtx.fillStyle = 'rgba(255, 255, 255, ' + m.a + ')';
+            wCtx.beginPath();
+            wCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            wCtx.fill();
+          });
+        }
+
+        // Croissant de lune (Nuit claire / nuageuse)
+        if (isDark && (activeWeatherType === 'clear' || activeWeatherType === 'cloudy')) {
+          const mx = sceneW * 0.85, my = 104;
+          const halo = wCtx.createRadialGradient(mx, my, 10, mx, my, 115);
+          halo.addColorStop(0, 'rgba(226, 232, 240, 0.48)');
+          halo.addColorStop(0.35, 'rgba(56, 189, 248, 0.16)');
+          halo.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          wCtx.fillStyle = halo;
+          wCtx.beginPath();
+          wCtx.arc(mx, my, 115, 0, Math.PI * 2);
+          wCtx.fill();
+
+          wCtx.fillStyle = 'rgba(248, 250, 252, 0.92)';
           wCtx.beginPath();
           wCtx.arc(mx, my, 22, 0, Math.PI * 2);
           wCtx.fill();
+
+          // Masque croissant
+          wCtx.fillStyle = activeWeatherType === 'clear' ? '#08122d' : '#0f1b33';
+          wCtx.beginPath();
+          wCtx.arc(mx + 8, my - 5, 19, 0, Math.PI * 2);
+          wCtx.fill();
         }
 
-        // Étoiles scintillantes (Nuit)
+        // Étoiles + étoile filante (Nuit)
         if (stars.length) {
           stars.forEach(s => {
             if (!isStatic) {
@@ -3289,9 +2985,8 @@
             wCtx.fill();
           });
 
-          // Rare étoile filante en nuit claire
-          if (!isStatic && activeWeatherType === 'clear' && !shootingStar && Math.random() < 0.003) {
-            shootingStar = { x: Math.random() * w * 0.7 + w * 0.15, y: Math.random() * h * 0.28, vx: -7, vy: 3.5, life: 1 };
+          if (!isStatic && activeWeatherType === 'clear' && !shootingStar && Math.random() < 0.0035) {
+            shootingStar = { x: Math.random() * sceneW * 0.7 + sceneW * 0.15, y: Math.random() * sceneH * 0.28, vx: -7.5, vy: 3.5, life: 1 };
           }
           if (shootingStar) {
             wCtx.strokeStyle = 'rgba(186, 230, 253, ' + shootingStar.life.toFixed(2) + ')';
@@ -3302,7 +2997,7 @@
             wCtx.stroke();
             shootingStar.x += shootingStar.vx;
             shootingStar.y += shootingStar.vy;
-            shootingStar.life -= 0.03;
+            shootingStar.life -= 0.028;
             if (shootingStar.life <= 0) shootingStar = null;
           }
         }
@@ -3312,12 +3007,10 @@
           clouds.forEach(c => {
             if (!isStatic) {
               c.x += c.vx;
-              if (c.x - c.rx > w) c.x = -c.rx;
+              if (c.x - c.rx > sceneW) c.x = -c.rx;
             }
-            const grad = wCtx.createRadialGradient(c.x, c.y, 10, c.x, c.y, c.rx);
-            const col = isDark
-              ? (activeWeatherType === 'fog' ? '148, 163, 184' : '30, 41, 59')
-              : '255, 255, 255';
+            const grad = wCtx.createRadialGradient(c.x, c.y, 12, c.x, c.y, c.rx);
+            const col = isDark ? (activeWeatherType === 'fog' ? '148, 163, 184' : '51, 65, 85') : '255, 255, 255';
             grad.addColorStop(0, 'rgba(' + col + ', ' + c.alpha + ')');
             grad.addColorStop(1, 'rgba(' + col + ', 0)');
             wCtx.fillStyle = grad;
@@ -3327,32 +3020,48 @@
           });
         }
 
-        // Pluie / Orage
+        // Pluie + éclaboussures / Orage + éclairs
         if (activeWeatherType === 'rain' || activeWeatherType === 'storm') {
-          wCtx.lineWidth = 1.2;
+          wCtx.lineWidth = 1.25;
           particles.forEach(p => {
             if (!isStatic) {
               p.x += p.vx;
               p.y += p.vy;
-              if (p.y > h) { p.y = -20; p.x = Math.random() * (w + 80); }
-              if (p.x < -20) p.x = w + 20;
+              if (p.y > sceneH) {
+                if (splashes.length < 18 && Math.random() < 0.25) {
+                  splashes.push({ x: p.x, y: sceneH - 4, r: 2, a: 0.45 });
+                }
+                p.y = -20;
+                p.x = Math.random() * (sceneW + 80);
+              }
+              if (p.x < -20) p.x = sceneW + 20;
             }
             wCtx.strokeStyle = isDark
               ? 'rgba(125, 211, 252, ' + p.alpha + ')'
-              : 'rgba(226, 232, 240, ' + (p.alpha + 0.15) + ')';
+              : 'rgba(241, 245, 249, ' + (p.alpha + 0.15) + ')';
             wCtx.beginPath();
             wCtx.moveTo(p.x, p.y);
             wCtx.lineTo(p.x + p.vx * 1.4, p.y + p.len);
             wCtx.stroke();
           });
 
-          // Éclairs lointains subtils en cas d'orage
+          for (let i = splashes.length - 1; i >= 0; i--) {
+            const sp = splashes[i];
+            wCtx.strokeStyle = 'rgba(186, 230, 253, ' + sp.a.toFixed(2) + ')';
+            wCtx.beginPath();
+            wCtx.ellipse(sp.x, sp.y, sp.r * 2.2, sp.r * 0.7, 0, 0, Math.PI * 2);
+            wCtx.stroke();
+            sp.r += 0.6;
+            sp.a -= 0.04;
+            if (sp.a <= 0) splashes.splice(i, 1);
+          }
+
           if (!isStatic && activeWeatherType === 'storm') {
-            if (lightningAlpha <= 0 && Math.random() < 0.004) lightningAlpha = 0.22;
+            if (lightningAlpha <= 0 && Math.random() < 0.0045) lightningAlpha = 0.28;
             if (lightningAlpha > 0) {
               wCtx.fillStyle = 'rgba(224, 242, 254, ' + lightningAlpha.toFixed(2) + ')';
-              wCtx.fillRect(0, 0, w, h);
-              lightningAlpha -= 0.015;
+              wCtx.fillRect(0, 0, sceneW, sceneH);
+              lightningAlpha -= 0.018;
             }
           }
         }
@@ -3361,12 +3070,14 @@
         if (activeWeatherType === 'snow') {
           particles.forEach(p => {
             if (!isStatic) {
-              p.drift += 0.015;
+              p.drift += 0.016;
               p.y += p.vy;
-              p.x += Math.sin(p.drift) * 0.55;
-              if (p.y > h) { p.y = -10; p.x = Math.random() * w; }
+              p.x += Math.sin(p.drift) * 0.65;
+              if (p.y > sceneH) { p.y = -10; p.x = Math.random() * sceneW; }
             }
-            wCtx.fillStyle = 'rgba(255, 255, 255, ' + p.alpha + ')';
+            wCtx.fillStyle = isDark
+              ? 'rgba(224, 242, 254, ' + p.alpha + ')'
+              : 'rgba(255, 255, 255, ' + p.alpha + ')';
             wCtx.beginPath();
             wCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             wCtx.fill();
@@ -3374,43 +3085,136 @@
         }
       }
 
-      function animateWeather() {
+      function animateWeatherLoop() {
         drawWeatherFrame(false);
-        rafId = requestAnimationFrame(animateWeather);
+        requestAnimationFrame(animateWeatherLoop);
       }
 
-      async function fetchToulouseWeather() {
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=43.6047&longitude=1.4442&current=temperature_2m,weather_code,is_day,cloud_cover,wind_speed_10m&timezone=Europe%2FParis';
+      // Fetch avec AbortController (timeout 7s, zéro en-tête CORS bloquant)
+      async function fetchJsonWithTimeout(url, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
-          const res = await fetch(url);
+          const res = await fetch(url, { signal: controller.signal });
           if (!res.ok) throw new Error('HTTP ' + res.status);
-          const data = await res.json();
-          if (data && data.current) {
-            const c = data.current;
+          return await res.json();
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function applyLiveWeatherResult(result) {
+        realWeather = result;
+        if (!isPreviewMode) activeWeatherType = realWeather.type;
+
+        let saved = null;
+        try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+        if (!saved || saved === 'auto') {
+          applyTheme(toulouseIsDay ? 'light' : 'dark', true);
+        } else {
+          rebuildWeatherScene();
+        }
+      }
+
+      // Cascade multi-API auto-réparatrice (4 niveaux)
+      async function fetchToulouseWeather(manualRetry) {
+        const errors = [];
+
+        // Provider 1 : Open-Meteo (Current API)
+        try {
+          const d1 = await fetchJsonWithTimeout(
+            'https://api.open-meteo.com/v1/forecast?latitude=43.6047&longitude=1.4442&current=temperature_2m,weather_code,is_day,cloud_cover,wind_speed_10m,precipitation&timezone=Europe%2FParis',
+            7000
+          );
+          if (d1 && d1.current) {
+            const c = d1.current;
             const mapped = mapWmoCode(c.weather_code);
-            toulouseIsDay = c.is_day === 1;
-            realWeatherState = {
+            toulouseIsDay = Number(c.is_day) === 1;
+            applyLiveWeatherResult({
               type: mapped.type,
               temp: c.temperature_2m,
               wind: c.wind_speed_10m,
               cloud: c.cloud_cover,
-              desc: mapped.desc
-            };
-            if (!isPreviewMode) activeWeatherType = realWeatherState.type;
-
-            let saved = null;
-            try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
-            if (!saved || saved === 'auto') {
-              applyTheme(toulouseIsDay ? 'light' : 'dark', true);
-            } else {
-              rebuildWeatherParticles();
-            }
+              desc: mapped.desc,
+              source: 'Open-Meteo · Direct',
+              sourceClass: '',
+              sourceTitle: 'Données temps réel Open-Meteo (Toulouse)'
+            });
+            if (manualRetry) showToast('Météo Toulouse actualisée (Open-Meteo).');
+            return;
           }
-        } catch (err) {
-          // Repli gracieux hors ligne
-          realWeatherState.desc = 'Ciel dégagé (mode hors ligne)';
-          rebuildWeatherParticles();
+        } catch (e1) {
+          errors.push('Open-Meteo v1: ' + e1.message);
         }
+
+        // Provider 2 : Open-Meteo Legacy (current_weather)
+        try {
+          const d2 = await fetchJsonWithTimeout(
+            'https://api.open-meteo.com/v1/forecast?latitude=43.6047&longitude=1.4442&current_weather=true&timezone=Europe%2FParis',
+            7000
+          );
+          if (d2 && d2.current_weather) {
+            const cw = d2.current_weather;
+            const mapped = mapWmoCode(cw.weathercode);
+            toulouseIsDay = Number(cw.is_day) === 1;
+            applyLiveWeatherResult({
+              type: mapped.type,
+              temp: cw.temperature,
+              wind: cw.windspeed,
+              cloud: mapped.type === 'clear' ? 15 : 65,
+              desc: mapped.desc,
+              source: 'Open-Meteo · Direct',
+              sourceClass: '',
+              sourceTitle: 'Données temps réel Open-Meteo Legacy (Toulouse)'
+            });
+            if (manualRetry) showToast('Météo Toulouse actualisée (Open-Meteo).');
+            return;
+          }
+        } catch (e2) {
+          errors.push('Open-Meteo legacy: ' + e2.message);
+        }
+
+        // Provider 3 : wttr.in JSON
+        try {
+          const d3 = await fetchJsonWithTimeout('https://wttr.in/Toulouse?format=j1', 7000);
+          if (d3 && d3.current_condition && d3.current_condition[0]) {
+            const cc = d3.current_condition[0];
+            const mapped = mapWwoCode(cc.weatherCode);
+            const h = getParisHour();
+            toulouseIsDay = (h >= 7 && h < 19);
+            applyLiveWeatherResult({
+              type: mapped.type,
+              temp: Number(cc.temp_C),
+              wind: Number(cc.windspeedKmph),
+              cloud: Number(cc.cloudcover),
+              desc: mapped.desc,
+              source: 'wttr.in · Direct',
+              sourceClass: '',
+              sourceTitle: 'Données temps réel wttr.in (Toulouse)'
+            });
+            if (manualRetry) showToast('Météo Toulouse actualisée (wttr.in).');
+            return;
+          }
+        } catch (e3) {
+          errors.push('wttr.in: ' + e3.message);
+        }
+
+        // Provider 4 : Secours local cohérent (Europe/Paris)
+        const hour = getParisHour();
+        const month = new Date().getMonth(); // 0-11
+        toulouseIsDay = (hour >= 7 && hour < 19);
+        const estTemp = (month >= 5 && month <= 8) ? (toulouseIsDay ? 24 : 17) : (month >= 11 || month <= 1 ? (toulouseIsDay ? 10 : 5) : (toulouseIsDay ? 16 : 10));
+        applyLiveWeatherResult({
+          type: 'clear',
+          temp: estTemp,
+          wind: 12,
+          cloud: 20,
+          desc: toulouseIsDay ? 'Ciel dégagé (estimé)' : 'Nuit claire (estimée)',
+          source: 'Secours local',
+          sourceClass: 'is-fallback',
+          sourceTitle: 'Mode secours local (réseau/sandbox restreint) : ' + errors.join(' | ')
+        });
+        if (manualRetry) showToast('APIs inaccessibles : mode secours local actif.');
       }
 
       previewPills.forEach(pill => {
@@ -3419,59 +3223,60 @@
           previewPills.forEach(p => p.classList.toggle('active', p === pill));
           if (mode === 'real') {
             isPreviewMode = false;
-            activeWeatherType = realWeatherState.type;
+            activeWeatherType = realWeather.type;
           } else {
             isPreviewMode = true;
             activeWeatherType = mode;
           }
-          rebuildWeatherParticles();
+          rebuildWeatherScene();
         });
       });
+
+      const refreshBtn = document.getElementById('weatherRefreshBtn');
+      if (refreshBtn) refreshBtn.addEventListener('click', () => fetchToulouseWeather(true));
 
       window.addEventListener('resize', resizeWeatherCanvas);
+      initTheme();
       resizeWeatherCanvas();
-      if (!reducedMotion) animateWeather();
-      fetchToulouseWeather();
+      if (!reducedMotion) animateWeatherLoop();
+      fetchToulouseWeather(false);
+      setInterval(() => fetchToulouseWeather(false), 900000); // Auto-refresh 15 min
 
-      /* 4. Compteurs KPI animés */
-      const counters = document.querySelectorAll('.counter');
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* ----------------------------------------------------------------------
+         5. COMPTEURS KPI ANIMÉS
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('.counter').forEach(el => {
+        const target = parseInt(el.getAttribute('data-target'), 10);
+        if (reducedMotion) { el.textContent = target; return; }
+        let cur = 0;
+        const step = Math.max(1, Math.ceil(target / 26));
+        const t = setInterval(() => {
+          cur += step;
+          if (cur >= target) { el.textContent = target; clearInterval(t); }
+          else { el.textContent = cur; }
+        }, 30);
+      });
 
-      function animateCounters() {
-        counters.forEach(el => {
-          const target = parseInt(el.getAttribute('data-target'), 10);
-          if (prefersReduced) { el.textContent = target; return; }
-          let current = 0;
-          const step = Math.max(1, Math.ceil(target / 28));
-          const timer = setInterval(() => {
-            current += step;
-            if (current >= target) {
-              el.textContent = target;
-              clearInterval(timer);
-            } else {
-              el.textContent = current;
-            }
-          }, 30);
-        });
-      }
-      animateCounters();
-
-      /* 5. Menu mobile & Scroll Spy */
+      /* ----------------------------------------------------------------------
+         6. MENU MOBILE & SCROLL SPY
+         ---------------------------------------------------------------------- */
       const mobileMenuBtn = document.getElementById('mobileMenuBtn');
       const mobileDrawer = document.getElementById('mobileDrawer');
-      mobileMenuBtn.addEventListener('click', () => {
-        const open = mobileDrawer.classList.toggle('open');
-        mobileMenuBtn.setAttribute('aria-expanded', String(open));
-      });
-      document.querySelectorAll('.mobile-link').forEach(a => {
-        a.addEventListener('click', () => {
-          mobileDrawer.classList.remove('open');
-          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const open = mobileDrawer.classList.toggle('open');
+          mobileMenuBtn.setAttribute('aria-expanded', String(open));
         });
-      });
+        document.querySelectorAll('.mobile-link').forEach(a => {
+          a.addEventListener('click', () => {
+            mobileDrawer.classList.remove('open');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
 
       const navTabs = document.querySelectorAll('.nav-tab');
-      const sections = ['accueil', 'apropos', 'experiences', 'certifications', 'competences', 'croissance']
+      const spySections = ['profil', 'experiences', 'competences', 'certifications']
         .map(id => document.getElementById(id)).filter(Boolean);
 
       if ('IntersectionObserver' in window) {
@@ -3482,10 +3287,12 @@
             }
           });
         }, { rootMargin: '-25% 0px -60% 0px' });
-        sections.forEach(s => spy.observe(s));
+        spySections.forEach(s => spy.observe(s));
       }
 
-      /* 6. Recherche temps réel, filtres & badges compétences */
+      /* ----------------------------------------------------------------------
+         7. RECHERCHE TEMPS RÉEL, FILTRES & BADGES COMPÉTENCES
+         ---------------------------------------------------------------------- */
       const searchInput = document.getElementById('globalSearch');
       const clearSearchBtn = document.getElementById('clearSearchBtn');
       const statusBar = document.getElementById('searchStatusBar');
@@ -3520,7 +3327,7 @@
           group.style.display = visibleGroup ? '' : 'none';
         });
 
-        expEmpty.classList.toggle('visible', expCount === 0);
+        if (expEmpty) expEmpty.classList.toggle('visible', expCount === 0);
 
         certCards.forEach(c => {
           const ok = !q || norm((c.getAttribute('data-search') || '') + ' ' + c.textContent).includes(q);
@@ -3536,18 +3343,20 @@
           if (ok) skillCount++;
         });
 
-        clearSearchBtn.classList.toggle('visible', q.length > 0);
-        if (q.length > 0) {
-          statusBar.classList.add('visible');
-          statusText.textContent = (expCount + certCount + skillCount) + ' résultat(s) pour « ' + query.trim() + ' » (' + expCount + ' exp., ' + certCount + ' certif., ' + skillCount + ' comp.)';
-        } else {
-          statusBar.classList.remove('visible');
+        if (clearSearchBtn) clearSearchBtn.classList.toggle('visible', q.length > 0);
+        if (statusBar && statusText) {
+          if (q.length > 0) {
+            statusBar.classList.add('visible');
+            statusText.textContent = (expCount + certCount + skillCount) + ' résultat(s) pour « ' + query.trim() + ' » (' + expCount + ' exp., ' + skillCount + ' comp., ' + certCount + ' certif.)';
+          } else {
+            statusBar.classList.remove('visible');
+          }
         }
       }
 
       function resetAll() {
         activeCat = 'all'; query = ''; activeSkill = '';
-        searchInput.value = '';
+        if (searchInput) searchInput.value = '';
         filterChips.forEach(c => c.classList.toggle('active', c.getAttribute('data-filter') === 'all'));
         runFilters();
       }
@@ -3560,8 +3369,8 @@
         });
       });
 
-      searchInput.addEventListener('input', () => { query = searchInput.value; activeSkill = ''; runFilters(); });
-      clearSearchBtn.addEventListener('click', () => { query = ''; activeSkill = ''; searchInput.value = ''; runFilters(); });
+      if (searchInput) searchInput.addEventListener('input', () => { query = searchInput.value; activeSkill = ''; runFilters(); });
+      if (clearSearchBtn) clearSearchBtn.addEventListener('click', () => { query = ''; activeSkill = ''; searchInput.value = ''; runFilters(); });
       document.getElementById('resetAllBtn').addEventListener('click', resetAll);
       document.getElementById('expResetBtn').addEventListener('click', resetAll);
 
@@ -3572,14 +3381,16 @@
           activeSkill = sk;
           query = sk;
           activeCat = 'all';
-          searchInput.value = btn.textContent.trim();
+          if (searchInput) searchInput.value = btn.textContent.trim();
           filterChips.forEach(c => c.classList.toggle('active', c.getAttribute('data-filter') === 'all'));
           runFilters();
           document.getElementById('experiences').scrollIntoView({ behavior: 'smooth' });
         });
       });
 
-      /* 7. Modale Coordonnées */
+      /* ----------------------------------------------------------------------
+         8. MODALE COORDONNÉES ACCESSIBLE
+         ---------------------------------------------------------------------- */
       const modal = document.getElementById('coordsModal');
       const closeModalBtn = document.getElementById('closeModalBtn');
 
@@ -3587,7 +3398,7 @@
         if (e) e.preventDefault();
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
-        closeModalBtn.focus();
+        if (closeModalBtn) closeModalBtn.focus();
       }
       function closeModal() {
         modal.classList.remove('open');
@@ -3595,7 +3406,7 @@
       }
 
       document.querySelectorAll('.open-modal-trigger').forEach(el => el.addEventListener('click', openModal));
-      closeModalBtn.addEventListener('click', closeModal);
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
       modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
 
@@ -3612,7 +3423,7 @@
         e.preventDefault();
         const p = getEmailPayload();
         window.location.href = 'mailto:setiao@ik.me?subject=' + encodeURIComponent(p.subject) + '&body=' + encodeURIComponent(p.body);
-        showToast('Message structuré prêt dans votre messagerie.');
+        showToast('Message prêt dans votre messagerie.');
       });
 
       document.getElementById('copyFormattedBtn').addEventListener('click', () => {
@@ -3620,7 +3431,9 @@
         copyText('À : setiao@ik.me\nObjet : ' + p.subject + '\n\n' + p.body, 'Message structuré');
       });
 
-      /* 8. Arbre architectural animé au scroll */
+      /* ----------------------------------------------------------------------
+         9. ARBRE ARCHITECTURAL ANIMÉ AU SCROLL
+         ---------------------------------------------------------------------- */
       const treeCanvas = document.getElementById('treeCanvas');
       const growthSection = document.getElementById('croissance');
 
@@ -3630,14 +3443,14 @@
         setTimeout(() => treeCanvas.classList.add('grown'), 60);
       });
 
-      if ('IntersectionObserver' in window) {
+      if ('IntersectionObserver' in window && growthSection) {
         const treeObs = new IntersectionObserver(entries => {
           entries.forEach(entry => {
             if (entry.isIntersecting) treeCanvas.classList.add('grown');
           });
-        }, { threshold: 0.25 });
+        }, { threshold: 0.2 });
         treeObs.observe(growthSection);
-      } else {
+      } else if (treeCanvas) {
         treeCanvas.classList.add('grown');
       }
     })();
