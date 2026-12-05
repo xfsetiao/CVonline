@@ -8,7 +8,8 @@
   <meta property="og:title" content="Xavier-Frédéric SE TIAO | Scrum Master · Change Manager">
   <meta property="og:description" content="Servant Leader | Scrum Master | Explorateur GenAI — ATR, Liebherr Aerospace, Scalian, CNES, TotalEnergies, Sopra Steria, SPIE ICS.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.linkedin.com/in/x-f-sto/">
+  <meta property="og:url" content="https://xfsetiao.github.io/CVonline/">
+  <link rel="canonical" href="https://xfsetiao.github.io/CVonline/">
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS — CHARTE LINKEDIN MODERNE + NUANCES CONFIANCE & ARCHITECTURALES
@@ -1931,9 +1932,24 @@
     /* ==========================================================================
        15. EXPORT PDF / IMPRESSION PROPRE (1 À 2 PAGES)
        ========================================================================== */
+    .print-url-header {
+      display: none;
+    }
+
     @media print {
       @page {
         margin: 10mm;
+      }
+
+      .print-url-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 8.5pt;
+        color: #475569;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
       }
 
       body {
@@ -2029,6 +2045,12 @@
 </head>
 <body>
   <a href="#contenu-principal" class="skip-link">Aller au contenu principal</a>
+
+  <!-- En-tête visible uniquement à l'impression PDF -->
+  <div class="print-url-header">
+    <span><strong>Xavier-Frédéric SE TIAO</strong> — Scrum Master · Change Manager · Servant Leader</span>
+    <span>CV en ligne : https://xfsetiao.github.io/CVonline/</span>
+  </div>
 
   <!-- ========================================================================
        BARRE DE NAVIGATION FIXE (STYLE LINKEDIN)
@@ -2382,8 +2404,21 @@
                 <rect x="4" y="9" width="16" height="8" rx="2"></rect>
                 <path d="M6 15h12v6H6z"></path>
               </svg>
-              <span>Exporter PDF</span>
+              <span>Imprimer / PDF</span>
             </button>
+
+            <a
+              href="https://xfsetiao.github.io/CVonline/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-pill btn-outline-neutral"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+              </svg>
+              <span>Site CV</span>
+            </a>
           </div>
 
           <!-- Encadré discret "Ouvert aux échanges" -->
@@ -2477,9 +2512,10 @@
 
             <div class="filter-bar" role="group" aria-label="Filtrer les expériences par domaine">
               <button type="button" class="filter-chip active" data-filter="all">Toutes (7)</button>
-              <button type="button" class="filter-chip" data-filter="aero-spatial">Aéronautique &amp; Spatial</button>
-              <button type="button" class="filter-chip" data-filter="agile-change">Agile &amp; Change</button>
-              <button type="button" class="filter-chip" data-filter="cyber-services">Cyber &amp; Services</button>
+              <button type="button" class="filter-chip" data-filter="agile-scrum">Agilité &amp; Scrum</button>
+              <button type="button" class="filter-chip" data-filter="change">Change Management</button>
+              <button type="button" class="filter-chip" data-filter="cyber-ops">Cyber &amp; Ops</button>
+              <button type="button" class="filter-chip" data-filter="aero-spatial">Aéro &amp; Spatial</button>
             </div>
           </div>
 
@@ -2490,7 +2526,7 @@
                 <div class="company-badge org-scalian" aria-hidden="true">SC</div>
                 <div class="company-info">
                   <h3 class="company-title">Scalian</h3>
-                  <p class="company-meta">CDI · Toulouse, Occitanie, France · Sur site</p>
+                  <p class="company-meta">CDI · Toulouse, France · Sur site</p>
                 </div>
               </div>
 
@@ -2499,9 +2535,54 @@
                 <div
                   id="exp-atr"
                   class="subrole-item is-current exp-entry"
-                  data-categories="aero-spatial agile-change"
-                  data-search="scalian atr change manager gouvernance aeronautique transformation processus metiers interfaces equipes adoption terrain change management servant leadership genai jira"
+                  data-categories="aero-spatial change"
+                  data-search="scalian atr programme css change manager gouvernance navigabilite aeronautique transformation processus parties prenantes adoption change management servant leadership genai jira"
                 >
+                  <h4 class="role-title">
+                    Change Manager — Programme CSS | Client : ATR
+                    <span class="badge-now">En cours</span>
+                  </h4>
+                  <p class="role-date">Oct. 2026 – Aujourd'hui · Toulouse</p>
+                  <p class="role-desc">
+                    Accompagnement de la transformation et formalisation des processus de gouvernance navigabilité. Alignement des parties prenantes et pilotage de l'adoption opérationnelle.
+                  </p>
+                  <div class="tag-row">
+                    <span class="exp-tag">Change Management</span>
+                    <span class="exp-tag">Gouvernance</span>
+                    <span class="exp-tag">Aéronautique</span>
+                    <span class="exp-tag">Adoption</span>
+                  </div>
+                </div>
+
+                <!-- Poste 2 : Liebherr Aerospace Toulouse -->
+                <div
+                  class="subrole-item exp-entry"
+                  data-categories="aero-spatial agile-scrum"
+                  data-search="scalian liebherr aerospace toulouse coach agile scrum master mes 9 experts techniques scale 4 equipes transverses industrie aeronautique rituels kanban flux livraison gouvernance blocages servant leadership jira facilitation"
+                >
+                  <h4 class="role-title">Coach Agile | Scrum Master | Client : Liebherr Aerospace Toulouse</h4>
+                  <p class="role-date">Mai 2026 – Oct. 2026 · 6 mois · Sur site</p>
+                  <p class="role-desc">
+                    Déploiement et montée en maturité agile sur les projets industriels critiques <strong>MES (équipe de 9 experts techniques)</strong> et <strong>SCALE (coordination de 4 équipes transverses)</strong>. Facilitation Scrum/Kanban, optimisation des flux de livraison, alignement métier/technique/gouvernance et levée active des blocages.
+                  </p>
+                  <div class="tag-row">
+                    <span class="exp-tag">Scrum</span>
+                    <span class="exp-tag">Kanban</span>
+                    <span class="exp-tag">Projet MES</span>
+                    <span class="exp-tag">Projet SCALE</span>
+                    <span class="exp-tag">Aéronautique</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- OPEN -->
+            <article class="exp-group">
+              <div
+                class="exp-head exp-entry"
+                data-categories="agile-scrum change"
+                data-search="open consultant agile rgaa conformite accessibilite transfert savoirs maturite scrum amelioration continue coaching agile servant leadership genai facilitation"
+              >
                   <h4 class="role-title">
                     Change Manager — Mission ATR
                     <span class="badge-now">En cours</span>
@@ -2578,7 +2659,7 @@
                 <!-- Poste 4 : CNES -->
                 <div
                   class="subrole-item exp-entry"
-                  data-categories="aero-spatial agile-change cyber-services"
+                  data-categories="aero-spatial agile-scrum change"
                   data-search="amoddex cnes chef de projet product owner transformation digitale migration microsoft 365 m365 azure ppst roadmap produit 3 squads spatial change management gouvernance"
                 >
                   <h4 class="role-title">Chef de Projet / Product Owner — Client : CNES</h4>
@@ -2597,7 +2678,7 @@
                 <!-- Poste 5 : TotalEnergies -->
                 <div
                   class="subrole-item exp-entry"
-                  data-categories="agile-change cyber-services"
+                  data-categories="agile-scrum cyber-ops"
                   data-search="amoddex totalenergies scrum master print cyber-resilience cyber resilience facilitation 2 equipes velocite +10% mttr -10% jira servicenow servant leadership"
                 >
                   <h4 class="role-title">Scrum Master — Client : TotalEnergies</h4>
@@ -2618,7 +2699,7 @@
             <article class="exp-group">
               <div
                 class="exp-head exp-entry"
-                data-categories="cyber-services"
+                data-categories="cyber-ops"
                 data-search="sopra steria sgp chef de projet cyber securisation operations critiques 3 squads prevent protect mdr kanban bastion bcp drp cybersecurite cyber-resilience sentinelone azure"
               >
                 <div class="company-badge org-sopra" aria-hidden="true">SS</div>
@@ -2643,7 +2724,7 @@
             <article class="exp-group">
               <div
                 class="exp-head exp-entry"
-                data-categories="cyber-services agile-change"
+                data-categories="cyber-ops change"
                 data-search="spie ics service manager conseil regional occitanie modernisation it management agile 16 collaborateurs sla 98% mttr -40% audit cyber itil servicenow gouvernance cyber-resilience servant leadership"
               >
                 <div class="company-badge org-spie" aria-hidden="true">SP</div>
@@ -2750,6 +2831,19 @@
                 <p class="cert-org">Microsoft / LinkedIn</p>
               </div>
             </article>
+
+            <article class="cert-item" data-search="jury bts sio engagement academique mentoring evaluation">
+              <div class="cert-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M22 10l-10-5-10 5 10 5 10-5z"></path>
+                  <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="cert-name">Engagement académique : Jury BTS SIO</h3>
+                <p class="cert-org">Mentoring &amp; Évaluation</p>
+              </div>
+            </article>
           </div>
 
           <div id="certEmptyBox" class="empty-box">
@@ -2794,27 +2888,34 @@
 
     <!-- ==================== COLONNE LATÉRALE DROITE (~32%) ==================== -->
     <aside class="sidebar-column" aria-label="Informations complémentaires">
-      <!-- 1. Profil public & Contact direct -->
+      <!-- 1. Profil public & CV en ligne -->
       <section class="card sidebar-body" aria-labelledby="side-contact-title">
-        <h2 id="side-contact-title" class="sidebar-title">Profil public &amp; Contact</h2>
+        <h2 id="side-contact-title" class="sidebar-title">Profil public &amp; CV en ligne</h2>
         <div class="contact-mini-list">
           <div class="contact-mini-row">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17.34V10.17H6V17.34H8.34M7.17 9.2A1.36 1.36 0 1 0 7.17 6.48A1.36 1.36 0 0 0 7.17 9.2M18 17.34V13.4C18 11.29 16.87 10.02 15.08 10.02C13.86 10.02 13.15 10.69 12.83 11.2V10.17H10.5V17.34H12.83V13.34C12.83 12.6 13.35 11.89 14.15 11.89C15.02 11.89 15.67 12.55 15.67 13.52V17.34H18Z"></path>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
             </svg>
-            <div>
-              <span class="contact-mini-label">LinkedIn</span>
-              <a href="https://www.linkedin.com/in/x-f-sto/" target="_blank" rel="noopener noreferrer" class="contact-mini-val">linkedin.com/in/x-f-sto</a>
+            <div style="flex: 1; min-width: 0;">
+              <span class="contact-mini-label">CV en ligne</span>
+              <div class="copy-inline-row">
+                <a href="https://xfsetiao.github.io/CVonline/" target="_blank" rel="noopener noreferrer" class="contact-mini-val">xfsetiao.github.io/CVonline/</a>
+                <button type="button" class="mini-copy-btn copy-url-btn" data-copy="https://xfsetiao.github.io/CVonline/" data-label="URL du CV en ligne">Copier</button>
+              </div>
             </div>
           </div>
 
           <div class="contact-mini-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M9 19c-4.5 1.4-4.5-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17.34V10.17H6V17.34H8.34M7.17 9.2A1.36 1.36 0 1 0 7.17 6.48A1.36 1.36 0 0 0 7.17 9.2M18 17.34V13.4C18 11.29 16.87 10.02 15.08 10.02C13.86 10.02 13.15 10.69 12.83 11.2V10.17H10.5V17.34H12.83V13.34C12.83 12.6 13.35 11.89 14.15 11.89C15.02 11.89 15.67 12.55 15.67 13.52V17.34H18Z"></path>
             </svg>
-            <div>
-              <span class="contact-mini-label">GitHub</span>
-              <a href="https://github.com/xfsetiao/CVonline" target="_blank" rel="noopener noreferrer" class="contact-mini-val">github.com/xfsetiao/CVonline</a>
+            <div style="flex: 1; min-width: 0;">
+              <span class="contact-mini-label">LinkedIn</span>
+              <div class="copy-inline-row">
+                <a href="https://www.linkedin.com/in/x-f-sto/" target="_blank" rel="noopener noreferrer" class="contact-mini-val">linkedin.com/in/x-f-sto</a>
+                <button type="button" class="mini-copy-btn copy-url-btn" data-copy="https://www.linkedin.com/in/x-f-sto/" data-label="Lien LinkedIn">Copier</button>
+              </div>
             </div>
           </div>
 
@@ -2977,6 +3078,7 @@
       <a href="#experiences">Expériences</a>
       <a href="#certifications">Certifications</a>
       <a href="#competences">Compétences</a>
+      <a href="https://xfsetiao.github.io/CVonline/" target="_blank" rel="noopener noreferrer">CV en ligne</a>
       <a href="https://www.linkedin.com/in/x-f-sto/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </nav>
     <div>
@@ -3010,8 +3112,11 @@
           </div>
 
           <div class="coord-card">
-            <strong>Dépôt GitHub CVonline</strong>
-            <a href="https://github.com/xfsetiao/CVonline" target="_blank" rel="noopener noreferrer">github.com/xfsetiao/CVonline</a>
+            <strong>CV en ligne</strong>
+            <div class="copy-inline-row" style="margin-top: 0;">
+              <a href="https://xfsetiao.github.io/CVonline/" target="_blank" rel="noopener noreferrer">xfsetiao.github.io/CVonline/</a>
+              <button type="button" class="mini-copy-btn copy-url-btn" data-copy="https://xfsetiao.github.io/CVonline/" data-label="URL du CV en ligne">Copier</button>
+            </div>
           </div>
 
           <div class="coord-card">
@@ -3101,6 +3206,16 @@
       document.querySelectorAll('.copy-email-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           copyText('setiao@ik.me', 'Email setiao@ik.me copié dans le presse-papiers.');
+        });
+      });
+
+      document.querySelectorAll('.copy-url-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const url = btn.getAttribute('data-copy');
+          const label = btn.getAttribute('data-label') || 'Lien';
+          if (url) {
+            copyText(url, label + ' copié dans le presse-papiers.');
+          }
         });
       });
 
