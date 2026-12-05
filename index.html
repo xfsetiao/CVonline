@@ -16,9 +16,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Three.js r128 (avec repli Canvas 2D stylisé 3D intégré si hors ligne) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS — GLASSMORPHISM SOMBRE (NUIT) & CLAIR ARCHITECTURAL (JOUR)
@@ -570,6 +567,7 @@
     .profile-body { padding: 0 24px 24px; position: relative; }
     .avatar-row { display: flex; align-items: flex-end; justify-content: space-between; margin-top: -90px; margin-bottom: 14px; position: relative; z-index: 4; }
     .avatar-frame {
+      position: relative;
       width: 148px;
       height: 148px;
       border-radius: 50%;
@@ -578,6 +576,17 @@
       box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42), 0 0 0 2px rgba(56, 189, 248, 0.38);
       overflow: hidden;
       flex-shrink: 0;
+    }
+    [data-theme="light"] .avatar-frame { border-color: #ffffff; }
+    .avatar-fallback-svg { width: 100%; height: 100%; display: block; }
+    .avatar-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
     [data-theme="light"] .avatar-frame { border-color: #ffffff; }
     .avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1041,7 +1050,7 @@
     .quote-box cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
 
     /* ==========================================================================
-       11. SCÈNE 3D INTERACTIVE EN BAS DE PAGE + FOOTER (z-index: 2)
+       11. SCÈNE 3D PIXAR EN BAS DE PAGE + FOOTER (z-index: 2)
        ========================================================================== */
     .bottom-wrap {
       position: relative;
@@ -1054,11 +1063,11 @@
       gap: 14px;
     }
 
-    #scene-3d-section {
-      padding: 20px 24px 22px;
+    #pixar-footer-scene {
+      padding: 22px 24px 24px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
     .scene-3d-header {
@@ -1083,49 +1092,46 @@
     [data-theme="light"] .scene-eyebrow { color: #047857; }
 
     .scene-title { font-size: 19px; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
-    .scene-desc { font-size: 13.5px; color: var(--text-secondary); margin-top: 4px; max-width: 560px; }
+    .scene-desc { font-size: 13.5px; color: var(--text-secondary); margin-top: 4px; max-width: 580px; }
 
     .scene-controls {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
 
-    #replayGrowthBtn.is-growing {
+    #replayTreeBtn.is-growing {
       border-color: var(--emerald);
-      background: var(--emerald-soft);
-      color: var(--emerald);
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #ffffff;
     }
-    [data-theme="light"] #replayGrowthBtn.is-growing { color: #047857; }
 
-    .scene-3d-viewport {
+    .pixar-stage {
       position: relative;
       width: 100%;
-      height: 480px;
-      border-radius: 12px;
+      border-radius: 14px;
       border: 1px solid var(--glass-divider);
       overflow: hidden;
-      background: radial-gradient(ellipse at 50% 60%, rgba(14, 165, 233, 0.14) 0%, rgba(15, 23, 42, 0.45) 75%);
-      cursor: grab;
-      touch-action: pan-y;
+      background: radial-gradient(ellipse at 35% 30%, rgba(56, 189, 248, 0.22) 0%, rgba(15, 37, 71, 0.72) 55%, rgba(8, 15, 32, 0.92) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
-    .scene-3d-viewport:active { cursor: grabbing; }
-    [data-theme="light"] .scene-3d-viewport {
-      background: radial-gradient(ellipse at 50% 60%, rgba(56, 189, 248, 0.22) 0%, rgba(224, 242, 254, 0.65) 75%);
+    [data-theme="light"] .pixar-stage {
+      background: radial-gradient(ellipse at 35% 22%, rgba(254, 249, 195, 0.72) 0%, rgba(186, 230, 253, 0.78) 48%, rgba(224, 242, 254, 0.92) 100%);
     }
 
-    #scene-3d-canvas {
+    .pixar-svg {
       width: 100%;
-      height: 100%;
+      height: auto;
+      min-height: 320px;
       display: block;
     }
 
     .scene-hud-top {
       position: absolute;
       top: 12px;
-      left: 12px;
-      right: 12px;
+      left: 14px;
+      right: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1138,26 +1144,26 @@
     .hud-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       padding: 6px 12px;
       border-radius: var(--radius-pill);
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.74);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #f8fafc;
       font-size: 12px;
       font-weight: 600;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
     }
     [data-theme="light"] .hud-pill {
-      background: rgba(255, 255, 255, 0.82);
-      border-color: rgba(15, 37, 71, 0.15);
+      background: rgba(255, 255, 255, 0.86);
+      border-color: rgba(15, 37, 71, 0.14);
       color: #0f172a;
     }
 
     .growth-bar-track {
-      width: 68px;
+      width: 76px;
       height: 6px;
       border-radius: 99px;
       background: rgba(148, 163, 184, 0.35);
@@ -1168,21 +1174,78 @@
       width: 0%;
       border-radius: 99px;
       background: linear-gradient(90deg, #10b981, #38bdf8);
-      transition: width 0.08s linear;
     }
 
-    .scene-hud-bottom {
+    /* Bulle d'incitation au contact intégrée sur la scène */
+    .pixar-cta-bubble {
       position: absolute;
-      bottom: 10px;
-      left: 12px;
-      right: 12px;
+      right: 22px;
+      top: 56px;
+      max-width: 315px;
+      padding: 15px 17px;
+      border-radius: 16px 16px 16px 4px;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+      z-index: 6;
+    }
+    [data-theme="light"] .pixar-cta-bubble {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(29, 78, 216, 0.24);
+      box-shadow: 0 12px 30px rgba(15, 37, 71, 0.14);
+    }
+    .pixar-cta-bubble p {
+      font-size: 13.2px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .pixar-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pixar-cta-actions .btn-pill {
+      min-height: 34px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+    }
+    .pixar-cta-bubble.is-highlighted {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28), 0 14px 34px rgba(0, 0, 0, 0.42);
+    }
+
+    .scene-bottom-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      pointer-events: none;
-      z-index: 5;
-      font-size: 11.5px;
-      color: var(--text-secondary);
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    /* Animations 3D Pixar SVG (sans aucun transform CSS sur #pixar-avatar ni ses membres) */
+    @keyframes pixarFloatBadge {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes pixarFirefly {
+      0%, 100% { opacity: 0.9; }
+      50% { opacity: 0.35; }
+    }
+
+    #pixar-avatar { cursor: pointer; }
+    .float-badge-mail { animation: pixarFloatBadge 2.8s ease-in-out infinite; }
+    .float-badge-call { animation: pixarFloatBadge 3.2s ease-in-out 0.6s infinite; }
+    .pixar-firefly { animation: pixarFirefly 3.2s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .float-badge-mail, .float-badge-call, .pixar-firefly {
+        animation: none !important;
+      }
     }
 
     .footer-card-compact { padding: 16px 24px; }
@@ -1305,7 +1368,12 @@
       .cert-grid, .coords-grid, .form-grid-2 { grid-template-columns: 1fr; }
       .timeline { margin-left: 16px; padding-left: 24px; }
       .subrole::before { left: -29px; }
-      .scene-3d-viewport { height: 380px; }
+      .pixar-cta-bubble {
+        position: static;
+        max-width: none;
+        margin: 12px;
+        border-radius: 12px;
+      }
     }
 
     /* ==========================================================================
@@ -1388,7 +1456,7 @@
             </a>
           </li>
           <li>
-            <a href="#scene-3d-section" class="nav-tab" data-section="scene-3d-section" data-color="emerald">
+            <a href="#pixar-footer-scene" class="nav-tab" data-section="pixar-footer-scene" data-color="emerald">
               <svg class="dyn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                 <path d="M12 2L3 7l9 5 9-5-9-5z"></path>
                 <path d="M3 17l9 5 9-5"></path>
@@ -1448,7 +1516,7 @@
       <li><a href="#profil" class="mobile-link">Profil</a></li>
       <li><a href="#experiences" class="mobile-link">Expériences</a></li>
       <li><a href="#certifications" class="mobile-link">Certifications</a></li>
-      <li><a href="#scene-3d-section" class="mobile-link">Scène 3D</a></li>
+      <li><a href="#pixar-footer-scene" class="mobile-link">Scène 3D</a></li>
       <li><a href="#meteo-toulouse" class="mobile-link">Météo Toulouse</a></li>
       <li><a href="#contact" class="mobile-link open-modal-trigger">Contact</a></li>
     </ul>
@@ -1518,24 +1586,52 @@
         <div class="profile-body">
           <div class="avatar-row">
             <div class="avatar-frame">
-              <img src="avatar.jpg" alt="Xavier-Frédéric SE TIAO" class="avatar-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-              <svg class="avatar-fallback-svg" viewBox="0 0 160 160" role="img" aria-label="Portrait studio Xavier-Frédéric SE TIAO">
+              <svg class="avatar-fallback-svg" viewBox="0 0 160 160" role="img" aria-label="Portrait Pixar Xavier-Frédéric SE TIAO en hoodie bleu marine au coq">
                 <defs>
-                  <radialGradient id="studioAvatar" cx="48%" cy="36%" r="68%">
+                  <radialGradient id="studioAvatarBg" cx="48%" cy="34%" r="72%">
                     <stop offset="0%" stop-color="#1e4b8f" />
-                    <stop offset="58%" stop-color="#0c234d" />
-                    <stop offset="100%" stop-color="#050d1f" />
+                    <stop offset="60%" stop-color="#0a2048" />
+                    <stop offset="100%" stop-color="#040c1f" />
                   </radialGradient>
+                  <radialGradient id="avSkin" cx="42%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#fde0c8" />
+                    <stop offset="60%" stop-color="#f1bb92" />
+                    <stop offset="100%" stop-color="#d28f64" />
+                  </radialGradient>
+                  <linearGradient id="avHoodie" x1="15%" y1="0%" x2="85%" y2="100%">
+                    <stop offset="0%" stop-color="#1e3358" />
+                    <stop offset="55%" stop-color="#18294a" />
+                    <stop offset="100%" stop-color="#111e36" />
+                  </linearGradient>
                 </defs>
-                <rect width="160" height="160" fill="url(#studioAvatar)" />
-                <circle cx="126" cy="34" r="36" fill="#38bdf8" fill-opacity="0.18" />
-                <path d="M26 160 C34 122, 54 110, 80 110 C106 110, 126 122, 134 160 Z" fill="#0b1d40" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2" />
-                <circle cx="80" cy="64" r="33" fill="#081633" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="140 16" />
-                <path d="M108 58 A29 29 0 0 1 78 93" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round" />
-                <text x="53" y="73" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="800">X</text>
-                <rect x="73" y="62.5" width="11" height="4" rx="1" fill="#38bdf8" />
-                <text x="87" y="73" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="800">F</text>
+                <rect width="160" height="160" fill="url(#studioAvatarBg)" />
+                <circle cx="128" cy="30" r="38" fill="#38bdf8" fill-opacity="0.18" />
+                <path d="M24 162 C26 118, 46 102, 80 102 C114 102, 134 118, 136 162 Z" fill="url(#avHoodie)" stroke="#ffffff" stroke-width="3" />
+                <path d="M52 104 Q80 120 108 104 Q98 94 80 94 Q62 94 52 104 Z" fill="#131f38" stroke="#2d4575" stroke-width="1.5" />
+                <path d="M64 102 Q80 116 96 102 L91 96 Q80 106 69 96 Z" fill="#7a6f47" />
+                <path d="M68 110 L66 138 M92 110 L94 138" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" />
+                <rect x="64.5" y="136" width="3" height="5" rx="1" fill="#cbd5e1" />
+                <rect x="92.5" y="136" width="3" height="5" rx="1" fill="#cbd5e1" />
+                <g transform="translate(72, 126) scale(0.52)">
+                  <path d="M18 32 C12 30, 8 24, 12 16 C15 11, 22 10, 25 14 C28 18, 28 26, 22 32 L26 38 L16 38 Z" fill="#111c33" stroke="#334155" stroke-width="1.5" />
+                  <path d="M12 18 C4 14, 2 22, 6 28 C5 22, 9 20, 12 22 Z" fill="#f8fafc" />
+                  <path d="M21 9 C22 5, 26 5, 27 9 C29 7, 31 9, 28 12 Z" fill="#dc2626" />
+                  <circle cx="26" cy="15" r="2.2" fill="#dc2626" />
+                </g>
+                <rect x="70" y="88" width="20" height="18" rx="7" fill="url(#avSkin)" />
+                <ellipse cx="52" cy="64" rx="5" ry="8" fill="url(#avSkin)" />
+                <ellipse cx="108" cy="64" rx="5" ry="8" fill="url(#avSkin)" />
+                <ellipse cx="80" cy="62" rx="28" ry="31" fill="url(#avSkin)" stroke="#ffffff" stroke-width="2.5" />
+                <ellipse cx="64" cy="70" rx="6" ry="3.5" fill="#fb7185" fill-opacity="0.28" />
+                <ellipse cx="96" cy="70" rx="6" ry="3.5" fill="#fb7185" fill-opacity="0.28" />
+                <path d="M51 60 C49 34, 65 24, 83 25 C101 26, 111 38, 109 60 C104 48, 94 42, 80 42 C66 42, 57 48, 51 60 Z" fill="#18181b" />
+                <path d="M60 35 Q78 27 95 36" fill="none" stroke="#52525b" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M62 52 Q68 49 74 52 M86 52 Q92 49 98 52" fill="none" stroke="#18181b" stroke-width="2.4" stroke-linecap="round" />
+                <circle cx="68" cy="60" r="4.2" fill="#271812" /><circle cx="69.5" cy="58.5" r="1.4" fill="#ffffff" />
+                <circle cx="92" cy="60" r="4.2" fill="#271812" /><circle cx="93.5" cy="58.5" r="1.4" fill="#ffffff" />
+                <path d="M71 76 Q80 83 89 76" fill="none" stroke="#9a3412" stroke-width="2.4" stroke-linecap="round" />
               </svg>
+              <img src="avatar.jpg" alt="Xavier-Frédéric SE TIAO" class="avatar-img" onload="this.style.opacity='1';" onerror="this.remove();">
             </div>
           </div>
 
@@ -1708,7 +1804,7 @@
                   </div>
                   <p class="role-date">Octobre 2026 – Présent · Toulouse</p>
                   <p class="role-desc">
-                    Conduite du changement sur le <strong>Programme CSS</strong>, formalisation de la gouvernance navigabilité, alignement des parties prenantes et déploiement du plan d'adoption.
+                    Conduite du changement sur le <strong>Programme CSS</strong>, formalisation de la gouvernance navigabilité (<strong>CG-0704</strong>), processus et <strong>matrices RACI</strong>, alignement des parties prenantes et déploiement du plan d'adoption.
                   </p>
                   <div class="mgmt-box">
                     <div class="mgmt-box-title">Coordination d'équipes pluridisciplinaires</div>
@@ -2157,35 +2253,26 @@
   </div>
 
   <!-- ========================================================================
-       SCÈNE 3D INTERACTIVE : ARBRE 3D QUI POUSSE + CHAT ROUX 3D AUTONOME
+       SCÈNE 3D PIXAR INTERACTIVE : BONSAÏ QUI POUSSE + AVATAR QUI MARCHE & SALUE
        ======================================================================== -->
   <div class="bottom-wrap">
-    <section id="scene-3d-section" class="glass-card" aria-labelledby="scene3d-heading">
+    <section id="pixar-footer-scene" class="glass-card" aria-labelledby="pixar-heading">
       <div class="scene-3d-header">
         <div>
           <span class="scene-eyebrow">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Croissance Agile &amp; Compagnon — Scène 3D</span>
+            <span>Croissance Agile &amp; Contact — Scène 3D Pixar</span>
           </span>
-          <h2 id="scene3d-heading" class="scene-title">Faire grandir les équipes avec des racines solides</h2>
+          <h2 id="pixar-heading" class="scene-title">Faire grandir les équipes avec des racines solides</h2>
           <p class="scene-desc">
-            Glissez pour orienter la caméra 3D autour du diorama Pixar. Le chat roux explore librement le socle et grimpe sur les branches en continu.
+            L'arbre symbolise la croissance durable des équipes agiles. Cliquez sur l'avatar pour un salut immédiat ou rejouez la croissance à tout moment.
           </p>
-        </div>
-
-        <div class="scene-controls">
-          <button type="button" id="replayGrowthBtn" class="btn-pill btn-primary">🌱 Rejouer la croissance</button>
-          <button type="button" id="catActionBtn" class="btn-pill btn-glass-blue">🐾 Action du chat</button>
-          <button type="button" id="toggleRotateBtn" class="btn-pill btn-glass-neutral" aria-pressed="true">🔄 Rotation : Auto</button>
         </div>
       </div>
 
-      <div id="scene3dViewport" class="scene-3d-viewport">
-        <canvas id="scene-3d-canvas"></canvas>
-
-        <!-- HUD temps réel : état du chat + progression croissance -->
+      <div class="pixar-stage">
+        <!-- HUD progression de croissance -->
         <div class="scene-hud-top">
-          <div class="hud-pill" id="catStateBadge">🐾 Court autour de l'arbre</div>
           <div class="hud-pill">
             <span>Croissance</span>
             <div class="growth-bar-track"><div id="growthBarFill" class="growth-bar-fill"></div></div>
@@ -2193,10 +2280,328 @@
           </div>
         </div>
 
-        <div class="scene-hud-bottom">
-          <span id="engineBadge" class="hud-pill" style="font-size: 11px; padding: 4px 10px;">Moteur 3D</span>
-          <span class="hud-pill" style="font-size: 11px; padding: 4px 10px;">Glisser pour pivoter la vue 3D</span>
+        <!-- Bulle d'incitation au contact -->
+        <div id="pixarCtaBubble" class="pixar-cta-bubble">
+          <p>« Un projet Agile ou Change ? Parlons-en ! »</p>
+          <div class="pixar-cta-actions">
+            <button type="button" id="pixarMsgBtn" class="btn-pill btn-primary">✉️ Écrire un message</button>
+            <button type="button" id="pixarCallBtn" class="btn-pill btn-glass-blue">📞 Planifier un appel</button>
+          </div>
         </div>
+
+        <!-- Scène SVG 3D Pixar (6 calques stricts par ordre du DOM SVG) -->
+        <svg id="scene-bonsai-avatar" class="pixar-svg" viewBox="0 0 960 400" role="img" aria-label="Bonsaï 3D Pixar qui pousse sur son îlot de mousse et avatar 3D de Xavier-Frédéric en hoodie bleu marine au coq marchant autour de l'arbre et faisant signe de la main">
+          <defs>
+            <filter id="pxShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#040b18" flood-opacity="0.34"/>
+            </filter>
+            <filter id="pxGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="stickerOutline" x="-15%" y="-15%" width="130%" height="130%">
+              <feMorphology in="SourceAlpha" result="DILATED" operator="dilate" radius="2.6"/>
+              <feFlood flood-color="#ffffff" flood-opacity="0.92" result="WHITE"/>
+              <feComposite in="WHITE" in2="DILATED" operator="in" result="OUTLINE"/>
+              <feDropShadow in="OUTLINE" dx="0" dy="4" stdDeviation="4" flood-color="#040b18" flood-opacity="0.30" result="SHADOWED"/>
+              <feMerge>
+                <feMergeNode in="SHADOWED"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+
+            <radialGradient id="mossTop3D" cx="44%" cy="28%" r="68%">
+              <stop offset="0%" stop-color="#a3e635"/>
+              <stop offset="48%" stop-color="#84cc16"/>
+              <stop offset="82%" stop-color="#65a30d"/>
+              <stop offset="100%" stop-color="#3f6212"/>
+            </radialGradient>
+            <linearGradient id="rockBase3D" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#94a3b8"/>
+              <stop offset="52%" stop-color="#64748b"/>
+              <stop offset="100%" stop-color="#334155"/>
+            </linearGradient>
+            <linearGradient id="bonsaiBark3D" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8d725e"/>
+              <stop offset="38%" stop-color="#6b5344"/>
+              <stop offset="78%" stop-color="#4a3728"/>
+              <stop offset="100%" stop-color="#332419"/>
+            </linearGradient>
+            <radialGradient id="bonsaiDeep3D" cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#2e7d32"/>
+              <stop offset="55%" stop-color="#166534"/>
+              <stop offset="100%" stop-color="#14532d"/>
+            </radialGradient>
+            <radialGradient id="bonsaiRich3D" cx="34%" cy="25%" r="72%">
+              <stop offset="0%" stop-color="#65a30d"/>
+              <stop offset="48%" stop-color="#3f8f29"/>
+              <stop offset="88%" stop-color="#166534"/>
+              <stop offset="100%" stop-color="#14532d"/>
+            </radialGradient>
+            <radialGradient id="bonsaiBright3D" cx="32%" cy="24%" r="70%">
+              <stop offset="0%" stop-color="#a3e635"/>
+              <stop offset="42%" stop-color="#84cc16"/>
+              <stop offset="82%" stop-color="#3f8f29"/>
+              <stop offset="100%" stop-color="#166534"/>
+            </radialGradient>
+            <radialGradient id="skin3D" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#fde0c8"/>
+              <stop offset="55%" stop-color="#f2bd94"/>
+              <stop offset="100%" stop-color="#d49266"/>
+            </radialGradient>
+            <radialGradient id="hair3D" cx="35%" cy="22%" r="75%">
+              <stop offset="0%" stop-color="#3f3f46"/>
+              <stop offset="45%" stop-color="#18181b"/>
+              <stop offset="100%" stop-color="#09090b"/>
+            </radialGradient>
+            <linearGradient id="hoodieNavy3D" x1="15%" y1="0%" x2="88%" y2="100%">
+              <stop offset="0%" stop-color="#1e3358"/>
+              <stop offset="52%" stop-color="#172745"/>
+              <stop offset="100%" stop-color="#111e36"/>
+            </linearGradient>
+            <linearGradient id="chinoSand3D" x1="15%" y1="0%" x2="88%" y2="100%">
+              <stop offset="0%" stop-color="#d8c39e"/>
+              <stop offset="55%" stop-color="#c8b08a"/>
+              <stop offset="100%" stop-color="#a68c65"/>
+            </linearGradient>
+            <linearGradient id="badgeBlue3D" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+            <linearGradient id="badgeGreen3D" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#34d399"/>
+              <stop offset="100%" stop-color="#059669"/>
+            </linearGradient>
+          </defs>
+
+          <!-- CALQUE 1 : Halo doux derrière l'îlot -->
+          <g id="layer-sky-glow">
+            <circle cx="430" cy="190" r="185" fill="#84cc16" fill-opacity="0.09"/>
+            <circle cx="560" cy="235" r="145" fill="#38bdf8" fill-opacity="0.09"/>
+          </g>
+
+          <!-- CALQUE 2 : Base rocheuse et colline de mousse vert chartreuse/pomme -->
+          <g id="layer-island-back" filter="url(#pxShadow)">
+            <ellipse cx="465" cy="378" rx="355" ry="16" fill="#030712" fill-opacity="0.34"/>
+            <path d="M132 356 Q240 374 375 372 Q515 378 650 372 Q745 368 796 352 L784 366 Q715 380 595 380 Q455 384 335 380 Q215 378 146 366 Z" fill="url(#rockBase3D)"/>
+            <path d="M126 354 C154 324, 232 302, 355 298 C465 294, 565 304, 665 316 C735 324, 782 334, 804 352 C768 366, 685 374, 575 374 C445 378, 305 376, 196 368 C154 365, 134 360, 126 354 Z" fill="url(#mossTop3D)"/>
+            <ellipse cx="315" cy="326" rx="115" ry="16" fill="#a3e635" fill-opacity="0.40"/>
+            <ellipse cx="525" cy="336" rx="125" ry="18" fill="#a3e635" fill-opacity="0.32"/>
+            <ellipse cx="445" cy="328" rx="88" ry="14" fill="#1a2e05" fill-opacity="0.38"/>
+          </g>
+
+          <!-- CALQUE 3 : Conteneur utilisé quand l'avatar passe DERRIÈRE le tronc -->
+          <g id="layer-behind-tree">
+            <!-- AVATAR 3D PIXAR ARTICULÉ (ancrage local 0,0 aux pieds, hauteur ~185u) -->
+            <g id="pixar-avatar" transform="translate(350, 292) scale(0.74, 0.74)">
+              <ellipse id="avatar-shadow" cx="0" cy="3" rx="34" ry="8.5" fill="#0f1f05" fill-opacity="0.42"/>
+              <g id="avatar-body-bob" filter="url(#stickerOutline)">
+                <!-- Jambe gauche (pivot -11, -60) -->
+                <g id="leg-left">
+                  <rect x="-21" y="-60" width="20" height="51" rx="9" fill="url(#chinoSand3D)"/>
+                  <path d="M-24 -12 Q-11 -16 2 -12 L5 -2 Q-10 2 -26 -2 Z" fill="#ffffff"/>
+                  <path d="M-23 -9 Q-11 -11 1 -9 L3 -4 L-24 -4 Z" fill="#1b2a4a"/>
+                </g>
+                <!-- Jambe droite (pivot 11, -60) -->
+                <g id="leg-right">
+                  <rect x="1" y="-60" width="20" height="51" rx="9" fill="url(#chinoSand3D)"/>
+                  <path d="M-2 -12 Q11 -16 24 -12 L26 -2 Q10 2 -5 -2 Z" fill="#ffffff"/>
+                  <path d="M-1 -9 Q11 -11 23 -9 L24 -4 L-3 -4 Z" fill="#1b2a4a"/>
+                </g>
+                <!-- Torse (hoodie bleu marine + t-shirt kaki + coq + poche + cordons) -->
+                <g id="torso">
+                  <!-- Bras gauche (pivot -29, -118) -->
+                  <g id="arm-left">
+                    <path d="M-29 -118 C-38 -100, -38 -80, -30 -64" fill="none" stroke="url(#hoodieNavy3D)" stroke-width="15" stroke-linecap="round"/>
+                    <circle cx="-29" cy="-61" r="6.5" fill="url(#skin3D)"/>
+                  </g>
+                  <!-- Ourlet t-shirt kaki-olive -->
+                  <rect x="-27" y="-66" width="54" height="9" rx="4" fill="#7a6f47"/>
+                  <!-- Hoodie bleu marine 3D -->
+                  <rect x="-31" y="-128" width="62" height="64" rx="18" fill="url(#hoodieNavy3D)"/>
+                  <!-- Poche kangourou -->
+                  <path d="M-18 -87 L18 -87 L22 -69 L-22 -69 Z" fill="#14223d" stroke="#2d4575" stroke-opacity="0.55" stroke-width="1.2"/>
+                  <!-- Capuche & col kaki -->
+                  <path d="M-22 -124 Q0 -108 22 -124 Q16 -134 0 -134 Q-16 -134 -22 -124 Z" fill="#111e36" stroke="#2d4575" stroke-width="1.4"/>
+                  <path d="M-12 -128 Q0 -116 12 -128 L7 -133 Q0 -125 -7 -133 Z" fill="#7a6f47"/>
+                  <!-- Logo coq stylisé (marine/blanc, crête et barbillon rouges) -->
+                  <g transform="translate(-12, -114) scale(0.60)">
+                    <path d="M12 20 C2 14, 0 24, 6 31 C5 24, 9 22, 13 24 Z" fill="#f8fafc"/>
+                    <path d="M14 23 C6 20, 5 28, 10 33 C9 28, 12 26, 15 27 Z" fill="#e2e8f0"/>
+                    <path d="M14 33 C11 27, 12 18, 19 14 C24 12, 29 14, 30 20 C31 26, 28 32, 22 35 L26 42 L15 42 L18 35 Z" fill="#111e36" stroke="#3b5280" stroke-width="1.6"/>
+                    <path d="M22 12 C22 7, 26 7, 27 11 C29 8, 32 10, 29 14 Z" fill="#dc2626"/>
+                    <circle cx="29" cy="18" r="2.4" fill="#dc2626"/>
+                    <circle cx="26.5" cy="16" r="1.1" fill="#ffffff"/>
+                  </g>
+                  <!-- Cordons à embouts argentés -->
+                  <path d="M-9 -120 Q-10 -104 -11 -90 M9 -120 Q10 -104 11 -90" fill="none" stroke="#0b1324" stroke-width="2.4" stroke-linecap="round"/>
+                  <rect x="-12.4" y="-92" width="2.8" height="5.5" rx="1" fill="#cbd5e1"/>
+                  <rect x="9.6" y="-92" width="2.8" height="5.5" rx="1" fill="#cbd5e1"/>
+                  <!-- Bras droit articulé : épaule (29, -118) -> avant-bras (33, -86) -> main -->
+                  <g id="arm-right-upper">
+                    <path d="M29 -118 C34 -105, 35 -95, 33 -86" fill="none" stroke="url(#hoodieNavy3D)" stroke-width="15" stroke-linecap="round"/>
+                    <g id="arm-right-forearm">
+                      <path d="M33 -86 C34 -76, 34 -68, 33 -62" fill="none" stroke="url(#skin3D)" stroke-width="11" stroke-linecap="round"/>
+                      <g id="hand-right">
+                        <ellipse cx="33" cy="-59" rx="8.5" ry="9.5" fill="url(#skin3D)"/>
+                        <rect x="26" y="-55" width="3.5" height="9.5" rx="1.8" fill="url(#skin3D)" transform="rotate(14 28 -53)"/>
+                        <rect x="30.5" y="-54" width="3.5" height="10.5" rx="1.8" fill="url(#skin3D)" transform="rotate(4 32 -53)"/>
+                        <rect x="35" y="-54" width="3.5" height="10.5" rx="1.8" fill="url(#skin3D)" transform="rotate(-6 36 -53)"/>
+                        <rect x="39" y="-56" width="3.2" height="9" rx="1.8" fill="url(#skin3D)" transform="rotate(-18 40 -54)"/>
+                        <rect x="23" y="-61" width="3.8" height="8" rx="1.8" fill="url(#skin3D)" transform="rotate(50 25 -59)"/>
+                      </g>
+                    </g>
+                  </g>
+                  <!-- Tête (pivot 0, -134) -->
+                  <g id="head-group">
+                    <rect x="-7" y="-142" width="14" height="15" rx="6" fill="url(#skin3D)"/>
+                    <ellipse cx="-24" cy="-158" rx="4.5" ry="7" fill="url(#skin3D)"/>
+                    <ellipse cx="24" cy="-158" rx="4.5" ry="7" fill="url(#skin3D)"/>
+                    <ellipse cx="0" cy="-160" rx="25" ry="26" fill="url(#skin3D)"/>
+                    <path d="M-26 -161 C-27 -185, -10 -193, 6 -191 C21 -189, 27 -177, 26 -161 C22 -171, 13 -176, 0 -176 C-13 -176, -22 -171, -26 -161 Z" fill="url(#hair3D)"/>
+                    <path d="M-18 -182 Q-2 -189 15 -181" fill="none" stroke="#71717a" stroke-opacity="0.5" stroke-width="2.6" stroke-linecap="round"/>
+                    <g id="face-features">
+                      <ellipse cx="-14" cy="-154" rx="5.5" ry="3.2" fill="#fb7185" fill-opacity="0.28"/>
+                      <ellipse cx="14" cy="-154" rx="5.5" ry="3.2" fill="#fb7185" fill-opacity="0.28"/>
+                      <path d="M-16 -169 Q-10 -171 -5 -169" fill="none" stroke="#18181b" stroke-width="2.4" stroke-linecap="round"/>
+                      <path d="M5 -169 Q10 -171 16 -169" fill="none" stroke="#18181b" stroke-width="2.4" stroke-linecap="round"/>
+                      <ellipse cx="-10" cy="-161" rx="5" ry="4.6" fill="#ffffff"/>
+                      <ellipse cx="10" cy="-161" rx="5" ry="4.6" fill="#ffffff"/>
+                      <g id="pupils-group">
+                        <circle cx="-10" cy="-161" r="3.4" fill="#2c1a12"/>
+                        <circle cx="-8.8" cy="-162.2" r="1.3" fill="#ffffff"/>
+                        <circle cx="10" cy="-161" r="3.4" fill="#2c1a12"/>
+                        <circle cx="11.2" cy="-162.2" r="1.3" fill="#ffffff"/>
+                      </g>
+                      <g id="eyelids-group" opacity="0">
+                        <ellipse cx="-10" cy="-161" rx="5.4" ry="4.9" fill="#f2bd94"/>
+                        <path d="M-15 -161 Q-10 -158 -5 -161" fill="none" stroke="#451a03" stroke-width="1.6" stroke-linecap="round"/>
+                        <ellipse cx="10" cy="-161" rx="5.4" ry="4.9" fill="#f2bd94"/>
+                        <path d="M5 -161 Q10 -158 15 -161" fill="none" stroke="#451a03" stroke-width="1.6" stroke-linecap="round"/>
+                      </g>
+                      <path d="M0 -161 Q2 -155 -1 -153" fill="none" stroke="#c27d52" stroke-width="2" stroke-linecap="round"/>
+                      <path d="M-9 -148 Q0 -141 9 -148" fill="none" stroke="#9a3412" stroke-width="2.4" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- CALQUE 4 : Bonsaï sinueux en S, herbes fines, buissons et canopée asymétrique -->
+          <g id="layer-bonsai-tree" filter="url(#pxShadow)">
+            <!-- Herbes fines pointues à gauche -->
+            <g class="bonsai-bush" data-cx="195" data-cy="332" data-delay="0.04" fill="none" stroke="#4d7c0f" stroke-width="2.4" stroke-linecap="round">
+              <path d="M178 338 Q168 318 154 310 M182 338 Q178 314 172 302 M186 338 Q188 316 194 306"/>
+              <path d="M214 328 Q204 308 194 300 M219 328 Q216 306 212 294 M224 328 Q228 310 236 302" stroke="#65a30d"/>
+            </g>
+            <!-- 3 buissons arrondis denses au pied du tronc -->
+            <g class="bonsai-bush" data-cx="385" data-cy="315" data-delay="0.06">
+              <circle cx="380" cy="312" r="24" fill="url(#bonsaiDeep3D)"/>
+              <circle cx="400" cy="308" r="21" fill="url(#bonsaiRich3D)"/>
+            </g>
+            <g class="bonsai-bush" data-cx="495" data-cy="316" data-delay="0.10">
+              <circle cx="496" cy="310" r="25" fill="url(#bonsaiDeep3D)"/>
+              <circle cx="478" cy="322" r="26" fill="url(#bonsaiRich3D)"/>
+              <circle cx="514" cy="322" r="24" fill="url(#bonsaiRich3D)"/>
+              <ellipse cx="494" cy="308" rx="18" ry="9" fill="url(#bonsaiBright3D)"/>
+            </g>
+            <!-- Tronc brun-gris torsadé en S prononcé -->
+            <path class="tree-trunk-path" d="M446 330 C448 298, 396 286, 388 254 C380 222, 426 208, 426 176 C426 150, 398 132, 380 112" fill="none" stroke="url(#bonsaiBark3D)" stroke-width="24" stroke-linecap="round"/>
+            <path class="tree-trunk-path" d="M440 324 C441 296, 392 285, 384 256 C376 226, 418 210, 420 180" fill="none" stroke="#a68a74" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+            <!-- Branches charpentières -->
+            <g fill="none" stroke="url(#bonsaiBark3D)" stroke-linecap="round">
+              <path class="tree-branch-path" d="M418 192 C370 186, 322 202, 266 188" stroke-width="10"/>
+              <path class="tree-branch-path" d="M350 190 C328 176, 310 162, 286 152" stroke-width="7"/>
+              <path class="tree-branch-path" d="M424 204 C466 198, 512 200, 550 190" stroke-width="9"/>
+              <path class="tree-branch-path" d="M412 160 C382 140, 352 124, 318 112" stroke-width="8.5"/>
+              <path class="tree-branch-path" d="M414 158 C446 138, 484 128, 520 122" stroke-width="8"/>
+              <path class="tree-branch-path" d="M396 132 C392 102, 398 78, 406 58" stroke-width="7.5"/>
+            </g>
+            <!-- Canopée asymétrique en coussins feuillus denses -->
+            <g id="bonsai-canopy-sway">
+              <!-- Large extension basse à gauche -->
+              <g class="bonsai-leaf" data-cx="244" data-cy="172" data-delay="0.48">
+                <ellipse cx="244" cy="172" rx="60" ry="31" fill="url(#bonsaiDeep3D)"/>
+                <ellipse cx="236" cy="162" rx="48" ry="24" fill="url(#bonsaiRich3D)"/>
+                <ellipse cx="228" cy="154" rx="30" ry="13" fill="url(#bonsaiBright3D)"/>
+              </g>
+              <g class="bonsai-leaf" data-cx="308" data-cy="152" data-delay="0.46">
+                <ellipse cx="308" cy="152" rx="52" ry="31" fill="url(#bonsaiDeep3D)"/>
+                <ellipse cx="302" cy="142" rx="42" ry="22" fill="url(#bonsaiRich3D)"/>
+                <ellipse cx="296" cy="134" rx="26" ry="12" fill="url(#bonsaiBright3D)"/>
+              </g>
+              <g class="bonsai-leaf" data-cx="388" data-cy="132" data-delay="0.44">
+                <ellipse cx="388" cy="132" rx="54" ry="33" fill="url(#bonsaiDeep3D)"/>
+                <ellipse cx="384" cy="122" rx="44" ry="24" fill="url(#bonsaiRich3D)"/>
+                <ellipse cx="378" cy="112" rx="28" ry="13" fill="url(#bonsaiBright3D)"/>
+              </g>
+              <!-- Dôme supérieur central en 3 volumes -->
+              <g class="bonsai-leaf" data-cx="324" data-cy="90" data-delay="0.52">
+                <ellipse cx="324" cy="90" rx="52" ry="33" fill="url(#bonsaiDeep3D)"/>
+                <ellipse cx="320" cy="80" rx="42" ry="24" fill="url(#bonsaiRich3D)"/>
+                <ellipse cx="314" cy="70" rx="26" ry="13" fill="url(#bonsaiBright3D)"/>
+              </g>
+              <g class="bonsai-leaf" data-cx="440" data-cy="94" data-delay="0.54">
+                <ellipse cx="440" cy="94" rx="54" ry="34" fill="url(#bonsaiDeep3D)"/>
+                <ellipse cx="436" cy="84" rx="44" ry="25" fill="url(#bonsaiRich3D)"/>
+                <ellipse cx="430" cy="74" rx="28" ry="13" fill="url(#bonsaiBright3D)"/>
+              </g>
+              <g class="bonsai-leaf" data-cx="386" data-cy="58" data-delay="0.58">
+                <ellipse cx="386" cy="58" rx="50" ry="31" fill="url(#bonsaiDeep3D)"/>
+                <ellipse cx="382" cy="48" rx="40" ry="22" fill="url(#bonsaiRich3D)"/>
+                <ellipse cx="378" cy="40" rx="26" ry="12" fill="url(#bonsaiBright3D)"/>
+              </g>
+              <!-- Cascade retombante à droite -->
+              <g class="bonsai-leaf" data-cx="512" data-cy="128" data-delay="0.60">
+                <ellipse cx="512" cy="128" rx="50" ry="31" fill="url(#bonsaiDeep3D)"/>
+                <ellipse cx="508" cy="118" rx="40" ry="22" fill="url(#bonsaiRich3D)"/>
+                <ellipse cx="504" cy="108" rx="24" ry="12" fill="url(#bonsaiBright3D)"/>
+              </g>
+              <g class="bonsai-leaf" data-cx="552" data-cy="172" data-delay="0.64">
+                <ellipse cx="552" cy="172" rx="48" ry="28" fill="url(#bonsaiDeep3D)"/>
+                <ellipse cx="548" cy="162" rx="38" ry="20" fill="url(#bonsaiRich3D)"/>
+                <ellipse cx="544" cy="154" rx="24" ry="11" fill="url(#bonsaiBright3D)"/>
+              </g>
+              <g class="bonsai-leaf" data-cx="494" data-cy="186" data-delay="0.66">
+                <ellipse cx="494" cy="186" rx="44" ry="25" fill="url(#bonsaiDeep3D)"/>
+                <ellipse cx="490" cy="178" rx="35" ry="18" fill="url(#bonsaiRich3D)"/>
+                <ellipse cx="486" cy="170" rx="22" ry="10" fill="url(#bonsaiBright3D)"/>
+              </g>
+              <!-- Particules lumineuses flottantes -->
+              <g class="bonsai-leaf" data-cx="385" data-cy="120" data-delay="0.72" filter="url(#pxGlow)">
+                <circle class="pixar-firefly" cx="212" cy="130" r="3" fill="#fef08a"/>
+                <circle class="pixar-firefly" cx="326" cy="40" r="2.8" fill="#bef264" style="animation-delay:0.8s"/>
+                <circle class="pixar-firefly" cx="486" cy="68" r="3.2" fill="#fef08a" style="animation-delay:1.4s"/>
+                <circle class="pixar-firefly" cx="596" cy="142" r="2.8" fill="#bef264" style="animation-delay:0.4s"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- CALQUE 5 : Conteneur utilisé quand l'avatar passe DEVANT le tronc -->
+          <g id="layer-front-tree"></g>
+
+          <!-- CALQUE 6 : Icônes 3D flottantes visibles quand l'avatar salue -->
+          <g id="layer-foreground-ui" opacity="0">
+            <g class="float-badge-mail" transform="translate(592, 162)">
+              <rect width="36" height="27" rx="8" fill="url(#badgeBlue3D)" filter="url(#pxShadow)"/>
+              <path d="M5 7 L18 15.5 L31 7" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g class="float-badge-call" transform="translate(608, 202)">
+              <circle cx="15" cy="15" r="15" fill="url(#badgeGreen3D)" filter="url(#pxShadow)"/>
+              <path d="M11 10 C11 10 13 10 14 12 L13 14 C14 16 16 17 18 18 L20 17 C22 18 22 20 22 20 C21 22 18 22 15 20 C11 17 9 13 11 10 Z" fill="#ffffff"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Barre d'actions sous la scène -->
+      <div class="scene-bottom-bar">
+        <div class="scene-controls">
+          <button type="button" id="replayTreeBtn" class="btn-pill btn-primary">🌱 Rejouer la croissance</button>
+          <button type="button" id="waveNowBtn" class="btn-pill btn-glass-blue">👋 Saluer</button>
+        </div>
+        <span style="font-size: 12.5px; color: var(--text-secondary);">Astuce : cliquez directement sur l'avatar pour déclencher un salut.</span>
       </div>
     </section>
 
@@ -2778,7 +3183,7 @@
       }
 
       const navTabs = document.querySelectorAll('.nav-tab[data-section]');
-      const spySections = ['profil', 'experiences', 'certifications', 'scene-3d-section'].map(id => document.getElementById(id)).filter(Boolean);
+      const spySections = ['profil', 'experiences', 'certifications', 'pixar-footer-scene'].map(id => document.getElementById(id)).filter(Boolean);
       if ('IntersectionObserver' in window) {
         const spy = new IntersectionObserver(entries => {
           entries.forEach(entry => {
@@ -2927,1018 +3332,292 @@
       });
 
       /* ----------------------------------------------------------------------
-         7. SCÈNE 3D PIXAR INTERACTIVE : ARBRE QUI POUSSE + CHAT ROUX AUTONOME
-            Three.js r128 avec repli Canvas 2D stylisé 3D garanti
+         7. SCÈNE 3D PIXAR : CROISSANCE BONSAÏ + CHORÉGRAPHIE DE L'AVATAR (16s)
+            Zéro transform CSS sur l'avatar : uniquement SVG setAttribute('transform')
          ---------------------------------------------------------------------- */
-      function init3DScene() {
-        const viewport = document.getElementById('scene3dViewport');
-        const canvas = document.getElementById('scene-3d-canvas');
-        const replayBtn = document.getElementById('replayGrowthBtn');
-        const catActionBtn = document.getElementById('catActionBtn');
-        const rotateBtn = document.getElementById('toggleRotateBtn');
-        const catBadge = document.getElementById('catStateBadge');
+      (function initPixarScene() {
+        const svgEl = document.getElementById('scene-bonsai-avatar');
+        const replayBtn = document.getElementById('replayTreeBtn');
+        const waveNowBtn = document.getElementById('waveNowBtn');
+        const ctaBubble = document.getElementById('pixarCtaBubble');
         const growthBar = document.getElementById('growthBarFill');
         const growthTxt = document.getElementById('growthPercentText');
-        const engineBadge = document.getElementById('engineBadge');
-        const sectionEl = document.getElementById('scene-3d-section');
+        const layerBehind = document.getElementById('layer-behind-tree');
+        const layerFront = document.getElementById('layer-front-tree');
+        const layerUi = document.getElementById('layer-foreground-ui');
+        const canopySway = document.getElementById('bonsai-canopy-sway');
 
-        if (!viewport || !canvas) return;
+        const avatar = document.getElementById('pixar-avatar');
+        const avatarShadow = document.getElementById('avatar-shadow');
+        const bodyBob = document.getElementById('avatar-body-bob');
+        const legLeft = document.getElementById('leg-left');
+        const legRight = document.getElementById('leg-right');
+        const armLeft = document.getElementById('arm-left');
+        const armRightUpper = document.getElementById('arm-right-upper');
+        const armRightForearm = document.getElementById('arm-right-forearm');
+        const handRight = document.getElementById('hand-right');
+        const headGroup = document.getElementById('head-group');
+        const faceFeatures = document.getElementById('face-features');
+        const pupilsGroup = document.getElementById('pupils-group');
+        const eyelidsGroup = document.getElementById('eyelids-group');
+        const msgBtn = document.getElementById('pixarMsgBtn');
+        const callBtn = document.getElementById('pixarCallBtn');
 
-        // État partagé de la croissance & de la caméra
-        let growth = 0; // 0.0 -> 1.0
-        let isGrowing = false;
-        let autoStarted = false;
-        let autoRotate = true;
-        let camAzimuth = 0.65;
-        let camElevation = 0.30;
-        let isDragging = false;
-        let lastX = 0, lastY = 0;
+        if (!svgEl || !avatar) return;
 
-        // Helpers mathématiques
+        const bushes = Array.from(svgEl.querySelectorAll('.bonsai-bush'));
+        const trunkPaths = Array.from(svgEl.querySelectorAll('.tree-trunk-path'));
+        const branchPaths = Array.from(svgEl.querySelectorAll('.tree-branch-path'));
+        const leafGroups = Array.from(svgEl.querySelectorAll('.bonsai-leaf'));
+
         const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+        const lerp = (a, b, t) => a + (b - a) * t;
+        const easeInOut = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
         const easeOutCubic = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
         const easeOutBack = t => {
           const x = clamp(t, 0, 1);
           const c1 = 1.70158, c3 = c1 + 1;
           return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
         };
-        const subProgress = (g, start, end) => clamp((g - start) / (end - start), 0, 1);
+        const seg = (p, s, e) => clamp((p - s) / (e - s), 0, 1);
 
-        function updateGrowthUI() {
-          const pct = Math.round(growth * 100);
+        // Préparation des chemins du tronc et des branches
+        function prepPath(path) {
+          let len = 220;
+          try { len = path.getTotalLength(); } catch (e) {}
+          path.dataset.len = String(len);
+          path.style.strokeDasharray = len;
+          path.style.strokeDashoffset = len;
+        }
+
+        function setPathProgress(path, ratio) {
+          const len = parseFloat(path.dataset.len || '220');
+          path.style.strokeDashoffset = (len * (1 - clamp(ratio, 0, 1))).toFixed(2);
+        }
+
+        // Transformation SVG native autour d'un centre (cx, cy)
+        function setGroupScale(el, s) {
+          const cx = parseFloat(el.getAttribute('data-cx') || '400');
+          const cy = parseFloat(el.getAttribute('data-cy') || '200');
+          const sc = clamp(s, 0.001, 1.25);
+          el.setAttribute('transform', 'translate(' + cx + ',' + cy + ') scale(' + sc.toFixed(3) + ') translate(' + (-cx) + ',' + (-cy) + ')');
+          el.setAttribute('opacity', sc > 0.02 ? '1' : '0');
+        }
+
+        let growthStart = performance.now();
+        const growthDuration = 2400; // 2.4 secondes
+        let choreoStart = performance.now();
+        const cycleDuration = 16000; // Boucle continue de 16 secondes
+        let avatarInFront = false;
+        let highlightTimer = null;
+
+        function resetTreeGrowth() {
+          growthStart = performance.now();
+          trunkPaths.forEach(prepPath);
+          branchPaths.forEach(prepPath);
+          bushes.forEach(el => setGroupScale(el, 0.001));
+          leafGroups.forEach(el => setGroupScale(el, 0.001));
+          if (replayBtn) {
+            replayBtn.classList.add('is-growing');
+            replayBtn.textContent = '🌱 Croissance 0%…';
+          }
+        }
+
+        function jumpToWavePose() {
+          // Amène l'avatar au début de la Phase 3 (6.0s : devant l'arbre, face à l'écran, en train de saluer)
+          choreoStart = performance.now() - 6000;
+          if (ctaBubble) {
+            ctaBubble.classList.add('is-highlighted');
+            clearTimeout(highlightTimer);
+            highlightTimer = setTimeout(() => ctaBubble.classList.remove('is-highlighted'), 2600);
+          }
+        }
+
+        // Initialisation immédiate
+        resetTreeGrowth();
+
+        function tick(now) {
+          // 1) Croissance du bonsaï (0 -> 2.4s)
+          const gp = clamp((now - growthStart) / growthDuration, 0, 1);
+          const pct = Math.round(gp * 100);
           if (growthBar) growthBar.style.width = pct + '%';
           if (growthTxt) growthTxt.textContent = pct + '%';
           if (replayBtn) {
-            if (isGrowing && growth < 1) {
-              replayBtn.classList.add('is-growing');
+            if (gp < 1) {
               replayBtn.textContent = '🌱 Croissance ' + pct + '%…';
-            } else {
+            } else if (replayBtn.classList.contains('is-growing')) {
               replayBtn.classList.remove('is-growing');
               replayBtn.textContent = '🌱 Rejouer la croissance';
             }
           }
-        }
 
-        // Interaction glisser-déposer souris & tactile
-        viewport.addEventListener('pointerdown', e => {
-          isDragging = true;
-          lastX = e.clientX;
-          lastY = e.clientY;
-        });
-        window.addEventListener('pointermove', e => {
-          if (!isDragging) return;
-          const dx = e.clientX - lastX;
-          const dy = e.clientY - lastY;
-          lastX = e.clientX;
-          lastY = e.clientY;
-          camAzimuth -= dx * 0.008;
-          camElevation = clamp(camElevation + dy * 0.005, 0.14, 0.90);
-        });
-        window.addEventListener('pointerup', () => { isDragging = false; });
-
-        if (rotateBtn) {
-          rotateBtn.addEventListener('click', () => {
-            autoRotate = !autoRotate;
-            rotateBtn.textContent = autoRotate ? '🔄 Rotation : Auto' : '🔄 Rotation : Pause';
-            rotateBtn.setAttribute('aria-pressed', String(autoRotate));
+          bushes.forEach(el => {
+            const d = parseFloat(el.getAttribute('data-delay') || '0.06');
+            setGroupScale(el, easeOutBack(seg(gp, d, d + 0.18)));
           });
+          const pTrunk = easeOutCubic(seg(gp, 0.12, 0.45));
+          trunkPaths.forEach(p => setPathProgress(p, pTrunk));
+          const pBranch = easeOutCubic(seg(gp, 0.30, 0.56));
+          branchPaths.forEach(p => setPathProgress(p, pBranch));
+          leafGroups.forEach(el => {
+            const d = parseFloat(el.getAttribute('data-delay') || '0.46');
+            setGroupScale(el, easeOutBack(seg(gp, d, Math.min(1, d + 0.24))));
+          });
+
+          // Balancement doux au vent des coussins de feuillage
+          if (canopySway && gp >= 1) {
+            const sway = Math.sin(now * 0.0014) * 1.1;
+            canopySway.setAttribute('transform', 'rotate(' + sway.toFixed(2) + ', 410, 210)');
+          }
+
+          // 2) Chorégraphie continue de l'avatar (boucle 16s)
+          const elapsed = now - choreoStart;
+          const t = ((elapsed % cycleDuration) + cycleDuration) % cycleDuration / 1000; // 0 -> 16s
+
+          let x = 350, y = 292, sc = 0.74, wantFront = false;
+          let walking = false, walkDir = 1, waving = false;
+          let gazeX = 0, headTilt = 0;
+
+          if (t < 3.5) {
+            // Phase 1 (0 -> 3.5s) : DERRIÈRE l'arbre, gauche -> droite, coup d'œil à mi-chemin
+            const u = easeInOut(t / 3.5);
+            x = lerp(350, 595, u);
+            y = lerp(292, 300, u);
+            sc = lerp(0.74, 0.84, u);
+            wantFront = false;
+            walking = true;
+            walkDir = 1;
+            gazeX = (u > 0.38 && u < 0.62) ? 0 : 0.75;
+          } else if (t < 6.0) {
+            // Phase 2 (3.5 -> 6.0s) : DEVANT l'arbre, contournement droit + pas en avant
+            const u = easeInOut((t - 3.5) / 2.5);
+            x = lerp(595, 535, u);
+            y = lerp(300, 352, u);
+            sc = lerp(0.84, 1.06, u);
+            wantFront = true;
+            walking = true;
+            walkDir = -1;
+            gazeX = u > 0.65 ? lerp(-0.5, 0, (u - 0.65) / 0.35) : -0.5;
+          } else if (t < 9.5) {
+            // Phase 3 (6.0 -> 9.5s) : SALUT FACE À L'ÉCRAN (3 grands signes amicaux)
+            x = 535; y = 352; sc = 1.06;
+            wantFront = true;
+            waving = true;
+            gazeX = 0;
+            headTilt = Math.sin((t - 6.0) * 2.4) * 3.5;
+          } else if (t < 12.6) {
+            // Phase 4 (9.5 -> 12.6s) : PROMENADE DEVANT LE TRONC vers la gauche + coup d'œil
+            const u = easeInOut((t - 9.5) / 3.1);
+            x = lerp(535, 345, u);
+            y = lerp(352, 348, u) + Math.sin(u * Math.PI) * 5;
+            sc = lerp(1.06, 1.04, u);
+            wantFront = true;
+            walking = true;
+            walkDir = -1;
+            gazeX = (u > 0.36 && u < 0.64) ? 0 : -0.75;
+          } else if (t < 14.2) {
+            // Phase 5 (12.6 -> 14.2s) : PETIT SALUT À GAUCHE
+            x = 345; y = 348; sc = 1.04;
+            wantFront = true;
+            waving = true;
+            gazeX = 0;
+            headTilt = -3;
+          } else {
+            // Phase 6 (14.2 -> 16.0s) : RETOUR DERRIÈRE L'ARBRE (contournement gauche)
+            const u = easeInOut((t - 14.2) / 1.8);
+            x = lerp(345, 350, u);
+            y = lerp(348, 292, u);
+            sc = lerp(1.04, 0.74, u);
+            wantFront = u < 0.35;
+            walking = true;
+            walkDir = 1;
+            gazeX = 0.55;
+          }
+
+          // Changement de calque UNIQUEMENT lors de la transition
+          if (wantFront !== avatarInFront) {
+            avatarInFront = wantFront;
+            (avatarInFront ? layerFront : layerBehind).appendChild(avatar);
+          }
+
+          // Positionnement et mise à l'échelle de l'avatar (SVG natif)
+          avatar.setAttribute('transform', 'translate(' + x.toFixed(1) + ', ' + y.toFixed(1) + ') scale(' + sc.toFixed(3) + ', ' + sc.toFixed(3) + ')');
+
+          // Cycle de marche / respiration
+          const walkPhase = elapsed * 0.009;
+          const bobY = walking ? -Math.abs(Math.sin(walkPhase)) * 5.5 : Math.sin(elapsed * 0.0024) * -1.4;
+          if (bodyBob) bodyBob.setAttribute('transform', 'translate(0, ' + bobY.toFixed(2) + ')');
+          if (avatarShadow) avatarShadow.setAttribute('rx', (34 * (1 - Math.abs(bobY) * 0.025)).toFixed(1));
+
+          const legSwing = walking ? Math.sin(walkPhase) * 20 * walkDir : 0;
+          if (legLeft) legLeft.setAttribute('transform', 'rotate(' + legSwing.toFixed(1) + ', -11, -60)');
+          if (legRight) legRight.setAttribute('transform', 'rotate(' + (-legSwing).toFixed(1) + ', 11, -60)');
+
+          const leftArmAngle = walking ? -Math.sin(walkPhase) * 16 * walkDir : Math.sin(elapsed * 0.0024) * 2;
+          if (armLeft) armLeft.setAttribute('transform', 'rotate(' + leftArmAngle.toFixed(1) + ', -29, -118)');
+
+          // Bras droit : salut (3 grands signes amicaux) ou marche
+          if (waving) {
+            const wavePhase = (t < 10 ? (t - 6.0) : (t - 12.6)) * Math.PI * 2 * 0.9;
+            const waveOsc = Math.sin(wavePhase) * 20;
+            if (armRightUpper) armRightUpper.setAttribute('transform', 'rotate(' + (-132 + waveOsc * 0.35).toFixed(1) + ', 29, -118)');
+            if (armRightForearm) armRightForearm.setAttribute('transform', 'rotate(' + (-24 + waveOsc * 0.65).toFixed(1) + ', 33, -86)');
+            if (handRight) handRight.setAttribute('transform', 'rotate(' + (waveOsc * 0.85).toFixed(1) + ', 33, -62)');
+            if (layerUi) layerUi.setAttribute('opacity', t < 10 ? '1' : '0.75');
+          } else {
+            const rightArmAngle = walking ? Math.sin(walkPhase) * 16 * walkDir : -Math.sin(elapsed * 0.0024) * 2;
+            if (armRightUpper) armRightUpper.setAttribute('transform', 'rotate(' + rightArmAngle.toFixed(1) + ', 29, -118)');
+            if (armRightForearm) armRightForearm.setAttribute('transform', 'rotate(0, 33, -86)');
+            if (handRight) handRight.setAttribute('transform', 'rotate(0, 33, -62)');
+            if (layerUi) layerUi.setAttribute('opacity', '0');
+          }
+
+          // Tête, regard & clignement naturel toutes les ~3,5s
+          if (headGroup) headGroup.setAttribute('transform', 'rotate(' + headTilt.toFixed(1) + ', 0, -134)');
+          if (faceFeatures) faceFeatures.setAttribute('transform', 'translate(' + (gazeX * 3.8).toFixed(1) + ', 0)');
+          if (pupilsGroup) pupilsGroup.setAttribute('transform', 'translate(' + (gazeX * 2.2).toFixed(1) + ', 0)');
+          if (eyelidsGroup) {
+            const blink = (elapsed % 3500);
+            eyelidsGroup.setAttribute('opacity', (blink > 3330 && blink < 3460) ? '1' : '0');
+          }
+
+          requestAnimationFrame(tick);
         }
 
-        // Callbacks de contrôle de la scène
-        let resetTreeScales = null;
-        let forceCatToGround = null;
-        let triggerCatAction = null;
+        requestAnimationFrame(tick);
 
-        function startGrowthAnimation() {
-          growth = 0;
-          isGrowing = true;
-          if (typeof resetTreeScales === 'function') resetTreeScales();
-          if (typeof forceCatToGround === 'function') forceCatToGround();
-          updateGrowthUI();
-        }
-
+        // Boutons & interactions
         if (replayBtn) {
           replayBtn.addEventListener('click', () => {
-            autoStarted = true;
-            startGrowthAnimation();
+            resetTreeGrowth();
+            choreoStart = performance.now();
           });
         }
-
-        if (catActionBtn) {
-          catActionBtn.addEventListener('click', () => {
-            if (typeof triggerCatAction === 'function') triggerCatAction();
+        if (waveNowBtn) {
+          waveNowBtn.addEventListener('click', () => {
+            jumpToWavePose();
+            showToast('👋 Bonjour ! N\'hésitez pas à m\'écrire ou à planifier un appel.');
           });
         }
+        avatar.addEventListener('click', () => {
+          jumpToWavePose();
+          showToast('👋 Bonjour ! Parlons de vos projets Agile ou Change.');
+        });
 
-        // Déclenchement automatique dès l'entrée dans le viewport + secours scroll
-        function checkAutoStart() {
-          if (autoStarted || !sectionEl) return;
-          const rect = sectionEl.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
-            autoStarted = true;
-            startGrowthAnimation();
-          }
+        const subjectInput = document.getElementById('mailSubject');
+        if (msgBtn) {
+          msgBtn.addEventListener('click', () => {
+            if (subjectInput) subjectInput.value = 'Nouveau message via CV online';
+            openModal();
+          });
         }
-
-        if ('IntersectionObserver' in window && sectionEl) {
-          const obs = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-              if (entry.isIntersecting && !autoStarted) {
-                autoStarted = true;
-                startGrowthAnimation();
-              }
-            });
-          }, { threshold: 0.05 });
-          obs.observe(sectionEl);
+        if (callBtn) {
+          callBtn.addEventListener('click', () => {
+            if (subjectInput) subjectInput.value = "Demande d'appel téléphonique / visio";
+            openModal();
+          });
         }
-        window.addEventListener('scroll', checkAutoStart, { passive: true });
-        setTimeout(checkAutoStart, 350);
-
-        /* ====================================================================
-           MOTEUR A : THREE.JS 3D STYLE PIXAR (ARBRE + CHAT ROUX EXPRESSIF)
-           ==================================================================== */
-        if (typeof window.THREE !== 'undefined') {
-          if (engineBadge) engineBadge.textContent = 'WebGL 3D · Style Pixar';
-
-          const THREE = window.THREE;
-          const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-          renderer.shadowMap.enabled = true;
-          renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-          renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.08;
-
-          const scene = new THREE.Scene();
-          const camera = new THREE.PerspectiveCamera(40, viewport.clientWidth / viewport.clientHeight, 0.1, 100);
-
-          // Éclairage 3 points style Pixar (Chaud / Rim Bleu-Ciel / Hemisphere)
-          const hemiLight = new THREE.HemisphereLight(0xbae6fd, 0x1e293b, 0.9);
-          scene.add(hemiLight);
-
-          const keyLight = new THREE.DirectionalLight(0xfff4d6, 1.35);
-          keyLight.position.set(7, 12, 7);
-          keyLight.castShadow = true;
-          keyLight.shadow.mapSize.width = 1024;
-          keyLight.shadow.mapSize.height = 1024;
-          keyLight.shadow.camera.near = 1;
-          keyLight.shadow.camera.far = 30;
-          const dCam = 6.5;
-          keyLight.shadow.camera.left = -dCam;
-          keyLight.shadow.camera.right = dCam;
-          keyLight.shadow.camera.top = dCam;
-          keyLight.shadow.camera.bottom = -dCam;
-          keyLight.shadow.bias = -0.0005;
-          scene.add(keyLight);
-
-          const rimLight = new THREE.PointLight(0x38bdf8, 0.95, 20);
-          rimLight.position.set(-6, 5.5, -5.5);
-          scene.add(rimLight);
-
-          const fillLight = new THREE.PointLight(0xfde68a, 0.45, 16);
-          fillLight.position.set(4, 2.5, -4);
-          scene.add(fillLight);
-
-          // ---------------- DIORAMA PIXAR BOMBÉ ----------------
-          const islandGroup = new THREE.Group();
-          scene.add(islandGroup);
-
-          const grassMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.78, metalness: 0.02 });
-          const soilMat = new THREE.MeshStandardMaterial({ color: 0x6b4226, roughness: 0.92 });
-          const pebbleMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85 });
-
-          // Colline d'herbe douce bombée
-          const grassDome = new THREE.Mesh(new THREE.SphereGeometry(4.45, 36, 18, 0, Math.PI * 2, 0, Math.PI * 0.24), grassMat);
-          grassDome.scale.set(1, 0.42, 1);
-          grassDome.position.y = -1.32;
-          grassDome.receiveShadow = true;
-          islandGroup.add(grassDome);
-
-          const grassRim = new THREE.Mesh(new THREE.CylinderGeometry(4.35, 4.15, 0.34, 36), grassMat);
-          grassRim.position.y = -0.18;
-          grassRim.receiveShadow = true;
-          islandGroup.add(grassRim);
-
-          const islandSoil = new THREE.Mesh(new THREE.CylinderGeometry(4.08, 2.65, 0.82, 32), soilMat);
-          islandSoil.position.y = -0.76;
-          islandGroup.add(islandSoil);
-
-          const glowRingMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.42 });
-          const glowRing = new THREE.Mesh(new THREE.TorusGeometry(4.42, 0.032, 10, 64), glowRingMat);
-          glowRing.rotation.x = Math.PI / 2;
-          glowRing.position.y = -0.02;
-          islandGroup.add(glowRing);
-
-          // Galets ronds, touffes d'herbe et petites fleurs Pixar
-          for (let i = 0; i < 10; i++) {
-            const a = (i / 10) * Math.PI * 2 + 0.25;
-            const r = 2.75 + (i % 3) * 0.5;
-            const rock = new THREE.Mesh(new THREE.SphereGeometry(0.14 + (i % 3) * 0.04, 10, 8), pebbleMat);
-            rock.position.set(Math.cos(a) * r, 0.04, Math.sin(a) * r);
-            rock.scale.set(1.25, 0.58, 0.95);
-            rock.castShadow = true;
-            rock.receiveShadow = true;
-            islandGroup.add(rock);
-          }
-
-          const tuftMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.72 });
-          const flowerColors = [0xf43f5e, 0xfbbf24, 0x38bdf8, 0xfb7185];
-          for (let i = 0; i < 18; i++) {
-            const a = (i / 18) * Math.PI * 2;
-            const r = 1.65 + (i % 4) * 0.62;
-            const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.26, 6), tuftMat);
-            tuft.position.set(Math.cos(a) * r, 0.11, Math.sin(a) * r);
-            tuft.rotation.z = (Math.random() - 0.5) * 0.35;
-            islandGroup.add(tuft);
-
-            if (i % 3 === 0) {
-              const fl = new THREE.Mesh(
-                new THREE.SphereGeometry(0.065, 8, 8),
-                new THREE.MeshStandardMaterial({ color: flowerColors[i % flowerColors.length], roughness: 0.45 })
-              );
-              fl.position.set(Math.cos(a + 0.12) * (r + 0.15), 0.09, Math.sin(a + 0.12) * (r + 0.15));
-              islandGroup.add(fl);
-            }
-          }
-
-          // ---------------- ARBRE 3D PIXAR HIÉRARCHIQUE ----------------
-          const treeGroup = new THREE.Group();
-          scene.add(treeGroup);
-
-          const barkMat = new THREE.MeshStandardMaterial({ color: 0x7c4a2d, roughness: 0.86, metalness: 0.03 });
-          const barkDarkMat = new THREE.MeshStandardMaterial({ color: 0x5c341d, roughness: 0.9 });
-
-          // 1) Racines épaisses et arrondies
-          const roots = [];
-          for (let i = 0; i < 6; i++) {
-            const ang = (i / 6) * Math.PI * 2 + 0.18;
-            const rootPivot = new THREE.Group();
-            rootPivot.rotation.y = ang;
-            const rootCurve = new THREE.CatmullRomCurve3([
-              new THREE.Vector3(0, 0.35, 0),
-              new THREE.Vector3(0.48, 0.18, 0),
-              new THREE.Vector3(1.12, -0.04, 0)
-            ]);
-            const rootMesh = new THREE.Mesh(new THREE.TubeGeometry(rootCurve, 10, 0.14, 8, false), barkDarkMat);
-            rootMesh.castShadow = true;
-            rootMesh.receiveShadow = true;
-            rootPivot.add(rootMesh);
-            rootPivot.scale.setScalar(0.001);
-            treeGroup.add(rootPivot);
-            roots.push(rootPivot);
-          }
-
-          // 2) Tronc sculptural organique (4 segments empilés légèrement courbés)
-          const trunkSegments = [];
-          const trunkSpecs = [
-            { y: 0.0, h: 1.05, rBot: 0.46, rTop: 0.37, leanX: 0.05, leanZ: 0.02 },
-            { y: 0.96, h: 1.05, rBot: 0.37, rTop: 0.30, leanX: -0.06, leanZ: 0.03 },
-            { y: 1.92, h: 1.05, rBot: 0.30, rTop: 0.23, leanX: 0.05, leanZ: -0.04 },
-            { y: 2.88, h: 0.98, rBot: 0.23, rTop: 0.15, leanX: -0.02, leanZ: 0.02 }
-          ];
-          trunkSpecs.forEach((sp, idx) => {
-            const pivot = new THREE.Group();
-            pivot.position.set(0, sp.y, 0);
-            const cyl = new THREE.Mesh(new THREE.CylinderGeometry(sp.rTop, sp.rBot, sp.h, 14), idx % 2 === 0 ? barkMat : barkDarkMat);
-            cyl.position.y = sp.h / 2;
-            cyl.castShadow = true;
-            cyl.receiveShadow = true;
-            pivot.add(cyl);
-            pivot.rotation.z = sp.leanX;
-            pivot.rotation.x = sp.leanZ;
-            pivot.scale.setScalar(0.001);
-            treeGroup.add(pivot);
-            trunkSegments.push(pivot);
-          });
-
-          function createLimbMesh(startVec, endVec, rBot, rTop, mat) {
-            const dir = new THREE.Vector3().subVectors(endVec, startVec);
-            const len = dir.length();
-            const pivot = new THREE.Group();
-            pivot.position.copy(startVec);
-
-            const geom = new THREE.CylinderGeometry(rTop, rBot, len, 10);
-            geom.translate(0, len / 2, 0);
-            const mesh = new THREE.Mesh(geom, mat);
-            mesh.castShadow = true;
-            mesh.receiveShadow = true;
-            pivot.add(mesh);
-
-            pivot.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
-            pivot.scale.setScalar(0.001);
-            return pivot;
-          }
-
-          // 3) 6 Branches principales (les 3 premières accessibles et stockées pour le chat)
-          const branchData = [];
-          const branchSpecs = [
-            { y: 2.02, ang: 0.3, len: 1.92, rise: 0.62, rBot: 0.16, rTop: 0.075 },
-            { y: 2.38, ang: 2.35, len: 1.95, rise: 0.74, rBot: 0.15, rTop: 0.075 },
-            { y: 2.72, ang: 4.35, len: 1.85, rise: 0.70, rBot: 0.14, rTop: 0.07 },
-            { y: 3.05, ang: 1.35, len: 1.65, rise: 0.80, rBot: 0.13, rTop: 0.06 },
-            { y: 3.30, ang: 3.45, len: 1.55, rise: 0.78, rBot: 0.12, rTop: 0.055 },
-            { y: 3.52, ang: 5.45, len: 1.42, rise: 0.82, rBot: 0.11, rTop: 0.05 }
-          ];
-
-          const subBranches = [];
-          const foliageClusters = [];
-
-          // Palette feuillage Pixar moelleux (vert émeraude, vert pomme, vert forêt, reflets bleu clair)
-          const leafPalette = [0x10b981, 0x22c55e, 0x059669, 0x34d399, 0x38bdf8];
-          const leafMats = leafPalette.map(col => new THREE.MeshStandardMaterial({ color: col, roughness: 0.62, metalness: 0.02 }));
-          const blossomMats = [
-            new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.42, emissive: 0x7f1d1d, emissiveIntensity: 0.2 }),
-            new THREE.MeshStandardMaterial({ color: 0xfb7185, roughness: 0.42, emissive: 0x881337, emissiveIntensity: 0.2 })
-          ];
-
-          function addPuffyCloud(centerVec, baseRadius, matIdx, delay) {
-            const cloud = new THREE.Group();
-            cloud.position.copy(centerVec);
-            const offsets = [
-              [0, 0, 0, 1.0],
-              [0.42, 0.15, 0.25, 0.72],
-              [-0.38, 0.12, -0.22, 0.68],
-              [0.12, 0.38, -0.18, 0.65]
-            ];
-            offsets.forEach((o, k) => {
-              const puff = new THREE.Mesh(
-                new THREE.SphereGeometry(baseRadius * o[3], 14, 12),
-                leafMats[(matIdx + k) % leafMats.length]
-              );
-              puff.position.set(o[0] * baseRadius, o[1] * baseRadius, o[2] * baseRadius);
-              puff.castShadow = true;
-              puff.receiveShadow = true;
-              cloud.add(puff);
-            });
-            cloud.scale.setScalar(0.001);
-            treeGroup.add(cloud);
-            foliageClusters.push({ mesh: cloud, basePos: centerVec.clone(), phase: matIdx * 1.4, delay: delay });
-          }
-
-          branchSpecs.forEach((bs, idx) => {
-            const start = new THREE.Vector3(Math.cos(bs.ang) * 0.15, bs.y, Math.sin(bs.ang) * 0.15);
-            const end = new THREE.Vector3(Math.cos(bs.ang) * bs.len, bs.y + bs.rise, Math.sin(bs.ang) * bs.len);
-            const limb = createLimbMesh(start, end, bs.rBot, bs.rTop, barkMat);
-            treeGroup.add(limb);
-
-            branchData.push({ start: start, end: end, angle: bs.ang, mesh: limb, index: idx });
-
-            // 2 sous-branches + nuages de feuillage
-            for (let s = -1; s <= 1; s += 2) {
-              const mid = new THREE.Vector3().lerpVectors(start, end, 0.56);
-              const subAng = bs.ang + s * 0.58;
-              const subEnd = new THREE.Vector3(mid.x + Math.cos(subAng) * 0.82, mid.y + 0.52, mid.z + Math.sin(subAng) * 0.82);
-              const subLimb = createLimbMesh(mid, subEnd, bs.rTop * 0.82, 0.035, barkDarkMat);
-              treeGroup.add(subLimb);
-              subBranches.push(subLimb);
-
-              addPuffyCloud(subEnd, 0.52, idx + (s > 0 ? 1 : 2), 0.60 + idx * 0.03);
-            }
-
-            // Nuage de feuillage au bout de la branche
-            addPuffyCloud(end, 0.68, idx, 0.56 + idx * 0.03);
-
-            // Fleurs / bourgeons rouge vermillon & rose-corail
-            const bud = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 10), blossomMats[idx % 2]);
-            const budPos = end.clone().add(new THREE.Vector3(Math.cos(bs.ang) * 0.48, 0.36, Math.sin(bs.ang) * 0.48));
-            bud.position.copy(budPos);
-            bud.scale.setScalar(0.001);
-            treeGroup.add(bud);
-            foliageClusters.push({ mesh: bud, basePos: budPos, phase: idx * 2.2, delay: 0.78 + idx * 0.02 });
-          });
-
-          // Couronne sommitale généreuse
-          addPuffyCloud(new THREE.Vector3(0, 4.35, 0), 0.92, 0, 0.64);
-
-          // Fonction de réinitialisation immédiate de toutes les échelles à 0.001
-          resetTreeScales = function () {
-            roots.forEach(r => r.scale.setScalar(0.001));
-            trunkSegments.forEach(s => s.scale.setScalar(0.001));
-            branchData.forEach(b => b.mesh.scale.setScalar(0.001));
-            subBranches.forEach(sb => sb.scale.setScalar(0.001));
-            foliageClusters.forEach(fc => fc.mesh.scale.setScalar(0.001));
-          };
-
-          // Lucioles / particules lumineuses flottantes
-          const fireflies = [];
-          const fireflyMat = new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.85 });
-          for (let i = 0; i < 18; i++) {
-            const ff = new THREE.Mesh(new THREE.SphereGeometry(0.048, 8, 8), fireflyMat);
-            const r = 1.4 + Math.random() * 2.7;
-            const a = Math.random() * Math.PI * 2;
-            ff.position.set(Math.cos(a) * r, 0.75 + Math.random() * 3.7, Math.sin(a) * r);
-            ff.userData = { a: a, r: r, y0: ff.position.y, spd: 0.35 + Math.random() * 0.55 };
-            scene.add(ff);
-            fireflies.push(ff);
-          }
-
-          // Particules d'herbe/poussière lors de la course du chat
-          const dustPool = [];
-          const dustMat = new THREE.MeshBasicMaterial({ color: 0x86efac, transparent: true, opacity: 0.65 });
-          for (let i = 0; i < 12; i++) {
-            const d = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 6), dustMat.clone());
-            d.visible = false;
-            d.userData = { life: 0, vx: 0, vy: 0, vz: 0 };
-            scene.add(d);
-            dustPool.push(d);
-          }
-          let dustIdx = 0;
-          function spawnDust(pos) {
-            const d = dustPool[dustIdx % dustPool.length];
-            dustIdx++;
-            d.visible = true;
-            d.position.set(pos.x, 0.06, pos.z);
-            d.scale.setScalar(1);
-            d.material.opacity = 0.65;
-            d.userData = { life: 0.45, vx: (Math.random() - 0.5) * 0.8, vy: 0.6 + Math.random() * 0.5, vz: (Math.random() - 0.5) * 0.8 };
-          }
-
-          // ---------------- CHAT ROUX 3D STYLE PIXAR ----------------
-          const catGroup = new THREE.Group();
-          scene.add(catGroup);
-
-          const catBodyPivot = new THREE.Group();
-          catGroup.add(catBodyPivot);
-
-          const furOrange = new THREE.MeshStandardMaterial({ color: 0xf08532, roughness: 0.58 });
-          const furStripe = new THREE.MeshStandardMaterial({ color: 0xb54812, roughness: 0.68 });
-          const furCream = new THREE.MeshStandardMaterial({ color: 0xfff2dc, roughness: 0.62 });
-          const pinkSoft = new THREE.MeshStandardMaterial({ color: 0xfda4af, roughness: 0.45 });
-          const eyeGreen = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.15, emissive: 0x059669, emissiveIntensity: 0.35 });
-          const pupilDark = new THREE.MeshBasicMaterial({ color: 0x090d16 });
-          const specWhite = new THREE.MeshBasicMaterial({ color: 0xffffff });
-
-          // Corps souple Pixar
-          const torso = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 14), furOrange);
-          torso.scale.set(0.95, 0.84, 1.52);
-          torso.position.set(0, 0.28, 0);
-          torso.castShadow = true;
-          catBodyPivot.add(torso);
-
-          const belly = new THREE.Mesh(new THREE.SphereGeometry(0.19, 14, 12), furCream);
-          belly.scale.set(0.9, 0.62, 1.32);
-          belly.position.set(0, 0.20, 0.03);
-          catBodyPivot.add(belly);
-
-          // Bandes tigrées sur le dos
-          [-0.14, 0, 0.14].forEach(zOff => {
-            const stripe = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.025, 6, 16, Math.PI), furStripe);
-            stripe.position.set(0, 0.29, zOff);
-            catBodyPivot.add(stripe);
-          });
-
-          // Tête ronde légèrement plus grande (proportions Pixar)
-          const headGroup = new THREE.Group();
-          headGroup.position.set(0, 0.44, 0.34);
-          catBodyPivot.add(headGroup);
-
-          const headSphere = new THREE.Mesh(new THREE.SphereGeometry(0.225, 18, 16), furOrange);
-          headSphere.scale.set(1.06, 0.96, 1.0);
-          headSphere.castShadow = true;
-          headGroup.add(headSphere);
-
-          // Joues rebondies crème & museau
-          [-1, 1].forEach(side => {
-            const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 10), furCream);
-            cheek.position.set(side * 0.075, -0.055, 0.165);
-            headGroup.add(cheek);
-          });
-
-          const nose = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 10), pinkSoft);
-          nose.position.set(0, -0.02, 0.232);
-          headGroup.add(nose);
-
-          // Grandes oreilles pointues-arrondies + Grands yeux verts émeraude avec double reflet
-          const eyeGroups = [];
-          const earGroups = [];
-          [-1, 1].forEach(side => {
-            const earPivot = new THREE.Group();
-            earPivot.position.set(side * 0.13, 0.18, 0.02);
-            earPivot.rotation.z = -side * 0.26;
-            const earOut = new THREE.Mesh(new THREE.ConeGeometry(0.078, 0.165, 8), furOrange);
-            earPivot.add(earOut);
-            const earIn = new THREE.Mesh(new THREE.ConeGeometry(0.046, 0.11, 8), pinkSoft);
-            earIn.position.set(0, -0.01, 0.032);
-            earPivot.add(earIn);
-            headGroup.add(earPivot);
-            earGroups.push(earPivot);
-
-            // Œil Pixar brillant + double reflet spéculaire
-            const eGroup = new THREE.Group();
-            eGroup.position.set(side * 0.088, 0.032, 0.175);
-            const iris = new THREE.Mesh(new THREE.SphereGeometry(0.052, 14, 12), eyeGreen);
-            eGroup.add(iris);
-            const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.031, 12, 10), pupilDark);
-            pupil.position.set(0, 0, 0.03);
-            eGroup.add(pupil);
-            const glint1 = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 8), specWhite);
-            glint1.position.set(side * 0.014, 0.018, 0.048);
-            eGroup.add(glint1);
-            const glint2 = new THREE.Mesh(new THREE.SphereGeometry(0.007, 6, 6), specWhite);
-            glint2.position.set(-side * 0.012, -0.012, 0.05);
-            eGroup.add(glint2);
-            headGroup.add(eGroup);
-            eyeGroups.push(eGroup);
-
-            // Moustaches fines
-            for (let w = -1; w <= 1; w++) {
-              const whisk = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.007, 0.007), specWhite);
-              whisk.position.set(side * 0.15, -0.045 + w * 0.018, 0.17);
-              whisk.rotation.z = side * w * 0.14;
-              headGroup.add(whisk);
-            }
-          });
-
-          // 4 Pattes articulées avec bouts blancs/crème
-          function makeLeg(x, z) {
-            const pivot = new THREE.Group();
-            pivot.position.set(x, 0.22, z);
-            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.038, 0.22, 10), furOrange);
-            leg.position.y = -0.10;
-            leg.castShadow = true;
-            pivot.add(leg);
-            const paw = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), furCream);
-            paw.position.set(0, -0.20, 0.022);
-            pivot.add(paw);
-            catBodyPivot.add(pivot);
-            return pivot;
-          }
-          const legFL = makeLeg(-0.125, 0.20);
-          const legFR = makeLeg(0.125, 0.20);
-          const legBL = makeLeg(-0.125, -0.20);
-          const legBR = makeLeg(0.125, -0.20);
-
-          // Queue articulée en 4 segments courbés rayés roux/crème
-          const tailSegments = [];
-          let parentTail = catBodyPivot;
-          for (let t = 0; t < 4; t++) {
-            const segPivot = new THREE.Group();
-            segPivot.position.set(0, t === 0 ? 0.30 : 0.14, t === 0 ? -0.34 : -0.06);
-            const segMat = t === 3 ? furCream : (t % 2 === 1 ? furStripe : furOrange);
-            const segMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.028 - t * 0.003, 0.038 - t * 0.004, 0.16, 8), segMat);
-            segMesh.position.set(0, 0.07, -0.03);
-            segMesh.rotation.x = -0.52 + t * 0.14;
-            segPivot.add(segMesh);
-            parentTail.add(segPivot);
-            tailSegments.push(segPivot);
-            parentTail = segPivot;
-          }
-
-          // ---------------- MACHINE À ÉTATS ALÉATOIRE PERPÉTUELLE ----------------
-          const accessibleBranches = branchData.slice(0, 3);
-          const catAI = {
-            state: 'RUN_AROUND',
-            angle: 0.4,
-            radius: 2.85,
-            targetRadius: 2.85,
-            dir: 1,
-            speed: 1.65,
-            timer: 3.5,
-            stride: 0,
-            climbY: 0,
-            targetBranch: accessibleBranches[0],
-            branchT: 0,
-            branchPhase: 'OUT',
-            pauseTimer: 0,
-            leapStart: new THREE.Vector3(),
-            leapEnd: new THREE.Vector3(),
-            leapT: 0,
-            blinkTimer: 2.5,
-            dustTimer: 0,
-            squash: 1
-          };
-
-          function setCatStatus(label) {
-            if (catBadge && catBadge.textContent !== label) catBadge.textContent = label;
-          }
-
-          // Si on clique sur "Rejouer la croissance" alors que le chat est en haut
-          forceCatToGround = function () {
-            if (catAI.state !== 'RUN_AROUND' && catAI.state !== 'LEAP_DOWN') {
-              catAI.state = 'LEAP_DOWN';
-              catAI.leapStart.copy(catGroup.position);
-              const landAng = catAI.angle + 0.5;
-              const landR = 2.9;
-              catAI.leapEnd.set(Math.cos(landAng) * landR, 0, Math.sin(landAng) * landR);
-              catAI.angle = landAng;
-              catAI.radius = landR;
-              catAI.targetRadius = landR;
-              catAI.leapT = 0;
-              catBodyPivot.rotation.set(0, 0, 0);
-              setCatStatus('⚡ Saute au sol');
-            } else {
-              catAI.timer = 4.5;
-            }
-          };
-
-          // Bouton secondaire "🐾 Action du chat"
-          triggerCatAction = function () {
-            if (catAI.state === 'RUN_AROUND') {
-              if (growth >= 0.75) {
-                catAI.state = 'APPROACH_TRUNK';
-                catAI.targetBranch = accessibleBranches[Math.floor(Math.random() * accessibleBranches.length)];
-                showToast('Le chat fonce grimper dans l\'arbre !');
-              } else {
-                catAI.dir = -catAI.dir;
-                catAI.speed = 2.1;
-                showToast('L\'arbre pousse encore : le chat change de sens !');
-              }
-            } else {
-              forceCatToGround();
-              showToast('Le chat bondit vers l\'herbe !');
-            }
-          };
-
-          function updateCatAI(dt, elapsed) {
-            // Clignement naturel aléatoire des yeux & frémissement des oreilles
-            catAI.blinkTimer -= dt;
-            const blinking = catAI.blinkTimer < 0 && catAI.blinkTimer > -0.14;
-            if (catAI.blinkTimer <= -0.14) catAI.blinkTimer = 2.2 + Math.random() * 3.2;
-            eyeGroups.forEach(eg => { eg.scale.y = blinking ? 0.12 : 1.0; });
-            earGroups.forEach((er, idx) => {
-              er.rotation.x = Math.sin(elapsed * 4.5 + idx * 2) * 0.08;
-            });
-
-            // Retour souple du squash & stretch
-            catAI.squash += (1 - catAI.squash) * Math.min(1, dt * 8);
-            catBodyPivot.scale.set(2 - catAI.squash, catAI.squash, 2 - catAI.squash);
-
-            const isPaused = (catAI.state === 'BRANCH_EXPLORE' && catAI.branchPhase === 'PAUSE');
-            const strideSpeed = isPaused ? 0 : (catAI.state === 'CLIMB_UP' || catAI.state === 'CLIMB_DOWN' ? 17 : 13.5);
-            catAI.stride += dt * strideSpeed;
-
-            const swing = strideSpeed > 0 ? Math.sin(catAI.stride) * 0.68 : 0;
-            legFL.rotation.x = swing;
-            legBR.rotation.x = swing;
-            legFR.rotation.x = -swing;
-            legBL.rotation.x = -swing;
-
-            // Ondulation fluide des 4 segments de la queue
-            tailSegments.forEach((seg, i) => {
-              seg.rotation.y = Math.sin(elapsed * 5.2 - i * 0.55) * (0.28 + i * 0.08);
-              seg.rotation.z = Math.cos(elapsed * 4.0 - i * 0.45) * 0.12;
-            });
-
-            if (catAI.state === 'RUN_AROUND') {
-              setCatStatus('🐾 Court autour de l\'arbre');
-              catAI.radius += (catAI.targetRadius - catAI.radius) * Math.min(1, dt * 2.4);
-              catAI.angle += catAI.dir * (catAI.speed / catAI.radius) * dt;
-              const x = Math.cos(catAI.angle) * catAI.radius;
-              const z = Math.sin(catAI.angle) * catAI.radius;
-              const bounce = Math.abs(Math.sin(catAI.stride)) * 0.11;
-
-              catGroup.position.set(x, bounce, z);
-              const heading = Math.atan2(catAI.dir * Math.cos(catAI.angle), -catAI.dir * Math.sin(catAI.angle));
-              catGroup.rotation.set(0, heading, 0);
-              catBodyPivot.rotation.set(0, 0, -catAI.dir * 0.16);
-              headGroup.rotation.set(0, Math.sin(elapsed * 2.2) * 0.14, 0);
-
-              catAI.dustTimer -= dt;
-              if (catAI.dustTimer <= 0) {
-                spawnDust(catGroup.position);
-                catAI.dustTimer = 0.22;
-              }
-
-              catAI.timer -= dt;
-              if (catAI.timer <= 0) {
-                if (growth >= 0.85 && Math.random() < 0.62) {
-                  catAI.state = 'APPROACH_TRUNK';
-                  catAI.targetBranch = accessibleBranches[Math.floor(Math.random() * accessibleBranches.length)];
-                } else {
-                  catAI.dir = Math.random() < 0.45 ? -catAI.dir : catAI.dir;
-                  catAI.targetRadius = 2.4 + Math.random() * 1.2;
-                  catAI.speed = 1.35 + Math.random() * 0.9;
-                  catAI.timer = 3.0 + Math.random() * 3.0;
-                }
-              }
-            }
-            else if (catAI.state === 'APPROACH_TRUNK') {
-              setCatStatus('🐾 Vise le tronc');
-              catAI.radius += (0.48 - catAI.radius) * Math.min(1, dt * 3.4);
-              const x = Math.cos(catAI.angle) * catAI.radius;
-              const z = Math.sin(catAI.angle) * catAI.radius;
-              catGroup.position.set(x, Math.abs(Math.sin(catAI.stride)) * 0.06, z);
-              catGroup.lookAt(0, 0.35, 0);
-              catBodyPivot.rotation.set(0, 0, 0);
-              headGroup.rotation.set(-0.35, 0, 0);
-
-              if (catAI.radius <= 0.56) {
-                catAI.state = 'CLIMB_UP';
-                catAI.climbY = 0.28;
-                headGroup.rotation.set(0, 0, 0);
-              }
-            }
-            else if (catAI.state === 'CLIMB_UP') {
-              setCatStatus('🧗 Grimpe le long du tronc');
-              const targetY = catAI.targetBranch ? catAI.targetBranch.start.y : 2.3;
-              catAI.climbY += dt * 1.45;
-              catAI.angle += dt * 0.95;
-              const trunkR = 0.44 - (catAI.climbY / 4.2) * 0.17;
-              catGroup.position.set(Math.cos(catAI.angle) * trunkR, catAI.climbY, Math.sin(catAI.angle) * trunkR);
-              catGroup.lookAt(0, catAI.climbY + 0.1, 0);
-              catBodyPivot.rotation.set(-Math.PI / 2.15, 0, 0);
-
-              if (catAI.climbY >= targetY) {
-                catAI.state = 'BRANCH_EXPLORE';
-                catAI.branchT = 0.08;
-                catAI.branchPhase = 'OUT';
-                catBodyPivot.rotation.set(0, 0, 0);
-              }
-            }
-            else if (catAI.state === 'BRANCH_EXPLORE') {
-              const br = catAI.targetBranch || accessibleBranches[0];
-              if (catAI.branchPhase === 'OUT') {
-                setCatStatus('🌿 Explore une branche');
-                catAI.branchT += dt * 0.45;
-                const pos = new THREE.Vector3().lerpVectors(br.start, br.end, clamp(catAI.branchT, 0, 0.85));
-                pos.y += 0.11;
-                catGroup.position.copy(pos);
-                catGroup.lookAt(br.end.x, br.end.y + 0.11, br.end.z);
-                if (catAI.branchT >= 0.82) {
-                  catAI.branchPhase = 'PAUSE';
-                  catAI.pauseTimer = 1.5 + Math.random() * 1.5;
-                }
-              } else if (catAI.branchPhase === 'PAUSE') {
-                setCatStatus('🌿 Observe depuis la branche');
-                headGroup.rotation.y = Math.sin(elapsed * 3.0) * 0.52;
-                catAI.pauseTimer -= dt;
-                if (catAI.pauseTimer <= 0) {
-                  headGroup.rotation.y = 0;
-                  if (Math.random() < 0.65) {
-                    catAI.state = 'LEAP_DOWN';
-                    catAI.leapStart.copy(catGroup.position);
-                    const landAng = br.angle + (Math.random() - 0.5) * 0.8;
-                    const landR = 2.5 + Math.random() * 1.0;
-                    catAI.leapEnd.set(Math.cos(landAng) * landR, 0, Math.sin(landAng) * landR);
-                    catAI.angle = landAng;
-                    catAI.radius = landR;
-                    catAI.targetRadius = landR;
-                    catAI.leapT = 0;
-                  } else {
-                    catAI.branchPhase = 'BACK';
-                  }
-                }
-              } else if (catAI.branchPhase === 'BACK') {
-                setCatStatus('🌿 Revient vers le tronc');
-                catAI.branchT -= dt * 0.5;
-                const pos = new THREE.Vector3().lerpVectors(br.start, br.end, clamp(catAI.branchT, 0.05, 0.85));
-                pos.y += 0.11;
-                catGroup.position.copy(pos);
-                catGroup.lookAt(br.start.x, br.start.y + 0.11, br.start.z);
-                if (catAI.branchT <= 0.08) {
-                  catAI.state = 'CLIMB_DOWN';
-                  catAI.climbY = br.start.y;
-                }
-              }
-            }
-            else if (catAI.state === 'CLIMB_DOWN') {
-              setCatStatus('🧗 Redescend du tronc');
-              catAI.climbY -= dt * 1.5;
-              catAI.angle -= dt * 0.75;
-              const trunkR = 0.45 - (Math.max(0, catAI.climbY) / 4.2) * 0.17;
-              catGroup.position.set(Math.cos(catAI.angle) * trunkR, Math.max(0, catAI.climbY), Math.sin(catAI.angle) * trunkR);
-              catGroup.lookAt(0, Math.max(0, catAI.climbY), 0);
-              catBodyPivot.rotation.set(Math.PI / 2.25, 0, 0);
-
-              if (catAI.climbY <= 0.12) {
-                catAI.state = 'RUN_AROUND';
-                catAI.radius = 0.65;
-                catAI.targetRadius = 2.5 + Math.random() * 1.0;
-                catAI.dir = Math.random() < 0.5 ? 1 : -1;
-                catAI.timer = 3.0 + Math.random() * 3.0;
-                catBodyPivot.rotation.set(0, 0, 0);
-              }
-            }
-            else if (catAI.state === 'LEAP_DOWN') {
-              setCatStatus('⚡ Saute au sol');
-              catAI.leapT += dt * 1.15;
-              const t = clamp(catAI.leapT, 0, 1);
-              const pos = new THREE.Vector3().lerpVectors(catAI.leapStart, catAI.leapEnd, t);
-              pos.y += Math.sin(t * Math.PI) * 1.45;
-              catGroup.position.copy(pos);
-              catGroup.lookAt(catAI.leapEnd.x, 0.1, catAI.leapEnd.z);
-              catBodyPivot.rotation.set((t - 0.4) * 0.95, 0, 0);
-
-              if (t >= 1) {
-                catAI.squash = 0.72; // Amorti Pixar à l'atterrissage
-                spawnDust(catAI.leapEnd);
-                catAI.state = 'RUN_AROUND';
-                catAI.dir = Math.random() < 0.5 ? 1 : -1;
-                catAI.timer = 3.0 + Math.random() * 3.0;
-                catBodyPivot.rotation.set(0, 0, 0);
-              }
-            }
-          }
-
-          // Synchronisation éclairage 3D avec le thème Clair / Sombre
-          sync3DLighting = function (isDark) {
-            if (isDark) {
-              hemiLight.color.setHex(0x93c5fd);
-              hemiLight.groundColor.setHex(0x0f172a);
-              hemiLight.intensity = 0.82;
-              keyLight.color.setHex(0xbae6fd);
-              keyLight.intensity = 1.1;
-              rimLight.intensity = 1.05;
-              fireflyMat.opacity = 0.92;
-            } else {
-              hemiLight.color.setHex(0xffffff);
-              hemiLight.groundColor.setHex(0x10b981);
-              hemiLight.intensity = 1.12;
-              keyLight.color.setHex(0xfff5db);
-              keyLight.intensity = 1.45;
-              rimLight.intensity = 0.42;
-              fireflyMat.opacity = 0.25;
-            }
-          };
-          sync3DLighting(htmlEl.getAttribute('data-theme') === 'dark');
-
-          function resize3D() {
-            const w = viewport.clientWidth || 640;
-            const h = viewport.clientHeight || 420;
-            camera.aspect = w / h;
-            camera.updateProjectionMatrix();
-            renderer.setSize(w, h, false);
-          }
-          resize3D();
-          window.addEventListener('resize', resize3D);
-
-          const clock = new THREE.Clock();
-          function animate3D() {
-            const dt = Math.min(clock.getDelta(), 0.05);
-            const elapsed = clock.getElapsedTime();
-
-            // 1) Croissance fluide 0 -> 1 en ~4.5s
-            if (isGrowing) {
-              growth = Math.min(1, growth + dt / 4.5);
-              if (growth >= 1) isGrowing = false;
-              updateGrowthUI();
-            }
-
-            const rScale = easeOutCubic(subProgress(growth, 0.0, 0.22));
-            roots.forEach(r => r.scale.setScalar(Math.max(0.001, rScale)));
-
-            trunkSegments.forEach((seg, i) => {
-              const s = easeOutCubic(subProgress(growth, 0.08 + i * 0.09, 0.26 + i * 0.09));
-              seg.scale.setScalar(Math.max(0.001, s));
-            });
-
-            branchData.forEach((b, i) => {
-              const s = easeOutCubic(subProgress(growth, 0.35 + i * 0.03, 0.60 + i * 0.03));
-              b.mesh.scale.setScalar(Math.max(0.001, s));
-            });
-
-            subBranches.forEach((sb, i) => {
-              const s = easeOutCubic(subProgress(growth, 0.48 + (i % 6) * 0.03, 0.70 + (i % 6) * 0.03));
-              sb.scale.setScalar(Math.max(0.001, s));
-            });
-
-            foliageClusters.forEach(fc => {
-              const s = easeOutBack(subProgress(growth, fc.delay, Math.min(1, fc.delay + 0.24)));
-              fc.mesh.scale.setScalar(Math.max(0.001, s));
-              if (s > 0.5) {
-                fc.mesh.position.x = fc.basePos.x + Math.sin(elapsed * 1.6 + fc.phase) * 0.045;
-                fc.mesh.position.y = fc.basePos.y + Math.cos(elapsed * 1.3 + fc.phase) * 0.03;
-              }
-            });
-
-            // 2) Lucioles & particules d'herbe
-            fireflies.forEach(ff => {
-              ff.userData.a += dt * ff.userData.spd * 0.42;
-              ff.position.x = Math.cos(ff.userData.a) * ff.userData.r;
-              ff.position.z = Math.sin(ff.userData.a) * ff.userData.r;
-              ff.position.y = ff.userData.y0 + Math.sin(elapsed * 2 + ff.userData.r) * 0.26;
-            });
-
-            dustPool.forEach(d => {
-              if (!d.visible) return;
-              d.userData.life -= dt;
-              if (d.userData.life <= 0) { d.visible = false; return; }
-              d.position.x += d.userData.vx * dt;
-              d.position.y += d.userData.vy * dt;
-              d.position.z += d.userData.vz * dt;
-              d.scale.multiplyScalar(0.96);
-              d.material.opacity = d.userData.life * 1.2;
-            });
-
-            // 3) Chat roux 3D autonome
-            updateCatAI(dt, elapsed);
-
-            // 4) Caméra orbitale douce
-            if (autoRotate && !isDragging) camAzimuth += dt * 0.16;
-            const camDist = 9.4;
-            camera.position.set(
-              Math.cos(camAzimuth) * Math.cos(camElevation) * camDist,
-              2.2 + Math.sin(camElevation) * camDist,
-              Math.sin(camAzimuth) * Math.cos(camElevation) * camDist
-            );
-            camera.lookAt(0, 2.0, 0);
-
-            renderer.render(scene, camera);
-            requestAnimationFrame(animate3D);
-          }
-
-          animate3D();
-        }
-        /* ====================================================================
-           MOTEUR B : REPLI CANVAS 2D PROJECTION 3D GARANTI (SI HORS LIGNE)
-           ==================================================================== */
-        else {
-          if (engineBadge) engineBadge.textContent = 'Canvas 3D · Secours';
-          const ctx = canvas.getContext('2d');
-          let cw = viewport.clientWidth || 640, ch = viewport.clientHeight || 420;
-
-          function resizeFallback() {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            cw = viewport.clientWidth || 640;
-            ch = viewport.clientHeight || 420;
-            canvas.width = Math.floor(cw * dpr);
-            canvas.height = Math.floor(ch * dpr);
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          }
-          resizeFallback();
-          window.addEventListener('resize', resizeFallback);
-
-          function project(x, y, z) {
-            const cosA = Math.cos(camAzimuth), sinA = Math.sin(camAzimuth);
-            const rx = x * cosA - z * sinA;
-            const rz = x * sinA + z * cosA;
-            const ry = y - 1.8;
-            const dist = 9.5 + rz;
-            const fov = Math.min(cw, ch) * 1.05;
-            const scale = fov / Math.max(2, dist);
-            return { x: cw / 2 + rx * scale, y: ch * 0.56 - ry * scale, s: scale, z: rz };
-          }
-
-          let catAngle = 0, catState = 'RUN', catClimb = 0, catTimer = 3.0;
-          forceCatToGround = function () { catState = 'RUN'; catClimb = 0; catTimer = 3.5; };
-          triggerCatAction = function () { catState = catState === 'RUN' ? 'CLIMB' : 'RUN'; catTimer = 2.8; };
-
-          let lastTime = performance.now();
-          function loopFallback(now) {
-            const dt = Math.min((now - lastTime) / 1000, 0.05);
-            lastTime = now;
-
-            if (isGrowing) {
-              growth = Math.min(1, growth + dt / 4.5);
-              if (growth >= 1) isGrowing = false;
-              updateGrowthUI();
-            }
-            if (autoRotate && !isDragging) camAzimuth += dt * 0.25;
-
-            ctx.clearRect(0, 0, cw, ch);
-
-            const base = project(0, 0, 0);
-            ctx.fillStyle = 'rgba(34, 197, 94, 0.82)';
-            ctx.beginPath();
-            ctx.ellipse(base.x, base.y, 3.8 * base.s, 1.35 * base.s, 0, 0, Math.PI * 2);
-            ctx.fill();
-
-            const trunkH = 3.6 * easeOutCubic(subProgress(growth, 0.05, 0.55));
-            const p0 = project(0, 0, 0), pTop = project(0, trunkH, 0);
-            ctx.strokeStyle = '#7c4a2d';
-            ctx.lineWidth = Math.max(2, 0.45 * p0.s);
-            ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(pTop.x, pTop.y); ctx.stroke();
-
-            const fScale = easeOutBack(subProgress(growth, 0.55, 1.0));
-            for (let i = 0; i < 6; i++) {
-              const a = (i / 6) * Math.PI * 2;
-              const bProg = easeOutCubic(subProgress(growth, 0.35, 0.75));
-              const bs = project(0, 2.0 + i * 0.25, 0);
-              const be = project(Math.cos(a) * 1.6 * bProg, 2.6 + i * 0.28, Math.sin(a) * 1.6 * bProg);
-              if (bProg > 0.02) {
-                ctx.strokeStyle = '#7c4a2d';
-                ctx.lineWidth = Math.max(1.5, 0.16 * bs.s);
-                ctx.beginPath(); ctx.moveTo(bs.x, bs.y); ctx.lineTo(be.x, be.y); ctx.stroke();
-              }
-              if (fScale > 0.05) {
-                ctx.fillStyle = i % 2 === 0 ? 'rgba(16, 185, 129, 0.90)' : 'rgba(56, 189, 248, 0.82)';
-                ctx.beginPath(); ctx.arc(be.x, be.y, 0.68 * be.s * fScale, 0, Math.PI * 2); ctx.fill();
-              }
-            }
-
-            catTimer -= dt;
-            if (catState === 'RUN') {
-              catAngle += dt * 1.25;
-              if (catBadge) catBadge.textContent = '🐾 Court autour de l\'arbre';
-              if (catTimer <= 0 && growth >= 0.85) { catState = 'CLIMB'; catTimer = 2.5; }
-            } else {
-              catClimb = Math.min(2.4, catClimb + dt * 1.15);
-              if (catBadge) catBadge.textContent = '🧗 Grimpe le long du tronc';
-              if (catTimer <= 0) { catState = 'RUN'; catClimb = 0; catTimer = 3.5; }
-            }
-            const cr = catState === 'RUN' ? 2.5 : 0.35;
-            const cp = project(Math.cos(catAngle) * cr, catClimb + 0.25, Math.sin(catAngle) * cr);
-            ctx.fillStyle = '#f08532';
-            ctx.beginPath(); ctx.arc(cp.x, cp.y, 0.26 * cp.s, 0, Math.PI * 2); ctx.fill();
-
-            requestAnimationFrame(loopFallback);
-          }
-          requestAnimationFrame(loopFallback);
-        }
-      }
-
-      // Lancement de la scène 3D après chargement complet
-      window.addEventListener('load', init3DScene);
+      })();
     })();
   </script>
 </body>
